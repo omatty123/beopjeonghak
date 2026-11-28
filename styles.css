@@ -1383,3 +1383,61 @@ nav.site-nav a[aria-current="page"] .nav-num {
     break-inside: avoid;
   }
 }
+
+/* Multi-page magazine scans (Ssi'al-ui Sori source editions) */
+.scan-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 58rem;
+  margin: 0;
+}
+
+.scan-pages figure {
+  margin: 0;
+}
+
+.scan-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.scan-pages figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--ink-tertiary);
+}
+
+.doc-break {
+  text-align: center;
+  letter-spacing: 0.5em;
+  color: var(--ink-tertiary);
+}
+
+.doc-box {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+}
+
+.doc-box p {
+  margin: 0 0 0.75rem;
+}
+
+.doc-box p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .scan-pages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Roots of Pure and Fragrant table: let every column wrap */
+.pf-table td:first-child,
+.pf-table td:last-child { white-space: normal; }
+.pf-table td:first-child { width: 30%; }
+.pf-table td:nth-child(2) { width: 22%; }
