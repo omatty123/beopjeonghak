@@ -24,9 +24,7 @@ English paragraph with the Korean. Fix errors in place. Accuracy is the only goa
    accuracy, or where the English is unidiomatic enough to mislead.
 3. **Terms and names:** Revised Romanization; romanized weight-bearing terms with hanja at first use
    (e.g. *ssi'al*, *minjung*, *hwadu* (話頭)). Fixed forms: Park Chung-hee, Kim Dae-jung, Jang Junha,
-   Ham Seokheon. It is the East Sea. For Chinese Seon masters in a Korean text, keep the Korean reading the
-   draft uses but make it consistent within the piece, and give the Chinese name in `structure` once if
-   missing (e.g. Jo-ju = Zhaozhou 趙州).
+   Ham Seokheon. It is the East Sea. Chinese masters, temples and places in Pinyin only, as in *Pure and Fragrant* (Zhaozhou, Nanquan, Guishan, Guanyin Monastery), with hanja at first use; no Korean readings.
 4. **Notes:** `summary`, `structure`, `people_events` must state only what the article says. Fix them if
    the corrected text changes them. Rebuild `notes` the same way they were built:
    `[["Summary", summary], ["The printed text", " ".join(structure)], ["Unclear readings", " ".join(unclear)],
