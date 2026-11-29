@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Daily Phrases — Beopjeonghak</title>
+  <meta name="description" content="English-language hub for Beopjeong Seunim (법정 스님, 1932–2010) and Beopjeong-hak: his books in English, a daily phrase, his life, and news." />
+  <meta property="og:title" content="Beopjeonghak — Beopjeong Seunim in English" />
+  <meta property="og:description" content="English-language hub for Beopjeong Seunim (법정 스님, 1932–2010): his books in English, a daily phrase, his life, and news from Korea." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beopjeonghak.vercel.app/" />
+  <meta property="og:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Beopjeonghak — Beopjeong Seunim in English" />
+  <meta name="twitter:description" content="Beopjeong Seunim's writings in English, daily phrase, biography, and Korean news updates." />
+  <meta name="twitter:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap masthead">
+      <h1 class="site-title">
+        <a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a>
+      </h1>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="collections.html"><span class="nav-num">01</span>Collections</a></li>
+          <li><a href="daily.html"><span class="nav-num">02</span>Daily Phrases</a></li>
+          <li><a href="biography.html"><span class="nav-num">03</span>Biography</a></li>
+          <li><a href="news.html"><span class="nav-num">04</span>News Updates</a></li>
+          <li><a href="research.html"><span class="nav-num">05</span>Research</a></li>
+          <li><a href="sources.html"><span class="nav-num">06</span>Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- 02. DAILY PHRASES -->
+    <section id="daily" class="chapter" aria-labelledby="heading-daily">
+      <div class="chapter-head">
+        <div class="chapter-title-group">
+          <span class="chapter-num">02</span>
+          <h2 id="heading-daily">Daily Phrases</h2>
+          <span class="chapter-ko" lang="ko">오늘의 말씀</span>
+        </div>
+      </div>
+
+      <div class="phrase-plate">
+        <div class="phrase-main">
+          <p class="phrase-ko" id="phrase-ko" lang="ko">아무것도 갖지 않을 때 비로소 온 세상을 갖게 된다</p>
+          <p class="phrase-en" id="phrase-en">“When we possess nothing, only then do we come to possess the whole world.”</p>
+        </div>
+        <div class="phrase-side">
+          <span class="phrase-seal" lang="ko" aria-hidden="true">法頂</span>
+          <p class="phrase-meta"><span id="today-line">Today</span><br /><span lang="ko">법정 스님의 말씀</span></p>
+          <p class="phrase-source">Source: <a href="https://www.korea.kr/news/weekendView.do?newsId=148865494">Korea Policy Briefing</a></p>
+          <p class="phrase-tools"><button class="phrase-copy" id="copy-btn" type="button">Copy</button><span class="copy-status" id="copy-status" aria-live="polite"></span> · <a href="https://x.com/BeopjeongSeunim">Daily passage on X →</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-copy">
+        <p>Maintained by Matty Wegehaupt (<span lang="ko">오상진</span>), professor of East Asian history at Lawrence University and translator of both English collections above. His translator site: <a href="https://banglangdang.vercel.app/">banglangdang.vercel.app</a>.</p>
+        <p>Non-commercial. Beopjeong's writings are shared in the spirit of <span lang="ko">법보시</span> (beopbosi, Dharma giving) — given freely, as he gave them.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var d = new Date();
+      var opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+      var el = document.getElementById("today-line");
+      try {
+        el.textContent = d.toLocaleDateString("en-US", opts);
+      } catch (e) {
+        el.textContent = d.toDateString();
+      }
+
+      var btn = document.getElementById("copy-btn");
+      var status = document.getElementById("copy-status");
+      btn.addEventListener("click", function () {
+        var text =
+          document.getElementById("phrase-ko").textContent.trim() +
+          "\n" +
+          document.getElementById("phrase-en").textContent.trim() +
+          "\n— Beopjeong Seunim (법정 스님)";
+        function done() {
+          status.textContent = "Copied.";
+          setTimeout(function () {
+            status.textContent = "";
+          }, 2500);
+        }
+        function fail() {
+          status.textContent = "Copy failed — select the text above instead.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fail);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (e) {
+            fail();
+          }
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

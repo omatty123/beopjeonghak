@@ -235,9 +235,9 @@ nav.site-nav a:hover .nav-num {
 }
 
 .opening-band {
-  margin-block-start: clamp(1.5rem, 3vw, 2.35rem);
+  margin-block-start: clamp(0.5rem, 1.5vw, 1rem);
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
   align-items: start;
 }
@@ -248,9 +248,19 @@ nav.site-nav a:hover .nav-num {
   gap: 0.2rem;
 }
 
+.subject-portrait {
+  margin: 0;
+}
+
+.subject-portrait img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .subject-name {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
@@ -273,6 +283,10 @@ nav.site-nav a:hover .nav-num {
 .subject-cta {
   margin-block-start: 1.35rem;
 }
+
+.opening-prose .subject-ko { margin-top: 0.15rem; }
+.opening-prose .subject-dates { margin-top: 0.1rem; }
+.opening-prose .subject-lede { margin-top: 1.1rem; }
 
 .opening-prose p {
   margin: 0;
@@ -752,7 +766,7 @@ footer.site-footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.75rem, 4.5vw, 4rem);
   align-items: start;
 }
@@ -1491,7 +1505,7 @@ nav.site-nav ul { gap: 0 1.4rem; }
 
 /* ---------- palette C (dancheong): warm white, charcoal, temple red-brown ---------- */
 :root {
-  --paper: #fcfaf6; --paper-subtle: #f5f0e8; --ink: #33302b; --ink-secondary: #5d5750; --ink-tertiary: #7d766d;
+  --paper: #fcfaf6; --paper-subtle: #f5f0e8; --ink: #33302b; --ink-secondary: #5d5750; --ink-tertiary: #6e675d;
   --rule: #e9e2d8; --pine: #8c3b2a; --pine-hover: #6d2c1f; --pine-tint: #f5e9e4; --selection-bg: #f0dcd4;
   --font-sans: "Source Sans 3", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
   --band: url("images/dancheong-band.jpg");
@@ -1574,7 +1588,9 @@ h1, h2, h3 { font-weight: 600; }
   .phrase-plate { grid-template-columns: 1fr; }
   .phrase-side { padding-inline-start: 0; border-inline-start: 0; padding-top: 0.9rem; border-top: 1px solid #e3d3b8; }
 }
-.phrase-plate { grid-template-columns: minmax(0, 1fr) 19rem; }
+@media (min-width: 761px) {
+  .phrase-plate { grid-template-columns: minmax(0, 1fr) 19rem; }
+}
 .phrase-side #today-line { white-space: nowrap; }
 /* tighter section rhythm site-wide */
 section.chapter { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem); }
