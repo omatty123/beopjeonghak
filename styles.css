@@ -249,7 +249,7 @@ nav.site-nav a:hover .nav-num {
 }
 
 .subject-portrait {
-  margin: 0.85rem 0 0.35rem;
+  margin: 0;
 }
 
 .subject-portrait img {
@@ -260,7 +260,7 @@ nav.site-nav a:hover .nav-num {
 
 .subject-name {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
@@ -283,6 +283,10 @@ nav.site-nav a:hover .nav-num {
 .subject-cta {
   margin-block-start: 1.35rem;
 }
+
+.opening-prose .subject-ko { margin-top: 0.15rem; }
+.opening-prose .subject-dates { margin-top: 0.1rem; }
+.opening-prose .subject-lede { margin-top: 1.1rem; }
 
 .opening-prose p {
   margin: 0;
