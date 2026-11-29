@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Noto+Sans+KR:wght@400;600&display=swap");
 /* Beopjeonghak — Seoul Exhibition Monograph
  * Pure white ground, sans-serif only, hairline gallery rhythm, B&W printable.
  */
@@ -122,7 +123,7 @@ header.site-header {
   position: sticky;
   inset-block-start: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.96);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   backdrop-filter: blur(8px);
   border-block-end: 1px solid var(--rule);
 }
@@ -1441,3 +1442,220 @@ nav.site-nav a[aria-current="page"] .nav-num {
 .pf-table td:last-child { white-space: normal; }
 .pf-table td:first-child { width: 30%; }
 .pf-table td:nth-child(2) { width: 22%; }
+
+/* ---------- 2026-11-28 redesign: quieter headings, parallel text ---------- */
+.nav-num, .chapter-num { display: none; }
+nav.site-nav ul { gap: 0 1.4rem; }
+
+.doc-head { padding-block: 1.5rem 1.25rem; border-block-end: 1px solid var(--rule); }
+.doc-head h1 { margin: 0 0 0.4rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 650; line-height: 1.25; }
+.doc-head h1 .ko { font-weight: 400; color: var(--ink-secondary); margin-inline-start: 0.4rem; font-size: 0.8em; }
+.doc-meta { margin: 0 0 0.6rem; max-width: 70ch; color: var(--ink-secondary); font-size: 0.95rem; }
+.doc-jump { margin: 0; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+.doc-jump a { color: var(--pine); }
+
+.doc-section { padding-block: 1.75rem; border-block-end: 1px solid var(--rule); scroll-margin-block-start: 4.5rem; }
+.doc-section h2 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 650; }
+.doc-section h2 .ko { font-weight: 400; color: var(--ink-tertiary); font-size: 0.9em; margin-inline-start: 0.4rem; }
+
+.parallel .pr { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; padding-block: 0.55rem; }
+.parallel .pr p { margin: 0 0 0.6rem; }
+.parallel .pr p:last-child { margin: 0; }
+.parallel .en { font-size: 1.03rem; line-height: 1.72; }
+.parallel .ko { font-size: 0.97rem; line-height: 1.85; color: var(--ink-secondary); word-break: keep-all; }
+.parallel .pr-head { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-tertiary); border-block-end: 1px solid var(--rule); padding-block: 0 0.5rem; margin-block-end: 0.5rem; }
+.parallel .pr-head .ko { font-size: 0.8rem; color: var(--ink-tertiary); }
+.parallel .doc-box, .parallel .doc-quote { margin: 0; }
+.show-ko, .show-ko-label { display: none; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem 2.5rem; }
+.note h3 { margin: 0 0 0.25rem; font-size: 0.9rem; font-weight: 650; }
+.note p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--ink-secondary); }
+
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.9rem; }
+.thumbs a { text-decoration: none; color: inherit; }
+.thumbs figure { margin: 0; }
+.thumbs img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+.thumbs figcaption { font-size: 0.8rem; color: var(--ink-tertiary); margin-top: 0.25rem; }
+
+@media (max-width: 760px) {
+  .parallel .pr { grid-template-columns: 1fr; gap: 0.4rem; }
+  .parallel .ko, .parallel .pr-head { display: none; }
+  .show-ko-label { display: inline-block; margin-block-end: 0.75rem; font-size: 0.9rem; color: var(--pine); border: 1px solid var(--pine); padding: 0.25rem 0.7rem; cursor: pointer; }
+  .show-ko:checked ~ .parallel .ko { display: block; border-inline-start: 2px solid var(--rule); padding-inline-start: 0.75rem; }
+  .show-ko:checked + .show-ko-label { background: var(--pine-tint); }
+}
+.note ul { margin: 0; padding-inline-start: 1.1rem; font-size: 0.9rem; line-height: 1.55; color: var(--ink-secondary); }
+.note li { margin-block-end: 0.3rem; }
+
+
+/* ---------- palette C (dancheong): warm white, charcoal, temple red-brown ---------- */
+:root {
+  --paper: #fcfaf6; --paper-subtle: #f5f0e8; --ink: #33302b; --ink-secondary: #5d5750; --ink-tertiary: #7d766d;
+  --rule: #e9e2d8; --pine: #8c3b2a; --pine-hover: #6d2c1f; --pine-tint: #f5e9e4; --selection-bg: #f0dcd4;
+  --font-sans: "Source Sans 3", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --band: url("images/dancheong-band.jpg");
+}
+body { font-weight: 400; }
+h1, h2, h3 { font-weight: 600; }
+.parallel .en { font-size: 1.06rem; }
+
+/* dancheong frame: band above the header and above the footer */
+.site-header { border-top: 0; }
+.site-header::before { content: ""; display: block; height: 26px; background: var(--band) repeat-x left center / auto 26px; }
+.site-footer { position: relative; border-top: 0; }
+.site-footer::before { content: ""; display: block; height: 26px; margin-block-end: 1.5rem; background: var(--band) repeat-x left center / auto 26px; }
+
+/* title block with a small photo */
+.doc-head.has-plate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem); gap: 1.5rem 2.5rem; align-items: end; }
+.doc-plate { margin: 0; }
+.doc-plate img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--rule); }
+.doc-plate figcaption { margin-top: 0.5rem; font-size: 0.78rem; color: var(--ink-tertiary); }
+@media (max-width: 760px) { .doc-head.has-plate { grid-template-columns: 1fr; } .doc-plate { max-width: 22rem; } }
+@media print { .site-header::before, .site-footer::before, .doc-plate { display: none; } }
+.parallel .pr-head .en, .parallel .pr-head .ko { font-size: 0.8rem; }
+
+/* ---------- Daily phrase as a temple plaque (hyeonpan) ---------- */
+.phrase-plate {
+  position: relative;
+  padding: 3.25rem clamp(1.5rem, 4vw, 3.5rem) 2.5rem;
+  background: #fbf5e8;
+  border: 10px solid #4a2a1e;                 /* dark lacquered wood */
+  outline: 1px solid #c9a227;                 /* gold hairline */
+  outline-offset: -16px;
+  box-shadow: 0 1px 0 #c9a227 inset, 0 14px 30px -18px rgba(60, 30, 15, 0.45);
+  overflow: hidden;
+}
+.phrase-plate::before,
+.phrase-plate::after {                        /* dancheong bands along top and bottom */
+  content: ""; position: absolute; left: 0; right: 0; height: 22px;
+  background: var(--band) repeat-x left center / auto 22px;
+}
+.phrase-plate::before { top: 0; }
+.phrase-plate::after { bottom: 0; }
+.phrase-meta { position: relative; z-index: 1; padding-right: 4.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; margin-top: 0.5rem; font-size: 0.85rem; letter-spacing: 0.02em; color: #7a5a48; }
+.phrase-ko {
+  position: relative; z-index: 1;
+  margin: 1.25rem 0 0.75rem;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-weight: 600; line-height: 1.35;
+  color: #3a2218; word-break: keep-all;
+}
+.phrase-ko::before {                          /* large vermilion quotation mark */
+  content: "\201C"; position: absolute; left: -0.62em; top: -0.12em;
+  font-size: 2.6em; line-height: 1; color: #c4553a; opacity: 0.55; z-index: -1;
+}
+.phrase-en { position: relative; z-index: 1; margin: 0 0 1.5rem; max-width: 34em; font-size: 1.2rem; font-style: italic; color: #5d4638; }
+.phrase-controls { position: relative; z-index: 1; }
+.phrase-plate .btn { background: #8c3b2a; border-color: #8c3b2a; color: #fbf5e8; }
+.phrase-plate .btn:hover { background: #6d2c1f; border-color: #6d2c1f; }
+.phrase-source { position: relative; z-index: 1; margin-bottom: 0.75rem; padding-top: 0.9rem; font-size: 0.85rem; color: #7a5a48; }
+.phrase-seal {                                /* red seal stamp, 法頂 */
+  position: absolute; z-index: 1; right: clamp(1.5rem, 3.5vw, 2.75rem); top: 2.6rem;
+  width: 3.6rem; height: 3.6rem; display: grid; place-items: center;
+  background: #b23a2a; color: #fbf5e8; border-radius: 4px; transform: rotate(-4deg);
+  font-size: 1.15rem; font-weight: 600; line-height: 1.05; writing-mode: vertical-rl; letter-spacing: 0.05em;
+  box-shadow: inset 0 0 0 2px #fbf5e8, inset 0 0 0 3px #b23a2a;
+}
+@media print { .phrase-plate { border: 1pt solid #000; outline: 0; box-shadow: none; } .phrase-plate::before, .phrase-plate::after, .phrase-ko::before { display: none; } .phrase-seal { background: none; color: #000; box-shadow: inset 0 0 0 1pt #000; } }
+
+/* ---------- daily phrase: one wide, short plaque ---------- */
+.phrase-plate { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem 2.5rem; align-items: center; padding: 2.4rem clamp(1.5rem, 4vw, 3.25rem) 2.2rem; }
+.phrase-main { position: relative; z-index: 1; }
+.phrase-ko { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.35rem); }
+.phrase-en { margin: 0; font-size: 1.1rem; }
+.phrase-side { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.9rem; align-items: start; padding-inline-start: 1.5rem; border-inline-start: 1px solid #e3d3b8; font-size: 0.85rem; color: #7a5a48; }
+.phrase-side .phrase-seal { position: static; grid-row: span 3; width: 3.2rem; height: 3.2rem; font-size: 1.05rem; }
+.phrase-side p { margin: 0; }
+.phrase-side .phrase-meta { display: block; padding: 0; margin: 0; font-size: 0.85rem; }
+.phrase-side .phrase-source { padding: 0; margin: 0; font-size: 0.85rem; }
+.phrase-copy { font: inherit; color: var(--pine); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.copy-status { margin-inline-start: 0.35rem; color: var(--ink-tertiary); }
+@media (max-width: 760px) {
+  .phrase-plate { grid-template-columns: 1fr; }
+  .phrase-side { padding-inline-start: 0; border-inline-start: 0; padding-top: 0.9rem; border-top: 1px solid #e3d3b8; }
+}
+.phrase-plate { grid-template-columns: minmax(0, 1fr) 19rem; }
+.phrase-side #today-line { white-space: nowrap; }
+/* tighter section rhythm site-wide */
+section.chapter { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem); }
+.chapter-head { margin-block-end: clamp(1rem, 1.8vw, 1.5rem); }
+
+/* Bibliography with covers (Collections) */
+.bib-english {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block-end: clamp(1.75rem, 3vw, 2.5rem);
+  border-block-end: 1px solid var(--rule);
+}
+.bib-feature {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.bib-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--rule);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(51, 48, 43, .18), 0 6px 16px -6px rgba(51, 48, 43, .35);
+}
+.bib-feature h3 {
+  margin: 0 0 .3rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.bib-feature h3 .sub { display: block; font-weight: 400; font-size: .9375rem; color: var(--ink-secondary); }
+.bib-cite {
+  margin: 0 0 .55rem;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.bib-desc { margin: 0 0 .7rem; font-size: .9375rem; line-height: 1.6; color: var(--ink-secondary); }
+.bib-links { margin: 0; padding: 0; list-style: none; font-size: .875rem; line-height: 1.5; }
+.bib-links li + li { margin-top: .25rem; }
+.bib-links a { font-weight: 600; }
+
+.bib-korean { padding-block-start: clamp(1.5rem, 3vw, 2.25rem); }
+.bib-korean > h3 { margin: 0 0 .35rem; font-size: 1.0625rem; font-weight: 600; }
+.bib-korean > .bib-note { margin: 0 0 1.25rem; font-size: .875rem; line-height: 1.55; color: var(--ink-tertiary); max-width: 78ch; }
+.bib-group { margin: 0 0 .7rem; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--pine); }
+.bib-shelf {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+  gap: 1.5rem 1.1rem;
+}
+.bib-shelf:last-child { margin-bottom: 0; }
+.bib-shelf a { display: block; color: inherit; text-decoration: none; }
+.bib-shelf a:hover .bib-cover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(51, 48, 43, .2), 0 10px 22px -8px rgba(51, 48, 43, .45); }
+.bib-shelf .bib-cover { transition: transform .15s ease, box-shadow .15s ease; margin-bottom: .55rem; }
+.bib-shelf .t { display: block; font-size: .9375rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.bib-shelf a:hover .t { color: var(--pine); }
+.bib-shelf .e { display: block; margin-top: .15rem; font-size: .8125rem; line-height: 1.35; color: var(--ink-secondary); }
+.bib-shelf .p { display: block; margin-top: .2rem; font-size: .75rem; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+.bib-shelf .cal { display: inline-block; width: .45rem; height: .45rem; margin-left: .3rem; border-radius: 50%; background: var(--pine); vertical-align: .12em; }
+.bib-legend .cal { display: inline-block; width: .45rem; height: .45rem; margin: 0 .2rem; border-radius: 50%; background: var(--pine); vertical-align: .1em; }
+
+@media (max-width: 900px) {
+  .bib-english { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .bib-feature { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+  .bib-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .75rem; }
+  .bib-shelf .e { font-size: .75rem; }
+}
+@media print {
+  .bib-cover { box-shadow: none; filter: grayscale(1); }
+  .bib-shelf { grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+  .bib-shelf li { break-inside: avoid; }
+}

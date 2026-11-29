@@ -359,3 +359,55 @@ DEC = dict(
 
 for d in (JUL, DEC):
     build(d)
+
+
+# ------------------------------------------------ parallel layout (2026-11-28 redesign)
+HEAD2 = HEAD.split('    <section class="research-head"')[0] + """    <header class="doc-head has-plate">
+      <div>
+        <h1 id="doc-title">{h1}</h1>
+        <p class="doc-meta">{scope}</p>
+        <p class="doc-jump"><a href="#text">Text</a> <a href="#notes">Notes</a> <a href="#scan">Page scans</a> <a href="{issue_url}">Full issue on ssialsori.org ↗</a></p>
+      </div>
+      <figure class="doc-plate"><img src="images/dancheong-panels.jpg" alt="Painted dancheong ceiling panels: a lotus rosette, a blue peony and a crane" width="860" height="295" /></figure>
+    </header>
+"""
+
+PAR = """
+    <section id="text" class="doc-section" aria-label="Text">
+      <input type="checkbox" id="show-ko" class="show-ko" />
+      <label for="show-ko" class="show-ko-label">Show Korean</label>
+      <div class="parallel">
+        <div class="pr pr-head"><div class="en">English translation</div><div class="ko">Korean, as printed in {date}</div></div>
+{rows}
+      </div>
+    </section>
+"""
+
+def build_parallel(d):
+    rows = "\n".join(
+        f'        <div class="pr"><div class="en">{paras([e], "")}</div><div class="ko" lang="ko">{paras([k], "")}</div></div>'
+        for e, k in zip(d["en"], d["ko"]))
+    figs = "\n".join(
+        f'        <a href="images/{img}"><figure><img src="images/{img}" alt="{html.escape(d["alt"])}, page {pg}" loading="lazy" decoding="async" /><figcaption>p. {pg}</figcaption></figure></a>'
+        for img, pg in d["imgs"])
+    notes = "\n".join(f'        <div class="note"><h3>{h}</h3>{p if p.startswith("<ul>") else "<p>" + p + "</p>"}</div>' for h, p in d["notes"])
+    page = HEAD2.format(base=BASE, img0=d["imgs"][0][0], issue_url=d["issue_url"], **{k: d[k] for k in ("title", "desc", "slug", "h1", "scope")})
+    page += PAR.format(date=d["print_date"], rows=rows)
+    page += f"""
+    <section id="notes" class="doc-section" aria-labelledby="h-notes">
+      <h2 id="h-notes">Notes</h2>
+      <div class="notes">
+{notes}
+      </div>
+    </section>
+
+    <section id="scan" class="doc-section" aria-labelledby="h-scan">
+      <h2 id="h-scan">Page scans <span class="ko" lang="ko">{d["scan_ko"]}</span></h2>
+      <div class="thumbs">
+{figs}
+      </div>
+    </section>
+"""
+    page += "  </main>" + NOTES.split("  </main>")[1]   # footer, shared with the old layout
+    (SITE / f'{d["slug"]}.html').write_text(page)
+    print("wrote (parallel)", d["slug"])

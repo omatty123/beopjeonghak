@@ -7,6 +7,8 @@ import build as B   # reuses HEAD/SCAN/SECTION/NOTES templates and paras()
 
 SITE = B.SITE
 PF = json.load(open(pathlib.Path(__file__).parent / 'pf_links.json'))
+PARALLEL = set(os.environ.get('PARALLEL', '').split(',')) - {''}
+LISTS = {'Unclear readings': 'unclear', 'Misprints, kept as printed in the Korean': 'misprints'}
 PF_URL = 'https://www.buddhism.or.kr/board/file_down.php?baidx=290943'
 ISSUE = {}  # pdf name -> issue page url, from the crawl index
 for x in json.load(open('/Users/wegehaum/.gemini/antigravity/brain/53935269-de7f-4258-b6aa-1bc23bfdb754/scratch/ssialsori_1970s_index.json')):
@@ -62,8 +64,9 @@ def page(d):
         scan_ko=f"씨알의 소리 {d['issue']}, {d['pages']}쪽", issue_url=ISSUE.get(d['pdf'], 'https://www.ssialsori.org/45'),
         alt=f"Ssi'al-ui Sori {d['issue']} ({d['date']}), Beopjeong", imgs=scans(d),
         tr_note=f"Translated from the {d['date']} print", ko_note="Transcribed from the print; spelling as printed",
-        en=items(d['en']), ko=items(d['ko']), notes=[(h, plain(p)) for h, p in d['notes']] + [('Later in <em>Pure and Fragrant</em>', f'{html.escape(x["kind"])}: “{x["pf"]}” ({x["ch"]}, p. {x["page"]}; from {x["coll"]}). {x["what"]} <a href="writings.html#pure-and-fragrant">All links to the book</a>.') for x in PF if x['root'] == d['id']])
-    B.build(page)
+        en=items(d['en']), ko=items(d['ko']), notes=[(h, ('<ul>' + ''.join('<li>' + html.escape(plain(x)) + '</li>' for x in d[LISTS[h]]) + '</ul>') if d['id'] in PARALLEL and h in LISTS and d.get(LISTS[h]) else plain(p)) for h, p in d['notes']] + [('Later in <em>Pure and Fragrant</em>', f'{html.escape(x["kind"])}: “{x["pf"]}” ({x["ch"]}, p. {x["page"]}; from {x["coll"]}). {x["what"]} <a href="writings.html#pure-and-fragrant">All links to the book</a>.') for x in PF if x['root'] == d['id']])
+    page['print_date'] = d['date']
+    (B.build_parallel if PARALLEL and d['id'] in PARALLEL else B.build)(page)
 
 INDEX_HEAD = B.HEAD.split('<section class="research-head"')[0]
 
