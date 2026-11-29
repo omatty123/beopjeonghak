@@ -34,3 +34,6 @@ Every page read at 200 dpi; doubtful words zoomed at 400 dpi.
 
 ## Verdict
 21 changes: transcription 8, mistranslation 9 (including the removed "employer" addition and the reversed 分別智/無分別智 renderings), omission 1 (printed 은 restored), terms 3 (Guishan/Xiangyan, items 24, 26, 27), style 0.
+
+## Polish pass, 2026-11-29 (Opus, English only; Korean, meaning and hanja glosses kept)
+- 43 of 51 English paragraphs revised toward the plain register of the published translations (Pure and Fragrant). Quotations translated from Beopjeong's Korean. Checked by code: paragraph count, markers, every gloss kept; drift check below.

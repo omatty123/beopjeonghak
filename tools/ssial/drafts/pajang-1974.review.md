@@ -21,3 +21,6 @@
 
 ## Verdict
 Transcription 19 (14 꾼 restorations, 5 other), mistranslation 3, omission 1 (소리), terms 0, style 0, notes 2.
+
+## Polish pass, 2026-11-29 (Opus, English only; Korean, meaning and hanja glosses kept)
+- 17 of 18 English paragraphs revised toward the plain register of the published translations (Pure and Fragrant). Quotations translated from Beopjeong's Korean. Checked by code: paragraph count, markers, every gloss kept; drift check below.

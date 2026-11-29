@@ -18,3 +18,6 @@ Read at 200 dpi, doubtful words zoomed at 400 dpi. Pages 34–63 rechecked for t
 
 ## Verdict
 5 text changes: transcription 4, mistranslation 1, omission 0, terms 0, style 0. Plus 1 wrong misprint entry removed.
+
+## Polish pass, 2026-11-29 (Opus, English only; Korean, meaning and hanja glosses kept)
+- 10 of 12 English paragraphs revised toward the plain register of the published translations (Pure and Fragrant). Quotations translated from Beopjeong's Korean. Checked by code: paragraph count, markers, every gloss kept; drift check below.

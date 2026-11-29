@@ -39,3 +39,6 @@ All four pages checked line by line at 200 dpi; doubtful words zoomed at 400 dpi
 
 ## Verdict
 29 changes: transcription 12 (items 2, 3, 5, 7 x2, 10 x2, 11, 21, 22, 23, plus byline field), mistranslation 9 (items 3, 9, 10, 11, 14, 15, 16, 17 x2), omission 1 (item 18 一週忌), terms 2 (item 23 en, item 21 en), style 1 (item 10 doubled "always"), apparatus 4 (structure, unclear, misprints, byline).
+
+## Polish pass, 2026-11-29 (Opus, English only; Korean, meaning and hanja glosses kept)
+- 22 of 24 English paragraphs revised toward the plain register of the published translations (Pure and Fragrant). Quotations translated from Beopjeong's Korean. Checked by code: paragraph count, markers, every gloss kept; drift check below.

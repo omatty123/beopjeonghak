@@ -22,3 +22,6 @@
 
 ## Verdict
 Transcription 5, mistranslation 2, omission 0, terms 1 (面目), style 2 (dash hyphens), idiom 1 counted with mistranslation above (item 32 and 76: 2 idiom fixes counted as mistranslation). Totals: transcription 5, mistranslation 4, terms 1, style 2, notes 3.
+
+## Polish pass, 2026-11-29 (Opus, English only; Korean, meaning and hanja glosses kept)
+- 56 of 78 English paragraphs revised toward the plain register of the published translations (Pure and Fragrant). Quotations translated from Beopjeong's Korean. Checked by code: paragraph count, markers, every gloss kept; drift check below.
