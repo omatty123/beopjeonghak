@@ -1505,7 +1505,7 @@ nav.site-nav ul { gap: 0 1.4rem; }
 
 /* ---------- palette C (dancheong): warm white, charcoal, temple red-brown ---------- */
 :root {
-  --paper: #fcfaf6; --paper-subtle: #f5f0e8; --ink: #33302b; --ink-secondary: #5d5750; --ink-tertiary: #7d766d;
+  --paper: #fcfaf6; --paper-subtle: #f5f0e8; --ink: #33302b; --ink-secondary: #5d5750; --ink-tertiary: #6e675d;
   --rule: #e9e2d8; --pine: #8c3b2a; --pine-hover: #6d2c1f; --pine-tint: #f5e9e4; --selection-bg: #f0dcd4;
   --font-sans: "Source Sans 3", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
   --band: url("images/dancheong-band.jpg");
