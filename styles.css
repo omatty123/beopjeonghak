@@ -235,9 +235,9 @@ nav.site-nav a:hover .nav-num {
 }
 
 .opening-band {
-  margin-block-start: clamp(1.5rem, 3vw, 2.35rem);
+  margin-block-start: clamp(0.5rem, 1.5vw, 1rem);
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
   align-items: start;
 }
