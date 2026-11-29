@@ -1730,3 +1730,7 @@ section.chapter { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw
 .daily-card { position: relative; left: auto; right: auto; bottom: auto; margin: clamp(-7rem, -9vw, -4rem) auto 0; max-width: 46rem; text-align: left; }
 .daily-caption { text-align: center; }
 @media (max-width: 640px) { .daily-card { margin: -2.5rem .75rem 0; } }
+
+/* Daily Phrases: photo a little taller */
+.daily-photo { height: clamp(24rem, 48vw, 36rem); }
+@media (max-width: 640px) { .daily-photo { height: 17rem; } }
