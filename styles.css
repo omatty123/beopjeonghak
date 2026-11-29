@@ -1584,7 +1584,9 @@ h1, h2, h3 { font-weight: 600; }
   .phrase-plate { grid-template-columns: 1fr; }
   .phrase-side { padding-inline-start: 0; border-inline-start: 0; padding-top: 0.9rem; border-top: 1px solid #e3d3b8; }
 }
-.phrase-plate { grid-template-columns: minmax(0, 1fr) 19rem; }
+@media (min-width: 761px) {
+  .phrase-plate { grid-template-columns: minmax(0, 1fr) 19rem; }
+}
 .phrase-side #today-line { white-space: nowrap; }
 /* tighter section rhythm site-wide */
 section.chapter { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem); }
