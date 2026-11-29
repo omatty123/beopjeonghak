@@ -1694,3 +1694,39 @@ section.chapter { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw
 /* footer as the closing band only */
 .site-footer:empty { padding: 0; margin-top: clamp(2rem, 4vw, 3rem); }
 .site-footer:empty::before { margin: 0; }
+
+/* Daily Phrases: the quote on the bamboo path to Bulil-am */
+.daily-scene { position: relative; margin: 0; }
+.daily-photo {
+  display: block; width: 100%; height: clamp(22rem, 46vw, 34rem);
+  object-fit: cover; object-position: 50% 62%;
+  border-radius: 3px;
+}
+.daily-card {
+  position: absolute; left: clamp(1rem, 4vw, 3rem); right: clamp(1rem, 4vw, 3rem); bottom: clamp(1rem, 3.5vw, 2.5rem);
+  max-width: 44rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.4rem, 3vw, 2.4rem);
+  background: rgba(252, 250, 246, .93);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-radius: 3px;
+  box-shadow: 0 12px 32px -14px rgba(35, 45, 25, .55);
+}
+.daily-card .phrase-quote { margin-bottom: .55rem; color: #2f2a22; }
+.daily-card .phrase-quote::before { color: #6f8a3c; opacity: .45; }
+.daily-card .phrase-cite { color: #6a5f50; }
+.daily-meta { margin: .8rem 0 0; padding-top: .7rem; border-top: 1px solid #e6dfd2; font-size: .85rem; color: #7d766d; }
+.daily-meta a, .daily-meta .phrase-copy { color: #4f6a2a; }
+.daily-caption { margin-top: .55rem; font-size: .78rem; color: var(--ink-tertiary); }
+@media (max-width: 640px) {
+  .daily-photo { height: 15rem; }
+  .daily-card { position: relative; left: auto; right: auto; bottom: auto; margin: -3rem .75rem 0; }
+}
+@media print {
+  .daily-photo { display: none; }
+  .daily-card { position: static; box-shadow: none; background: none; padding: 0; }
+}
+/* card sits at the foot of the path, overlapping the photo's lower edge */
+.daily-photo { height: clamp(20rem, 40vw, 30rem); object-position: 50% 45%; }
+.daily-card { position: relative; left: auto; right: auto; bottom: auto; margin: clamp(-7rem, -9vw, -4rem) auto 0; max-width: 46rem; text-align: left; }
+.daily-caption { text-align: center; }
+@media (max-width: 640px) { .daily-card { margin: -2.5rem .75rem 0; } }
