@@ -37,12 +37,12 @@ HEAD = """<!doctype html>
       </p>
       <nav class="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="index.html#collections"><span class="nav-num">01</span>Collections</a></li>
-          <li><a href="index.html#daily"><span class="nav-num">02</span>Daily Phrases</a></li>
-          <li><a href="index.html#biography"><span class="nav-num">03</span>Biography</a></li>
-          <li><a href="index.html#news"><span class="nav-num">04</span>News Updates</a></li>
+          <li><a href="collections.html"><span class="nav-num">01</span>Collections</a></li>
+          <li><a href="daily.html"><span class="nav-num">02</span>Daily Phrases</a></li>
+          <li><a href="biography.html"><span class="nav-num">03</span>Biography</a></li>
+          <li><a href="news.html"><span class="nav-num">04</span>News Updates</a></li>
           <li><a href="research.html" aria-current="page"><span class="nav-num">05</span>Research</a></li>
-          <li><a href="index.html#sources"><span class="nav-num">06</span>Sources</a></li>
+          <li><a href="sources.html"><span class="nav-num">06</span>Sources</a></li>
         </ul>
       </nav>
     </div>
@@ -383,12 +383,16 @@ PAR = """
     </section>
 """
 
+def _dim(img):
+    from PIL import Image
+    return Image.open(SITE / 'images' / img).size
+
 def build_parallel(d):
     rows = "\n".join(
         f'        <div class="pr"><div class="en">{paras([e], "")}</div><div class="ko" lang="ko">{paras([k], "")}</div></div>'
         for e, k in zip(d["en"], d["ko"]))
     figs = "\n".join(
-        f'        <a href="images/{img}"><figure><img src="images/{img}" alt="{html.escape(d["alt"])}, page {pg}" loading="lazy" decoding="async" /><figcaption>p. {pg}</figcaption></figure></a>'
+        f'        <a href="images/{img}"><figure><img width="{_dim(img)[0]}" height="{_dim(img)[1]}" src="images/{img}" alt="{html.escape(d["alt"])}, page {pg}" loading="lazy" decoding="async" /><figcaption>p. {pg}</figcaption></figure></a>'
         for img, pg in d["imgs"])
     notes = "\n".join(f'        <div class="note"><h3>{h}</h3>{p if p.startswith("<ul>") else "<p>" + p + "</p>"}</div>' for h, p in d["notes"])
     page = HEAD2.format(base=BASE, img0=d["imgs"][0][0], issue_url=d["issue_url"], **{k: d[k] for k in ("title", "desc", "slug", "h1", "scope")})

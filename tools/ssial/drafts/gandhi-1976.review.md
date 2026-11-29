@@ -20,3 +20,5 @@ All five pages compared paragraph by paragraph at 200 dpi, doubtful spots at 400
 
 ## Verdict
 7 changes to the text: transcription 0, mistranslation 4 (items 0, 17, 24, 26), omission 0, terms 1 (item 0 Gentile), style/idiom 2 (items 1, 6). Plus 1 summary fix and 2 unclear entries resolved.
+
+- 2026-11-29 (Matty asked to refine, as a daily quote): para 1, last two sentences retranslated: "The saying that a mountain is seen better from the fields hides a rhetorical lie. Unless you have lived in the mountain, unless you have become the mountain yourself, you cannot know its true nature."

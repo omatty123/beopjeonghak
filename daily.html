@@ -54,28 +54,21 @@
 
       <div class="phrase-plate">
         <div class="phrase-main">
-          <p class="phrase-ko" id="phrase-ko" lang="ko">아무것도 갖지 않을 때 비로소 온 세상을 갖게 된다</p>
-          <p class="phrase-en" id="phrase-en">“When we possess nothing, only then do we come to possess the whole world.”</p>
+          <p class="phrase-quote" id="phrase-text">Because the paradoxical truth of musoyu is that it’s only when we don’t possess a thing that the entire world can be ours.</p>
+          <p class="phrase-cite" id="phrase-cite"><em>Pure and Fragrant</em>, p. 231</p>
         </div>
         <div class="phrase-side">
           <span class="phrase-seal" lang="ko" aria-hidden="true">法頂</span>
           <p class="phrase-meta"><span id="today-line">Today</span><br /><span lang="ko">법정 스님의 말씀</span></p>
-          <p class="phrase-source">Source: <a href="https://www.korea.kr/news/weekendView.do?newsId=148865494">Korea Policy Briefing</a></p>
           <p class="phrase-tools"><button class="phrase-copy" id="copy-btn" type="button">Copy</button><span class="copy-status" id="copy-status" aria-live="polite"></span> · <a href="https://x.com/BeopjeongSeunim">Daily passage on X →</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-copy">
-        <p>Maintained by Matty Wegehaupt (<span lang="ko">오상진</span>), professor of East Asian history at Lawrence University and translator of both English collections above. His translator site: <a href="https://banglangdang.vercel.app/">banglangdang.vercel.app</a>.</p>
-        <p>Non-commercial. Beopjeong's writings are shared in the spirit of <span lang="ko">법보시</span> (beopbosi, Dharma giving) — given freely, as he gave them.</p>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer" aria-hidden="true"></footer>
 
+  <script src="quotes.js"></script>
   <script>
     (function () {
       var d = new Date();
@@ -87,14 +80,33 @@
         el.textContent = d.toDateString();
       }
 
+      var Q = window.BJ_QUOTES || [];
+      var textEl = document.getElementById("phrase-text");
+      var citeEl = document.getElementById("phrase-cite");
+      if (Q.length) {
+        var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+        var q = Q[day % Q.length];
+        textEl.textContent = q[0];
+        citeEl.innerHTML = "";
+        var em = document.createElement("em");
+        em.textContent = q[1];
+        citeEl.appendChild(em);
+        if (q[3]) {
+          citeEl.appendChild(document.createTextNode(", "));
+          var a = document.createElement("a");
+          a.href = q[3];
+          a.textContent = q[2];
+          citeEl.appendChild(a);
+        } else if (/^p\. /.test(q[2])) {
+          citeEl.appendChild(document.createTextNode(", " + q[2]));
+        }
+      }
+
       var btn = document.getElementById("copy-btn");
       var status = document.getElementById("copy-status");
       btn.addEventListener("click", function () {
         var text =
-          document.getElementById("phrase-ko").textContent.trim() +
-          "\n" +
-          document.getElementById("phrase-en").textContent.trim() +
-          "\n— Beopjeong Seunim (법정 스님)";
+          "“" + textEl.textContent.trim() + "”\n— Beopjeong, " + citeEl.textContent.trim();
         function done() {
           status.textContent = "Copied.";
           setTimeout(function () {

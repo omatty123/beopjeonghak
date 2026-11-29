@@ -1675,3 +1675,22 @@ section.chapter { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw
   .bib-shelf { grid-template-columns: repeat(5, 1fr); gap: .8rem; }
   .bib-shelf li { break-inside: avoid; }
 }
+
+/* daily quote (English, rotating from quotes.js) */
+.phrase-quote {
+  position: relative; z-index: 1;
+  margin: 0 0 0.6rem; max-width: 40em;
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); font-weight: 500; line-height: 1.42;
+  color: #3a2218;
+}
+.phrase-quote::before {
+  content: "\201C"; position: absolute; left: -0.55em; top: -0.18em;
+  font-size: 2.6em; line-height: 1; color: #c4553a; opacity: 0.5; z-index: -1;
+}
+.phrase-cite { position: relative; z-index: 1; margin: 0; font-size: 0.95rem; color: #7a5a48; }
+.phrase-cite::before { content: "Beopjeong, "; }
+@media print { .phrase-quote::before { display: none; } }
+
+/* footer as the closing band only */
+.site-footer:empty { padding: 0; margin-top: clamp(2rem, 4vw, 3rem); }
+.site-footer:empty::before { margin: 0; }
