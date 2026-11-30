@@ -3,3 +3,4 @@ reader-prototype/
 tools/private-preview/
 .impeccable/
 .DS_Store
+__pycache__/
