@@ -2,7 +2,7 @@
 """Build the two 1977 Ssi'al-ui Sori source pages for beopjeonghak."""
 import html, pathlib
 
-SITE = pathlib.Path.home() / "workspaces/beopjeonghak"
+SITE = pathlib.Path(__file__).resolve().parents[2]
 BASE = "https://beopjeonghak.vercel.app/"
 
 HEAD = """<!doctype html>
@@ -26,23 +26,24 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="archive.css">
 </head>
 <body id="top" class="page-source-doc">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap masthead">
-      <p class="site-title">
-        <a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a>
-      </p>
+      <p class="site-title"><a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a></p>
       <nav class="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="collections.html"><span class="nav-num">01</span>Collections</a></li>
-          <li><a href="daily.html"><span class="nav-num">02</span>Daily Phrases</a></li>
-          <li><a href="biography.html"><span class="nav-num">03</span>Biography</a></li>
-          <li><a href="news.html"><span class="nav-num">04</span>News Updates</a></li>
-          <li><a href="research.html" aria-current="page"><span class="nav-num">05</span>Research</a></li>
-          <li><a href="sources.html"><span class="nav-num">06</span>Sources</a></li>
+          <li><a href="collections.html">Books</a></li>
+          <li><a href="writings.html" aria-current="location">Writings</a></li>
+          <li><a href="biography.html">Biography</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="daily.html">Daily Phrases</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="sources.html">Sources</a></li>
         </ul>
       </nav>
     </div>
@@ -50,7 +51,7 @@ HEAD = """<!doctype html>
 
   <main id="main" class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="research.html#archives">← Back to Research &amp; Primary Sources</a>
+      <a href="writings.html">← Writings</a>
       <span class="crumb-sep" aria-hidden="true">·</span>
       <a href="index.html">Beopjeonghak</a>
     </nav>
@@ -65,10 +66,10 @@ HEAD = """<!doctype html>
         <nav class="section-index" aria-label="Document sections">
           <p class="section-index-label">Contents</p>
           <ol>
-            <li><a href="#scan"><span class="nav-num">01</span>Page Scans</a></li>
-            <li><a href="#translation"><span class="nav-num">02</span>English Translation</a></li>
-            <li><a href="#original"><span class="nav-num">03</span>Original Text</a></li>
-            <li><a href="#notes"><span class="nav-num">04</span>Textual Notes</a></li>
+            <li><a href="#original">Korean original</a></li>
+            <li><a href="#translation">Working English translation</a></li>
+            <li><a href="#scan">Page scans</a></li>
+            <li><a href="#notes">Textual notes</a></li>
           </ol>
         </nav>
       </div>
@@ -158,11 +159,11 @@ def build(d):
         for i, (img, pg) in enumerate(d["imgs"])
     )
     page = HEAD.format(base=BASE, img0=d["imgs"][0][0], **{k: d[k] for k in ("title", "desc", "slug", "h1", "scope")})
-    page += SCAN.format(scan_ko=d["scan_ko"], issue_url=d["issue_url"], figs=figs)
-    page += SECTION.format(id="translation", num="02", h2="English Translation", ko="영문 번역",
-                           note=d["tr_note"], cls="", lang="", body=paras(d["en"]))
-    page += SECTION.format(id="original", num="03", h2="Original Text", ko="원문",
+    page += SECTION.format(id="original", num="01", h2="Korean original", ko="원문",
                            note=d["ko_note"], cls=" doc-prose-ko", lang=' lang="ko"', body=paras(d["ko"]))
+    page += SECTION.format(id="translation", num="02", h2="Working English translation", ko="영문 번역",
+                           note=d["tr_note"], cls="", lang="", body=paras(d["en"]))
+    page += SCAN.format(scan_ko=d["scan_ko"], issue_url=d["issue_url"], figs=figs)
     items = "\n\n".join(
         f'        <div class="gap-item">\n          <h3>{h}</h3>\n          <p>{p}</p>\n        </div>' for h, p in d["notes"]
     )
@@ -198,16 +199,16 @@ JUL = dict(
         ("quote", "“It is said that almighty God asked Adam, ‘Where are you?’ How should we understand this?”<br />“God asks every person, ‘Where are you in your world? So many of the years and days given to you have passed; how far along have you come?’ So what God says is something like this: ‘You have now lived forty-six years. How far along are you?’”"),
         "So the rabbi said.",
         "When the chief jailer heard his own age, he came to himself with a start, laid his hand on the rabbi’s shoulder, and cried, “Yes, that’s so!” But his heart was trembling.",
-        "The chief jailer had probably asked about Adam’s sin, but the rabbi’s answer meant: “You are Adam. The one God asks ‘Where are you?’ is you yourself.” Asked about the branch, he answered with the root. An answer like this is the teaching of a righteous person, the kind that brings light to an age. A true teaching is not a simple answer. It makes the one who asks open his eyes with a start. It brings about an essential opening of the eye (<em>gaean</em>, <span lang=\"zh-Hant\">開眼</span>).",
+        "The chief jailer had probably asked about Adam’s sin, but the rabbi’s answer meant: “You are Adam. The one God asks ‘Where are you?’ is you yourself.” Asked about the branch, he answered with the root. An answer like this is the teaching of a righteous person, the kind that brings light to an age. A true teaching is not a simple answer. It makes those who ask open their eyes with a start. It brings about an essential opening of the eye (<em>gaean</em>, <span lang=\"zh-Hant\">開眼</span>).",
         "So let us ask too. Where am I in my world? So many of the years and days given to me have passed; how far along have I come in my world? Where are we in our world? Our government? Our country? How far along, truly, has our people come?",
         "The teaching of Hasidism also says:",
-        ("quote", "“Every person is a new being in the world, called to fulfill his own particularity in the world. Truly, failing to do this is the very reason the coming of the Messiah is delayed.”"),
+        ("quote", "“Every person is a new being in the world, called to fulfill their own particularity in the world. Truly, failing to do this is the very reason the coming of the Messiah is delayed.”"),
         "Buber explains it this way. Everyone can come to God, but each person comes by a different way. Humanity’s greatest hope lies in these differences between people, in the fact that their abilities and inclinations differ. How much respect this shows for individual creativity and endless variety!",
         "For us today, philistines (<em>sokmul</em>, <span lang=\"zh-Hant\">俗物</span>) who only try to resemble one another in uniformity, are these not words to engrave deep within us? One enlightened sage cries out, “A God who could be received in only one way: what kind of God would that be?”",
         "And yet in the end the teaching of Hasidism tells us to forget ourselves, that is, to get free of self-attachment (<em>ajip</em>, <span lang=\"zh-Hant\">我執</span>). It says to begin with yourself, not to end with yourself. Make yourself the starting point, but not the goal. Know yourself, but do not be captured by yourself.",
         ("quote", "“Do not keep brooding over what you did wrong. Pour the strength of spirit you now waste on reproaching yourself into an active relationship with the world, as your calling is. Where you must turn your attention is not yourself but the world.”"),
         "After hearing good words, my blood seems to run clear and my breath comes easier. How much are we blinded and deafened in daily life by useless things and noises? The night is deep. A cuckoo (<em>dugyeonsae</em>) is crying as if it were coughing blood. Is it crying out, “How can you sleep in peace, blind and deaf?” I want to thank Father Jang Ik (<span lang=\"ko\">張益</span>), who translated these Hasidic teachings, and the library of the Seoul Province of the Society of St. Paul, which sent this book so I could read it in the mountains.",
-        ("quote", "“God dwells wherever human beings let him in.”"),
+        ("quote", "“God dwells wherever people make room for God.”"),
     ],
     ko=[
         "몇차례 비가 내리고 나더니 온 도량(道場)에 잡초가 무성하게 자라고 있다. 물론 풀 그 자체를 봐서는 결코 잡초일 수 없겠지만, 그 존재의미를 모르거나 그것을 필요로 하지 않는 쪽에서 보면 귀찮은 잡초일 수밖에 없다. 미적미적 미루어 오다가 며칠 전부터 호미를 들고 김을 매기로 했다. 언제하여도 내가 해치워야 할 일이니까. 호락질이라 종일을 매도 줄지 않는다. 반쯤 매고 나면, 처음 맨 곳에서 다시 새 풀이 돋아오른다. 번뇌무진(煩惱無盡)이라더니 잡초도 무진인가. 그렇다 하더라도 여름내 나는 이런 김매기를 계속할 것이다. 심전(心田)을 개간하는 의지력을 가지고.",
@@ -235,6 +236,7 @@ JUL = dict(
         ("quote", "“하느님은 인간이 받아들이는 곳이면 어디서나 머무십니다”"),
     ],
     notes=[
+        ("Reading note", '<a href="reading-notes.html#two-issues">See the two 1977 journal issues that carry Beopjeong’s byline</a>.'),
         ("Not in Yeo Taedong’s 2021 inventory",
          "Yeo Taedong’s 2021 study of Beopjeong’s 1970s writing states that Beopjeong published nothing in <em>Ssi’al-ui Sori</em> in 1977 (<span lang=\"ko\">1977년에 접어들어 법정은 &lt;씨알의 소리&gt;에 글을 싣지 않는다</span>, <em>Journal of Buddhism and Society</em> 13:1, p. 74). This issue’s table of contents lists <span lang=\"ko\">某月某日 … 法頂 · 42</span>, and the essay carries his byline."),
         ("Martin Buber, <cite>The Way of Man</cite>",
@@ -284,7 +286,7 @@ DEC = dict(
         "These days I am afraid to open the newspaper, because I do not know what horrible thing will have happened now. The explosives blast at Iri station, the miners buried at the Jangseong coal mine, the train collision at Jitan station, the fire at an industrial complex, the fire at some market, and so on: it was a year of one safety accident after another. Not acts of heaven and earth like last summer’s flood on the Anyang stream, but disasters caused by nothing but human carelessness. How many lives and how much property did they take? Why on earth must people suffer such huge losses in a single moment, after working with blood and sweat to escape poverty and live well? Accidents of every kind grow larger by the day. That our rate of traffic accidents and of the deaths and injuries they cause is the highest in the world is shameful, but before that it is a grave matter. Compared with countries like Japan or the United States, our accident rate is 25 times higher and our death rate 44 times higher. What does this mean?",
         "There is no need to ask further. Is it not the result of disregarding human dignity? Should a person’s worth be this cheap? It is the frightening result of disregarding human life while running bloodshot after the accumulation of material output (<em>mullyang</em>, <span lang=\"zh-Hant\">物量</span>). One day last September more than 7,800 children came down with mass food poisoning from bad school-lunch bread (surely the first time such a thing has happened since Dangun), and one child, pitifully, died. Stories of polluted food are nothing new.",
         "And because these things arise less from the mistakes of a few people than as cause and effect from corruption tangled into the structure, we are led to look back at ourselves today.",
-        "Take the explosion at Iri station. Everyone is pinning all the responsibility on one escort, but he only showed a possibility that was fully present to go off here and there countless times; its structural background is scattered everywhere. We must see clearly where the vicious circle comes from, in which rescuers at a mine accident themselves have to be rescued.",
+        "Take the explosion at Iri station. Everyone is pinning all the responsibility on one escort. Yet what that person brought to light could have happened any number of times, in any number of places. The underlying conditions are everywhere. We must see clearly where the vicious circle comes from, in which rescuers at a mine accident themselves have to be rescued.",
         "In the film <cite>The Towering Inferno</cite>, on the day of a party celebrating the completion of a 135-story building, the gauges in the building’s central control room show several places where the lights have not come on. Somewhere in the huge building the wiring has gone wrong. Finally a fire breaks out in a room on the 81st floor, and the alarms and sprinklers do not work. Even as the fire spreads and reaches a dangerous stage, the building’s owner, drunk on his own face and self-display, makes little of it.",
         "The cause of the accident was that the owner’s son-in-law, a young electrical contractor, did not use wire of the gauge specified in the design but used thinner wire and pocketed the difference. When the fire spreads through the whole building, it turns into a giant monster and takes many lives. As the original title has it, the building becomes a burning inferno.",
         "Watching this film, we not only recalled the Daeyeongak fire on a Christmas Eve some years ago, but could not help thinking about something like the root cause of the many disasters in our country this year.",
@@ -294,7 +296,7 @@ DEC = dict(
                  "A white crane, a bitter peach in its beak,<br />flies a thousand <em>li</em> and rests once.<br />It means to go to Penglai Mountain<br />and make this its provision.<br />Before it arrives its feathers break and fall;<br />parted from the flock, its heart aches.<br />It wants to go back to its old nest,<br />but its wife and young do not know it."]),
         ("h", "5"),
         "For a while it was reported that the universities had expelled the “senseless” students and, through the work of faculty reappointment, cut away a good many of the professors to be cut, so that an atmosphere for study was being nicely established.",
-        "These days there is not enough type (<em>hwalja</em>, <span lang=\"zh-Hant\">活字</span>), so that, so to speak, it is an age in which what people mean cannot be properly set in type. As the “Letter to the Ssi’al” said, it is a reality in which “a person who speaks must first throw away a thousand words inside himself before saying one, and a person who writes must first cut away a hundred lines with his own hand before writing one.”",
+        "These days there is not enough type (<em>hwalja</em>, <span lang=\"zh-Hant\">活字</span>), so that, so to speak, it is an age in which what people mean cannot be properly set in type. As the “Letter to the Ssi’al” said, it is a reality in which “before speakers say one word, they must first throw away a thousand within themselves, and before writers write one line, they must first cut away a hundred with their own hands.”",
         "A closed society is a society where speech is shut; an open society is a society where speech is open. If our national strength has grown so high that foreign countries look on it with envy, should we not also live saying what we have to say, as others do? Our feet have stood on the highest summit in the world (Everest). This is something for all of us to think about.",
         "Not long ago the newspapers reported something said by a French journalist who had come to our country, and it seemed worth listening to. Should the tower we built with our blood and sweat collapse so easily? Words are nothing more than a figure of speech, and one need not be too bound by words someone chattered freely. Yet somehow those words are still ringing in the ear inside my ear today.",
         ("h", "6"),
@@ -346,6 +348,7 @@ DEC = dict(
         ("box", ["筆者에게 사과드립니다. <br />씨올의 소리社"]),
     ],
     notes=[
+        ("Reading note", '<a href="reading-notes.html#two-issues">See the two 1977 journal issues that carry Beopjeong’s byline</a>.'),
         ("Not in Yeo Taedong’s 2021 inventory",
          "Yeo Taedong’s 2021 study states that Beopjeong published nothing in <em>Ssi’al-ui Sori</em> in 1977 (<em>Journal of Buddhism and Society</em> 13:1, p. 74). This issue’s table of contents lists <span lang=\"ko\">1977年을 돌아보며 … 法頂 · 23</span> in the year-end special section, and the essay carries his byline."),
         ("The editors’ apology",
@@ -357,8 +360,9 @@ DEC = dict(
     ],
 )
 
-for d in (JUL, DEC):
-    build(d)
+if __name__ == "__main__":
+    for d in (JUL, DEC):
+        build(d)
 
 
 # ------------------------------------------------ parallel layout (2026-11-28 redesign)
@@ -374,10 +378,8 @@ HEAD2 = HEAD.split('    <section class="research-head"')[0] + """    <header cla
 
 PAR = """
     <section id="text" class="doc-section" aria-label="Text">
-      <input type="checkbox" id="show-ko" class="show-ko" />
-      <label for="show-ko" class="show-ko-label">Show Korean</label>
       <div class="parallel">
-        <div class="pr pr-head"><div class="en">English translation</div><div class="ko">Korean, as printed in {date}</div></div>
+        <div class="pr pr-head"><div class="ko" id="original">Korean, as printed in {date}</div><div class="en" id="translation">Working English translation</div></div>
 {rows}
       </div>
     </section>
@@ -389,7 +391,7 @@ def _dim(img):
 
 def build_parallel(d):
     rows = "\n".join(
-        f'        <div class="pr"><div class="en">{paras([e], "")}</div><div class="ko" lang="ko">{paras([k], "")}</div></div>'
+        f'        <div class="pr"><div class="ko" lang="ko">{paras([k], "")}</div><div class="en">{paras([e], "")}</div></div>'
         for e, k in zip(d["en"], d["ko"]))
     figs = "\n".join(
         f'        <a href="images/{img}"><figure><img width="{_dim(img)[0]}" height="{_dim(img)[1]}" src="images/{img}" alt="{html.escape(d["alt"])}, page {pg}" loading="lazy" decoding="async" /><figcaption>p. {pg}</figcaption></figure></a>'
