@@ -1,5 +1,15 @@
 {
   "46": {
+    "reading_notes": {
+      "무소유": {
+        "label": "The orchid and the sunshine",
+        "url": "reading-notes.html#orchid"
+      },
+      "그 여름에 읽은 책": {
+        "label": "Three versions of the summer essay",
+        "url": "reading-notes.html#autumn"
+      }
+    },
     "description": "The title essay follows Beopjeong’s growing attachment to a potted orchid. Elsewhere in this collection he considers the restoration of Bulguksa, the reading of poetry, and what peace might mean on a divided peninsula.",
     "history": [
       {
@@ -46,11 +56,11 @@
     "original_cover_url": "https://www.yetnal.co.kr/shop/item.php?it_id=1342062835"
   },
   "51": {
-    "description": "Beopjeong tells the life of his own teacher, Hyobong. He follows him from childhood through ordination and Seon training, drawing on the sayings he had once collected from him.",
+    "description": "Beopjeong traces the life of his teacher Hyobong from childhood through ordination and Seon training. Alongside the events of that life come Hyobong’s own words, collected years earlier by his student.",
     "history": [
       {
         "label": "Writing about his teacher",
-        "text": "Beopjeong began his May 1984 preface by counting the eighteen years since Hyobong’s death. Time had changed how he understood the teacher he once saw at close quarters. As he reread the sayings he had compiled ten years earlier, he chose passages to place alongside particular moments in Hyobong’s life.",
+        "text": "Eighteen years had passed since Hyobong’s death when Beopjeong wrote the May 1984 preface. Distance made it easier to see a teacher once known at close quarters. Rereading the sayings collected ten years earlier, Beopjeong chose passages to accompany particular moments in Hyobong’s life.",
         "url": "http://ebook.cafe24app.com/book/51",
         "source": "Beopjeong’s preface · May 1984"
       },
@@ -83,8 +93,8 @@
         "source": "Beopjeong’s preface · 침묵에 귀 기울이라"
       },
       {
-        "label": "How he asked readers to use it",
-        "text": "In the preface dated December 2002, he describes adding explanations for readers new to Buddhism and leaving space for favorite Seon poems. Readers, he suggests, might linger over a passage as they would a mouthful of tea.",
+        "label": "Reading a passage slowly",
+        "text": "The December 2002 preface introduces explanations for readers new to Buddhism and a selection of favorite Seon poems. Beopjeong invites readers to linger over a passage as they would a mouthful of tea.",
         "url": "http://ebook.cafe24app.com/book/64",
         "source": "Beopjeong’s December 2002 preface · 침묵에 귀 기울이라"
       }
@@ -140,6 +150,12 @@
     "original_cover_url": "https://yakcaravan.co.kr/68/?idx=1541"
   },
   "66": {
+    "reading_notes": {
+      "그 여름에 읽은 책": {
+        "label": "Three versions of the summer essay",
+        "url": "reading-notes.html#autumn"
+      }
+    },
     "description": "Beopjeong’s first essay collection begins with the faces of tired passengers on a bus and ends with a letter to the Little Prince. He wrote these pieces while living at Daraeheon, his quarters at Bongeunsa in Seoul.",
     "history": [
       {
@@ -182,7 +198,7 @@
     "original_cover_url": "https://www.sinbadbook.com/ez/mall.php?cat=001001003&no=8590&query=view"
   },
   "67": {
-    "description": "Beneath a tree he planted fifteen years earlier, Beopjeong listens to birds and worries over a nest whose mother has disappeared. In the same preface he recalls stones and broken glass he saw on a recent visit to the square outside the provincial offices in Gwangju.",
+    "description": "Fifteen years after planting a tree, Beopjeong sits in its shade and listens to the birds. The preface moves from the fate of nestlings whose mother has disappeared to the stones and broken glass scattered in the square outside the provincial offices in Gwangju.",
     "history": [
       {
         "label": "Gwangju in the 1989 preface",
@@ -277,13 +293,13 @@
     "history": [
       {
         "label": "A pilgrimage commissioned by a newspaper",
-        "text": "The Chosun Ilbo planned the three-month journey for its seventieth anniversary. Beopjeong set out in November 1989. When sending dispatches from the road proved impractical, he kept notes and took photographs. After his return he used them to write a weekly installment from March through November 1990.",
+        "text": "The Chosun Ilbo planned the three-month journey for its seventieth anniversary. Beopjeong set out in November 1989. Sending dispatches from the road proved impractical. The notebooks and photographs from the trip became the basis for a weekly series that ran from March through November 1990.",
         "url": "http://ebook.cafe24app.com/book/70",
         "source": "Beopjeong’s May 1991 preface · 영혼의 큰 울림을 준 인도 여행"
       },
       {
         "label": "A traveling edition",
-        "text": "In May 2006, fifteen years after publication, he introduced a new format designed to be carried on a journey. What came back to him as he prepared it was the sunrise over the Himalayan peaks near Darjeeling.",
+        "text": "In May 2006, fifteen years after publication, Beopjeong introduced an edition designed to be carried on a journey. Preparing it brought back the sight of sunrise over the Himalayan peaks near Darjeeling.",
         "url": "http://ebook.cafe24app.com/book/70",
         "source": "Beopjeong’s May 2006 preface · 다시 책을 만들며"
       }
@@ -304,13 +320,13 @@
     "history": [
       {
         "label": "The move to Gangwon",
-        "text": "Beopjeong dates his move to late April 1992. In the January 1993 preface he places these essays after Totally Empty Abundance and describes writing as he would to a close acquaintance, choosing words he might use in a letter.",
+        "text": "Beopjeong dates the move to late April 1992. The January 1993 preface places these essays after Totally Empty Abundance and describes the intended tone as that of a letter to a close acquaintance.",
         "url": "http://ebook.cafe24app.com/book/71",
         "source": "Beopjeong’s original preface · 날마다 새롭게 태어나기 위하여"
       },
       {
         "label": "What changed in revision",
-        "text": "For the revised edition, he corrected misprints and adjusted some awkward phrasing. The preface, dated summer 2001, recounts receiving a letter from a young man serving a prison sentence who wanted to tell him what their earlier encounter had meant.",
+        "text": "Beopjeong corrected misprints and smoothed some awkward phrasing for the revised edition. In the summer 2001 preface, a young reader writes from prison about finding this book in detention. Reading it through, then reading it again, gave the writer the courage to go on.",
         "url": "http://ebook.cafe24app.com/book/71",
         "source": "Beopjeong’s preface to the revised edition · 개정판을 내며"
       }
@@ -373,7 +389,7 @@
       },
       {
         "label": "After Letters from the Cabin",
-        "text": "The May 2004 preface explicitly takes up the story after Letters from the Cabin. It finds him with seeds and seedlings ready while the mountain weather still keeps him from planting.",
+        "text": "The May 2004 preface takes up the story after Letters from the Cabin. The seeds and seedlings are ready, but the mountain weather still keeps Beopjeong’s field bare.",
         "url": "http://ebook.cafe24app.com/book/73",
         "source": "Beopjeong’s preface · 봄에 책을 내며"
       }
@@ -466,7 +482,7 @@
     "history": [
       {
         "label": "Building at the cabin",
-        "text": "The first essay opens with a month of work. Two men from below the mountain help Beopjeong build a room with earth bricks supplied by a potter. Past trouble lighting a fire in high winds guides their decision about which way the firebox should face.",
+        "text": "The first essay opens with a month of work. Two workers from below the mountain help Beopjeong build a room with earth bricks supplied by a potter. Past trouble lighting a fire in high winds guides their decision about which way the firebox should face.",
         "url": "http://ebook.cafe24app.com/book/77",
         "source": "Opening essay · 흙방을 만들며"
       },
@@ -594,7 +610,7 @@
     "history": [
       {
         "label": "A monthly letter from the mountains",
-        "text": "In November 2008 Beopjeong explains that he wrote one piece each month for the Malgo Hyanggiropge bulletin as a way to stay in touch while he lived alone in the mountains.",
+        "text": "Writing alone in the mountains in November 2008, Beopjeong describes the monthly pieces for the Malgo Hyanggiropge bulletin as a way of keeping in touch with the world.",
         "url": "http://ebook.cafe24app.com/book/82",
         "source": "Beopjeong’s preface · 가을에 책을 내며"
       },

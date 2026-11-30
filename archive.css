@@ -126,3 +126,34 @@ section[id], .parallel [id] { scroll-margin-top: 7rem; }
   .parallel .en { padding-bottom: .5rem; }
 }
 @media (max-width: 680px) { section[id], .parallel [id] { scroll-margin-top: 1rem; } }
+.reading-guide { max-width: 70rem; }
+.reading-crumb { padding-top: 1.4rem; font-size: .93rem; color: var(--ink-tertiary); }
+.reading-head { padding: 1.35rem 0 1.8rem; border-bottom: 1px solid var(--ink); }
+.reading-head h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); letter-spacing: -.04em; line-height: 1.12; margin: 0; }
+.reading-head p { margin: .8rem 0 0; max-width: 48rem; font-size: 1.18rem; }
+.reading-layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); gap: clamp(1.7rem, 4.2vw, 4.5rem); }
+.reading-index { display: grid; gap: .55rem; align-content: start; position: sticky; top: 6.5rem; align-self: start; padding-top: 2rem; }
+.reading-prose { min-width: 0; max-width: 47rem; }
+.reading-prose section { padding: 1.75rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
+.reading-prose h2 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 2.5vw, 2.15rem); line-height: 1.18; }
+.reading-prose p { font-size: 1.08rem; line-height: 1.65; margin: .76rem 0; }
+.reading-prose .reading-sources { font-size: .94rem; line-height: 1.65; }
+.reading-table { overflow-x: auto; margin: 1rem 0; }
+.reading-table table { border-collapse: collapse; width: 100%; }
+.reading-table caption { text-align: left; padding: .3rem 0 .7rem; font-weight: 600; }
+.reading-table th, .reading-table td { border-bottom: 1px solid var(--rule); padding: .55rem .65rem; text-align: left; vertical-align: top; font-size: .95rem; }
+.reading-table thead th { background: var(--archive-wash); }
+.reading-table th[scope=row] { font-weight: 600; }
+.home-reading { margin-top: 2.5rem; border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+.home-notes { margin: 1.1rem 0 .6rem; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; }
+.home-notes a { display: block; text-decoration: none; }
+.home-notes h3 { font-size: 1.2rem; color: var(--pine); }
+.home-notes a:hover h3 { text-decoration: underline; }
+.home-notes p { color: var(--ink-secondary); margin: .5rem 0; line-height: 1.48; }
+@media(max-width:680px) {
+ .reading-layout { grid-template-columns: 1fr; gap: 0; }
+ .reading-index { display: flex; flex-wrap: wrap; gap: .4rem 1rem; position: static; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+ .reading-table th, .reading-table td { padding: .45rem .3rem; font-size: .85rem; }
+ .home-notes { grid-template-columns: 1fr; gap: .75rem; }
+}
+@media print { .reading-index { display: none; } .reading-layout { display: block; } .reading-table { overflow: visible; } }

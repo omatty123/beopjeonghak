@@ -42,6 +42,52 @@
   line-height: 1.4;
 }
 
+.book-hero.has-cover-pair {
+  grid-template-columns: minmax(18rem, 0.88fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4.6vw, 3.8rem);
+}
+
+.book-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.8vw, 1.3rem);
+  align-items: start;
+  min-width: 0;
+}
+
+.book-gallery > .book-cover {
+  grid-area: auto;
+  min-width: 0;
+}
+
+.book-gallery .cover-frame {
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  height: clamp(10rem, 23vw, 15.5rem);
+}
+
+.book-gallery .cover-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 3px rgb(49 32 18 / 12%));
+}
+
+.book-cover figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cover-note {
+  display: block;
+  margin-top: 0.35rem;
+}
+
 .book-year {
   margin: 0 0 0.65rem;
   color: var(--pine);
@@ -338,10 +384,37 @@
   .book-body { padding-top: 1.4rem; }
 }
 
+@media screen and (max-width: 48rem) {
+  .book-hero.has-cover-pair {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "year" "title" "english" "covers" "lede" "links" "read";
+    grid-template-rows: auto;
+    gap: 0.25rem;
+  }
+
+  .has-cover-pair .book-heading { display: contents; }
+  .has-cover-pair .book-year { grid-area: year; margin: 0; }
+  .has-cover-pair h1 { grid-area: title; }
+  .has-cover-pair .book-title-en { grid-area: english; }
+  .has-cover-pair .book-lede { grid-area: lede; margin-top: 0.6rem; }
+  .has-cover-pair .book-sections { grid-area: links; margin-top: 0.6rem; }
+  .has-cover-pair .book-heading > p:last-child { grid-area: read; }
+
+  .book-gallery {
+    grid-area: covers;
+    width: min(100%, 25rem);
+    margin-block: 0.9rem 0.3rem;
+  }
+
+  .book-gallery .cover-frame { height: clamp(8.5rem, 52vw, 14rem); }
+}
+
 @media print {
   .book-main.wrap { max-width: none; padding: 0; }
   .book-breadcrumb, .book-sections, .book-foot { display: none; }
   .book-hero { grid-template-columns: 5rem 1fr; gap: 1rem; padding-bottom: 1rem; }
+  .book-hero.has-cover-pair { grid-template-columns: 12rem 1fr; }
+  .book-gallery .cover-frame { height: 8rem; }
   .book-cover img { box-shadow: none; }
   .book-heading h1 { font-size: 2rem; }
   .book-body { display: block; padding-top: 1rem; }

@@ -169,7 +169,7 @@ def edition_html(records):
     return '<dl class="edition-list">' + "\n".join(rows) + '</dl>'
 
 
-def render_contents(groups, translations):
+def render_contents(groups, translations, reading_notes):
     used = set()
     result = []
     for i, section in enumerate(groups):
@@ -182,17 +182,55 @@ def render_contents(groups, translations):
                 english, page = translations[key]
                 href = f"{PDF}#page={page + 22}"
                 qualifier += f' <small class="toc-cite">{text_link(href, f"{english} · p. {page}")}</small>'
-                used.add(key)
+            if key in reading_notes:
+                note = reading_notes[key]
+                link = text_link(note["url"], note["label"])
+                qualifier += f' <small class="toc-cite">Reading note · {link}</small>'
+            used.add(key)
             rows.append(f'<li><span lang="ko">{escape(title)}</span>{qualifier}</li>')
         result.append(f'<details class="toc-part" id="contents-{i+1}"' + (" open>" if i == 0 else ">") +
                       f'<summary><span{lang}>{escape(section.label)}</span></summary>\n<ol>\n' +
                       "\n".join(rows) + '\n</ol></details>')
-    if used != set(translations):
+    if not used.issuperset(translations):
         raise ValueError("A Korean anthology counterpart is absent from the contents")
+    if not used.issuperset(reading_notes):
+        raise ValueError("A reading note has no matching Korean contents entry")
     return "\n".join(result)
 
 
-def render(book, shelf_entry, editorial, anthology, header):
+def cover_figure(src, alt, caption):
+    referrer = ' referrerpolicy="no-referrer"' if src.startswith("https://") else ""
+    src = escape(src, quote=True)
+    return (f'<figure class="book-cover"><a class="cover-frame" href="{src}"{referrer}>'
+            f'<img src="{src}"{referrer} alt="{escape(alt, quote=True)}"></a>'
+            f'<figcaption>{caption}</figcaption></figure>')
+
+
+def cover_gallery(number, korean, imprint, historical, source_record):
+    reader = f"http://ebook.cafe24app.com/book/{number}"
+    digital_caption = ('<strong>Digital edition</strong> ' +
+                       text_link(reader, "Malgo Hyanggiropge Foundation"))
+    image = f"images/books/ko-{number}.jpg"
+    if not historical or not historical.get("src"):
+        if source_record:
+            note = text_link(source_record, "See the original print cover in the catalogue record.")
+        else:
+            publisher, year = imprint.split(", ", 1)
+            note = escape(f"An image of the {year} {publisher} edition awaits verification.")
+        caption = f'{digital_caption}<span class="cover-note">{note}</span>'
+        return cover_figure(image, f"Digital edition of {korean}", caption)
+    source = text_link(historical["source_url"], historical["credit"])
+    label = escape(f'{historical["edition"]} · {historical["date"]}')
+    historical_caption = f'<strong>{label}</strong> {source}'
+    if historical.get("related_edition"):
+        record = historical["related_edition"]
+        historical_caption += f'<span class="cover-note">{text_link(record["url"], record["label"])}</span>'
+    first = cover_figure(historical["src"], historical["alt"], historical_caption)
+    digital = cover_figure(image, f"Digital edition of {korean}", digital_caption)
+    return f'<div class="book-gallery" role="group" aria-label="Book covers">{first}\n{digital}</div>'
+
+
+def render(book, shelf_entry, editorial, historical, anthology, header):
     number = book["seq"]
     korean = book["title"]
     english, imprint = shelf_entry
@@ -203,9 +241,10 @@ def render(book, shelf_entry, editorial, anthology, header):
     title = f"{korean} · {english} | Beopjeonghak"
     description = editorial.get("description") or f"Publication history and Korean contents of {english}."
     groups = contents(book)
+    reading_notes = {title_key(title): note for title, note in editorial.get("reading_notes", {}).items()}
     history = editorial["history"]
-    original = editorial.get("original_cover_url")
-    cover_note = f' {text_link(original, "View the first-edition cover")}.' if original else ""
+    gallery = cover_gallery(number, korean, imprint, historical, editorial.get("original_cover_url"))
+    hero_class = "book-hero has-cover-pair" if historical and historical.get("src") else "book-hero"
     sources = "\n".join(f'<li>{text_link(s["url"], s["label"])}</li>' for s in editorial["sources"])
     translations = {
         title_key(anthology[pos - 1]["title_ko"]): (anthology[pos - 1]["title_en"], PRINT_PAGES[pos - 1])
@@ -237,9 +276,8 @@ def render(book, shelf_entry, editorial, anthology, header):
 {header}
 <main class="book-main wrap" id="main">
 <nav class="book-breadcrumb" aria-label="Breadcrumb"><a href="collections.html">Books</a> / <span lang="ko">{escape(korean)}</span></nav>
-<section class="book-hero" aria-labelledby="book-title">
-<figure class="book-cover"><a href="{image}"><img src="{image}" alt="Cover of the foundation’s web-book {escape(korean, quote=True)}"></a>
-<figcaption>Cover of the foundation’s digital edition.{cover_note}</figcaption></figure>
+<section class="{hero_class}" aria-labelledby="book-title">
+{gallery}
 <div class="book-heading"><p class="book-year">{escape(genre)} · {escape(imprint)}</p>
 <h1 id="book-title" lang="ko">{escape(korean)}</h1><p class="book-title-en">{escape(english)}{title_label}</p>
 <p class="book-lede">{escape(editorial.get("description", ""))}</p>
@@ -250,7 +288,7 @@ def render(book, shelf_entry, editorial, anthology, header):
 {edition_html(history)}</section>
 <section class="book-section" id="contents"><h2>Korean contents</h2>
 <p>{contents_note}{english_note}</p>
-{render_contents(groups, translations)}</section>
+{render_contents(groups, translations, reading_notes)}</section>
 </div><aside class="book-aside"><h2 id="sources">Sources</h2><ul>{sources}</ul></aside></div>
 <footer class="book-foot"><a href="collections.html">Return to Books</a></footer></main>
 </body></html>
@@ -264,6 +302,7 @@ def main():
     args = cli.parse_args()
     shelf = read_shelf()
     editions = json.loads(args.editions.read_text())
+    covers = json.loads(Path(__file__).with_name("covers.json").read_text())
     aligned = {}
     for line in (args.corpus / "data/align-pf.jsonl").read_text().splitlines():
         x = json.loads(line)
@@ -275,7 +314,7 @@ def main():
     for number, entry in sorted(shelf.items()):
         path = args.corpus / "raw/korean" / f"{number}.json"
         book = json.loads(path.read_text())
-        rendered = render(book, entry, editions[str(number)], aligned, header)
+        rendered = render(book, entry, editions[str(number)], covers.get(str(number)), aligned, header)
         (SITE / f"book-{number}.html").write_text(rendered)
 
 

@@ -54,3 +54,7 @@ Single-page static website hosted on Vercel from `omatty123/beopjeonghak` (local
 2. Practice *musoyu* in layout: remove heavy borders, redundant boxes, and corporate chrome so typography, whitespace, and photography do the work.
 3. Treat bilingual English and Korean (Hangul/Hanja) typography as equal, harmonious structural partners.
 4. Keep every reading path, free PDF link, daily phrase copy action, and source citation effortless to reach and clean to print in greyscale.
+
+## Editorial language
+
+Use singular *they*, a neutral noun, or a natural plural when the Korean leaves a person’s gender open. Preserve meaningful distinctions in the original Korean and quote published English as printed. Ground interpretive notes in the Korean passage or edition cited, and credit a scholar or translator for their own reading.
