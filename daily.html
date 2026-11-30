@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <title>Daily Phrases — Beopjeonghak</title>
-  <meta name="description" content="A passage by Beopjeong in Korean, with a provisional English translation and a source citation." />
+  <meta name="description" content="A passage by Beopjeong in Korean, with an English translation and a source citation." />
   <meta property="og:title" content="Daily phrases | Beopjeonghak" />
-  <meta property="og:description" content="A passage by Beopjeong in Korean, with a provisional English translation and a source citation." />
+  <meta property="og:description" content="A passage by Beopjeong in Korean, with an English translation and a source citation." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://beopjeonghak.vercel.app/daily.html" />
   <meta property="og:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Daily phrases | Beopjeonghak" />
-  <meta name="twitter:description" content="A passage by Beopjeong in Korean, with a provisional English translation and a source citation." />
+  <meta name="twitter:description" content="A passage by Beopjeong in Korean, with an English translation and a source citation." />
   <meta name="twitter:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -46,7 +46,7 @@
   <main id="main" class="wrap">
     <!-- 02. DAILY PHRASES -->
     <section id="daily" class="chapter" aria-labelledby="heading-daily">
-      <div class="chapter-head">
+      <div class="chapter-head visually-hidden">
         <div class="chapter-title-group">
           <span class="chapter-num">02</span>
           <h1 id="heading-daily">Daily Phrases</h1>
@@ -54,40 +54,35 @@
         </div>
       </div>
 
-      <div class="daily-spread">
+      <figure class="daily-scene">
+        <img src="images/bulilam-gate.jpg" alt="Sunlit stone steps through a bamboo gate at Bulil-am hermitage" width="1024" height="767" />
         <div class="daily-reading">
           <p id="today-line" class="daily-date">From the collection</p>
           <blockquote class="daily-passage">
             <p id="phrase-ko" class="daily-original" lang="ko">아무것도 갖지 않을 때 비로소 온 세상을 갖게 된다는 것은 무소유의 또다른 의미이다.</p>
-            <p class="daily-label">Provisional English translation</p>
             <p id="phrase-text" class="daily-english">Only when we own nothing do we come to own the whole world. That is another meaning of musoyu.</p>
           </blockquote>
-          <p id="phrase-cite" class="daily-citation">Beopjeong, <cite lang="ko">무소유</cite>, <a href="http://ebook.cafe24app.com/book/46" lang="ko">“무소유”</a></p>
-          <p id="book-record" class="daily-citation"><a href="book-46.html#contents">Book edition and Korean contents</a></p>
-
-          <nav id="daily-nav" class="daily-controls" aria-label="Browse passages" hidden>
-            <a id="previous-day" href="daily.html">← Yesterday</a>
-            <a id="today-link" href="daily.html" hidden>Today</a>
-            <a id="next-day" href="daily.html" hidden>Next day →</a>
-          </nav>
-          <div id="share-tools" class="daily-share" hidden>
-            <a id="permalink" href="?p=c41aa8fe9e">Passage link</a>
-            <button class="phrase-copy" id="copy-btn" type="button">Copy passage and link</button>
-          </div>
-          <p id="copy-status" class="daily-status" role="status"></p>
-          <div id="manual-copy" class="daily-manual" hidden>
-            <label for="copy-field">Select and copy the passage and its link</label>
-            <textarea id="copy-field" rows="5" readonly></textarea>
-          </div>
-          <noscript><p>A selection from <span lang="ko">무소유</span> is shown here. Enable JavaScript to open a dated or shared passage.</p></noscript>
+          <p id="phrase-cite" class="daily-citation">— <span lang="ko">법정</span>, <cite lang="ko">『무소유』</cite> <a href="http://ebook.cafe24app.com/book/46" lang="ko">「무소유」</a></p>
         </div>
+      </figure>
 
-        <figure class="daily-plate">
-          <img src="images/bulilam-gate.jpg" alt="Sunlit stone steps through a bamboo gate at Bulil-am hermitage" width="1024" height="767" />
-          <figcaption>On the path to Bulil-am hermitage, Songgwangsa. Photograph by Matty Wegehaupt.</figcaption>
-        </figure>
+      <div class="daily-tools">
+        <p id="daily-nav" class="daily-controls" hidden>
+          <a id="previous-day" href="daily.html">← Yesterday</a>
+          <a id="today-link" href="daily.html" hidden>Today</a>
+          <a id="next-day" href="daily.html" hidden>Next day →</a>
+          <span id="share-tools" class="daily-share" hidden><a id="permalink" href="?p=c41aa8fe9e">Link</a> <button class="phrase-copy" id="copy-btn" type="button">Copy</button></span>
+          <a href="https://x.com/BeopjeongSeunim">On X</a>
+        </p>
+        <p id="copy-status" class="daily-status" role="status"></p>
+        <div id="manual-copy" class="daily-manual" hidden>
+          <label for="copy-field">Select and copy the passage and its link</label>
+          <textarea id="copy-field" rows="5" readonly></textarea>
+        </div>
+        <noscript><p>A selection from <span lang="ko">무소유</span> is shown here. Enable JavaScript to open a dated or shared passage.</p></noscript>
+        <p class="daily-caption">On the path to Bulil-am hermitage, Songgwangsa. Photograph by Matty Wegehaupt.</p>
+        <img class="daily-plaque" src="images/bangnangdang-plaque.png" alt="방랑당 放浪堂" lang="ko" width="500" height="325" />
       </div>
-      <p class="daily-social"><a href="https://x.com/BeopjeongSeunim">Daily passages on X →</a></p>
     </section>
   </main>
 

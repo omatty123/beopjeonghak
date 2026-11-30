@@ -1,0 +1,15 @@
+/* Passages: each daily passage in the paragraph it comes from. */
+.breadcrumb { margin: 0 0 1rem; font-size: .9rem; }
+.pass-intro { max-width: 44rem; color: var(--ink-secondary); }
+.pass-toc { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1.2rem 0 2rem; padding: 0; list-style: none; font-size: .95rem; }
+.pass-count { color: var(--ink-tertiary); font-size: .85rem; }
+.pass-group { margin-top: 2.5rem; }
+.pass-group h2 { margin: 0 0 .3rem; font-size: 1.4rem; }
+.pass-book { margin: 0 0 1rem; font-size: .88rem; color: var(--ink-secondary); }
+.pass { max-width: 46rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.pass:target { background: var(--paper-subtle); outline: 1rem solid var(--paper-subtle); }
+.pass-context p { margin: 0 0 .5rem; line-height: 1.85; color: var(--ink-secondary); word-break: keep-all; }
+.pass-context mark { background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.pass-english { margin: .6rem 0 0; font-weight: 500; color: var(--ink); }
+.pass-cite { margin: .4rem 0 0; font-size: .85rem; color: var(--ink-tertiary); }
+@media print { .pass-toc, .breadcrumb { display: none; } .pass { break-inside: avoid; } }
