@@ -47,31 +47,48 @@
   const status = byId("copy-status");
 
   byId("phrase-ko").textContent = korean;
+  // Long passages get a smaller size and longer lines so they stay inside the photo.
+  byId("phrase-ko").closest(".daily-reading").classList.toggle("is-long", korean.length > 80);
   byId("phrase-text").textContent = english;
+  // One attribution line. Korean books take 『book』 「essay」; English sources keep italics and quotes.
+  const korean_source = /[가-힣]/.test(source);
+  const plainTitle = title.replace(/^[“"]+|[”"]+$/g, "");
   const book = document.createElement("cite");
-  book.textContent = source;
   const essay = document.createElement("a");
-  essay.href = trace.endsWith(".html") ? trace + "#original" : trace;
-  essay.textContent = title;
-  if (/[가-힣]/.test(source)) book.lang = "ko";
-  if (/[가-힣]/.test(title)) essay.lang = "ko";
-  byId("phrase-cite").replaceChildren("Beopjeong, ", book, ", ", essay);
+  // Korean-book passages open their entry on passages.html (the paragraph, book and essay number);
+  // the foundation reader has no address for a single essay.
+  essay.href = trace.endsWith(".html") ? trace + "#original" : "passages.html#" + id;
+  if (korean_source) {
+    book.lang = "ko";
+    book.textContent = "『" + source + "』";
+    essay.lang = "ko";
+    essay.textContent = "「" + plainTitle + "」";
+  } else {
+    book.textContent = source;
+    essay.textContent = title;
+    if (/[가-힣]/.test(title)) essay.lang = "ko";
+  }
+  const author = document.createElement("span");
+  author.lang = "ko";
+  author.textContent = "법정";
+  // The book title opens our book page (edition and contents); the essay title opens the source.
   const foundationBook = /^https?:\/\/ebook\.cafe24app\.com\/book\/(\d+)\/?$/.exec(trace);
-  const bookRecord = byId("book-record");
-  bookRecord.hidden = !foundationBook;
+  let bookNode = book;
   if (foundationBook) {
     const number = foundationBook[1];
-    const page = number === "63" ? "standing-people.html" : "book-" + number + ".html";
-    bookRecord.querySelector("a").href = page + "#contents";
+    bookNode = document.createElement("a");
+    bookNode.href = (number === "63" ? "standing-people.html" : "book-" + number + ".html") + "#contents";
+    bookNode.appendChild(book);
   }
+  byId("phrase-cite").replaceChildren("— ", author, ", ", bookNode, korean_source ? " " : ", ", essay);
   byId("permalink").href = permalink.href;
   todayLink.href = pageUrl().href;
 
   if (savedIndex >= 0) {
     byId("today-line").textContent = "From the passage archive";
-    previous.textContent = "← Previous passage";
+    previous.textContent = "← Previous";
     previous.href = pageUrl("p", quotes[wrap(index - 1)][5]).href;
-    next.textContent = "Next passage →";
+    next.textContent = "Next →";
     next.href = pageUrl("p", quotes[wrap(index + 1)][5]).href;
     next.hidden = false;
     todayLink.hidden = false;
@@ -98,7 +115,7 @@
     const shareUrl = permalink.protocol === "file:"
       ? new URL("daily.html" + permalink.search, "https://beopjeonghak.vercel.app/").href
       : permalink.href;
-    const text = korean + "\n\nProvisional English translation\n" + english +
+    const text = korean + "\n\n" + english +
       "\n\n" + byId("phrase-cite").textContent + "\n" + shareUrl;
     const manual = byId("manual-copy");
     try {
