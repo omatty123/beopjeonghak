@@ -2,7 +2,7 @@
 """Build the two 1977 Ssi'al-ui Sori source pages for beopjeonghak."""
 import html, pathlib
 
-SITE = pathlib.Path.home() / "workspaces/beopjeonghak"
+SITE = pathlib.Path(__file__).resolve().parents[2]
 BASE = "https://beopjeonghak.vercel.app/"
 
 HEAD = """<!doctype html>
@@ -26,23 +26,23 @@ HEAD = """<!doctype html>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="archive.css">
 </head>
 <body id="top" class="page-source-doc">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap masthead">
-      <p class="site-title">
-        <a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a>
-      </p>
+      <p class="site-title"><a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a></p>
       <nav class="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="collections.html"><span class="nav-num">01</span>Collections</a></li>
-          <li><a href="daily.html"><span class="nav-num">02</span>Daily Phrases</a></li>
-          <li><a href="biography.html"><span class="nav-num">03</span>Biography</a></li>
-          <li><a href="news.html"><span class="nav-num">04</span>News Updates</a></li>
-          <li><a href="research.html" aria-current="page"><span class="nav-num">05</span>Research</a></li>
-          <li><a href="sources.html"><span class="nav-num">06</span>Sources</a></li>
+          <li><a href="collections.html">Books</a></li>
+          <li><a href="writings.html" aria-current="location">Writings</a></li>
+          <li><a href="biography.html">Biography</a></li>
+          <li><a href="daily.html">Daily Phrases</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="sources.html">Sources</a></li>
         </ul>
       </nav>
     </div>
@@ -50,7 +50,7 @@ HEAD = """<!doctype html>
 
   <main id="main" class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="research.html#archives">← Back to Research &amp; Primary Sources</a>
+      <a href="writings.html">← Writings</a>
       <span class="crumb-sep" aria-hidden="true">·</span>
       <a href="index.html">Beopjeonghak</a>
     </nav>
@@ -65,10 +65,10 @@ HEAD = """<!doctype html>
         <nav class="section-index" aria-label="Document sections">
           <p class="section-index-label">Contents</p>
           <ol>
-            <li><a href="#scan"><span class="nav-num">01</span>Page Scans</a></li>
-            <li><a href="#translation"><span class="nav-num">02</span>English Translation</a></li>
-            <li><a href="#original"><span class="nav-num">03</span>Original Text</a></li>
-            <li><a href="#notes"><span class="nav-num">04</span>Textual Notes</a></li>
+            <li><a href="#original">Korean original</a></li>
+            <li><a href="#translation">Working English translation</a></li>
+            <li><a href="#scan">Page scans</a></li>
+            <li><a href="#notes">Textual notes</a></li>
           </ol>
         </nav>
       </div>
@@ -158,11 +158,11 @@ def build(d):
         for i, (img, pg) in enumerate(d["imgs"])
     )
     page = HEAD.format(base=BASE, img0=d["imgs"][0][0], **{k: d[k] for k in ("title", "desc", "slug", "h1", "scope")})
-    page += SCAN.format(scan_ko=d["scan_ko"], issue_url=d["issue_url"], figs=figs)
-    page += SECTION.format(id="translation", num="02", h2="English Translation", ko="영문 번역",
-                           note=d["tr_note"], cls="", lang="", body=paras(d["en"]))
-    page += SECTION.format(id="original", num="03", h2="Original Text", ko="원문",
+    page += SECTION.format(id="original", num="01", h2="Korean original", ko="원문",
                            note=d["ko_note"], cls=" doc-prose-ko", lang=' lang="ko"', body=paras(d["ko"]))
+    page += SECTION.format(id="translation", num="02", h2="Working English translation", ko="영문 번역",
+                           note=d["tr_note"], cls="", lang="", body=paras(d["en"]))
+    page += SCAN.format(scan_ko=d["scan_ko"], issue_url=d["issue_url"], figs=figs)
     items = "\n\n".join(
         f'        <div class="gap-item">\n          <h3>{h}</h3>\n          <p>{p}</p>\n        </div>' for h, p in d["notes"]
     )
@@ -357,8 +357,9 @@ DEC = dict(
     ],
 )
 
-for d in (JUL, DEC):
-    build(d)
+if __name__ == "__main__":
+    for d in (JUL, DEC):
+        build(d)
 
 
 # ------------------------------------------------ parallel layout (2026-11-28 redesign)
@@ -374,10 +375,8 @@ HEAD2 = HEAD.split('    <section class="research-head"')[0] + """    <header cla
 
 PAR = """
     <section id="text" class="doc-section" aria-label="Text">
-      <input type="checkbox" id="show-ko" class="show-ko" />
-      <label for="show-ko" class="show-ko-label">Show Korean</label>
       <div class="parallel">
-        <div class="pr pr-head"><div class="en">English translation</div><div class="ko">Korean, as printed in {date}</div></div>
+        <div class="pr pr-head"><div class="ko" id="original">Korean, as printed in {date}</div><div class="en" id="translation">Working English translation</div></div>
 {rows}
       </div>
     </section>
@@ -389,7 +388,7 @@ def _dim(img):
 
 def build_parallel(d):
     rows = "\n".join(
-        f'        <div class="pr"><div class="en">{paras([e], "")}</div><div class="ko" lang="ko">{paras([k], "")}</div></div>'
+        f'        <div class="pr"><div class="ko" lang="ko">{paras([k], "")}</div><div class="en">{paras([e], "")}</div></div>'
         for e, k in zip(d["en"], d["ko"]))
     figs = "\n".join(
         f'        <a href="images/{img}"><figure><img width="{_dim(img)[0]}" height="{_dim(img)[1]}" src="images/{img}" alt="{html.escape(d["alt"])}, page {pg}" loading="lazy" decoding="async" /><figcaption>p. {pg}</figcaption></figure></a>'

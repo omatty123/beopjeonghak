@@ -1,0 +1,91 @@
+.daily-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.daily-reading { min-width: 0; }
+.daily-date, .daily-label {
+  color: var(--ink-secondary);
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.daily-date {
+  margin: 0 0 1.2rem;
+  color: var(--pine);
+  font-variant-numeric: tabular-nums;
+}
+.daily-passage { margin: 0; }
+.daily-original {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 1.16rem + 1.3vw, 2.16rem);
+  line-height: 1.55;
+  letter-spacing: -.03em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.daily-label { margin: 1.45rem 0 .35rem; }
+.daily-english {
+  margin: 0;
+  font-size: clamp(1.08rem, 1rem + .38vw, 1.32rem);
+  line-height: 1.55;
+}
+.daily-citation { margin: .85rem 0 0; color: var(--ink-secondary); }
+.daily-citation cite[lang="ko"] { font-style: normal; }
+
+.daily-controls, .daily-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.25rem;
+}
+.daily-controls {
+  margin-top: 1.4rem;
+  padding-block: .55rem;
+  border-block: 1px solid var(--rule);
+  font-weight: 600;
+}
+.daily-share { padding-top: .4rem; font-size: .9rem; }
+.daily-controls a, .daily-share a, .daily-share button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.daily-status, .daily-manual, .daily-reading noscript p {
+  margin: .4rem 0 0;
+  font-size: .92rem;
+  color: var(--ink-secondary);
+}
+.daily-manual textarea {
+  display: block;
+  margin-top: .3rem;
+  width: 100%;
+  padding: .65rem;
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink-tertiary);
+}
+
+.daily-plate { margin: 0; }
+.daily-plate img { display: block; width: 100%; height: auto; }
+.daily-plate figcaption {
+  margin: .55rem 0 0;
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--ink-tertiary);
+}
+.daily-social { margin-top: 1.35rem; font-size: .9rem; }
+.daily-reading [hidden], .daily-status:empty { display: none; }
+
+@media (max-width: 760px) {
+  .daily-spread { grid-template-columns: 1fr; row-gap: 1.75rem; }
+}
+
+@media print {
+  .daily-spread { display: block; }
+  .daily-controls, .daily-share, .daily-status, .daily-manual, .daily-plate, .daily-social { display: none; }
+}
