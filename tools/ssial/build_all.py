@@ -10,7 +10,6 @@ SITE = B.SITE
 PF = json.load(open(pathlib.Path(__file__).parent / 'pf_links.json'))
 PARALLEL = set(os.environ.get('PARALLEL', '').split(',')) - {''}
 LISTS = {'Unclear readings': 'unclear', 'Misprints, kept as printed in the Korean': 'misprints'}
-PF_URL = 'https://www.buddhism.or.kr/board/file_down.php?baidx=290943'
 SCANS = pathlib.Path.home() / 'Desktop/Project Beopjeong/ssial-ui-sori-scans'
 
 @lru_cache(maxsize=1)
@@ -67,7 +66,7 @@ def page(d):
         scan_ko=f"씨알의 소리 {d['issue']}, {d['pages']}쪽", issue_url=issue_urls().get(d['pdf'], 'https://www.ssialsori.org/45'),
         alt=f"Ssi'al-ui Sori {d['issue']} ({d['date']}), Beopjeong", imgs=scans(d),
         tr_note=f"Translated from the {d['date']} print", ko_note="Transcribed from the print; spelling as printed",
-        en=items(d['en']), ko=items(d['ko']), notes=[(h, ('<ul>' + ''.join('<li>' + html.escape(plain(x)) + '</li>' for x in d[LISTS[h]]) + '</ul>') if d['id'] in PARALLEL and h in LISTS and d.get(LISTS[h]) else plain(p)) for h, p in d['notes']] + [('Later in <em>Pure and Fragrant</em>', f'{html.escape(x["kind"])}: “{x["pf"]}” ({x["ch"]}, p. {x["page"]}; from {x["coll"]}). {x["what"]} <a href="writings.html#pure-and-fragrant">All links to the book</a>.') for x in PF if x['root'] == d['id']])
+        en=items(d['en']), ko=items(d['ko']), notes=[(h, ('<ul>' + ''.join('<li>' + html.escape(plain(x)) + '</li>' for x in d[LISTS[h]]) + '</ul>') if d['id'] in PARALLEL and h in LISTS and d.get(LISTS[h]) else plain(p)) for h, p in d['notes']] + [('Read with <em>Pure and Fragrant</em>', f'{html.escape(x["kind"])}: “{x["pf"]}” ({x["ch"].split(",")[0]}, p. {x["page"]}). {x["what"]} <a href="writings.html#pure-and-fragrant">All links to the book</a>.') for x in PF if x['root'] == d['id']])
     page['print_date'] = d['date']
     (B.build_parallel if PARALLEL and d['id'] in PARALLEL else B.build)(page)
 
@@ -152,8 +151,8 @@ def index(ds):
     <div class="gaps-grid">
 {tl}
     </div></section>
-    <section id="pure-and-fragrant" class="chapter"><div class="chapter-head"><div class="chapter-title-group"><h2>Roots of <em>Pure and Fragrant</em></h2><span class="chapter-ko" lang="ko">맑고 향기롭게의 뿌리</span></div></div>
-    <p class="research-scope">Essays in <a href="{PF_URL}"><em>Pure and Fragrant</em></a> (2021) that go back to these magazine pieces. Of the book’s 50 essays, 13 come from collections of the <em>Ssi’al-ui Sori</em> years (1973–1978); these four have a traceable root here.</p>
+    <section id="pure-and-fragrant" class="chapter"><div class="chapter-head"><div class="chapter-title-group"><h2>Reading with <em>Pure and Fragrant</em></h2><span class="chapter-ko" lang="ko">맑고 향기롭게와 함께 읽기</span></div></div>
+    <p class="research-scope">The four pairings below identify a retitled essay, a shared reading of Gandhi, a reference to a film, and a related discussion of killing. Page numbers refer to the <a href="pure-and-fragrant.html#contents">2021 English edition</a>.</p>
     <table class="writing-index pf-connections"><thead><tr><th scope="col"><em>Ssi’al-ui Sori</em></th><th scope="col"><em>Pure and Fragrant</em></th><th scope="col">Connection</th></tr></thead><tbody>
 {pfrows}
     </tbody></table></section>

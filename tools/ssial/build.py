@@ -39,6 +39,7 @@ HEAD = """<!doctype html>
           <li><a href="collections.html">Books</a></li>
           <li><a href="writings.html" aria-current="location">Writings</a></li>
           <li><a href="biography.html">Biography</a></li>
+          <li><a href="media.html">Media</a></li>
           <li><a href="daily.html">Daily Phrases</a></li>
           <li><a href="research.html">Research</a></li>
           <li><a href="news.html">News</a></li>

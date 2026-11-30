@@ -6,6 +6,7 @@
   const empty = document.getElementById("empty-state");
   const count = document.getElementById("result-count");
   const sections = [...document.querySelectorAll(".research-section")];
+  const contentsLinks = [...document.querySelectorAll(".section-index a[href^='#']")];
   const issueTable = document.getElementById("archive-records");
   const collection = issueTable.closest(".ledger-item");
   let category = "all";
@@ -64,6 +65,9 @@
     }
     for (const section of sections) {
       section.hidden = !section.querySelector(".ledger-item:not([hidden])");
+    }
+    for (const link of contentsLinks) {
+      link.closest("li").hidden = document.getElementById(link.hash.slice(1)).hidden;
     }
     empty.hidden = visible + found.length > 0;
     count.textContent = searching

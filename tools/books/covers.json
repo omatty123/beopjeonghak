@@ -14,7 +14,7 @@
     "credit": "YES24 · signed copy",
     "edition": "Buril, first edition",
     "date": "July 1984",
-    "alt": "Front of the 1984 Korean biography of Hyobong, 달이 일천강에 비치리.",
+    "alt": "Brown brushwork and vertical calligraphy on a peach-colored panel above the title 달이 일천강에 비치리.",
     "image_url": "https://image.yes24.com/usedshop/2022/1105/a04f63c6-bab4-43de-8962-745c2bdf6d0c_XL.jpg"
   },
   "64": {
@@ -57,7 +57,7 @@
     "src": "images/books/history/ko-68-print.jpg",
     "source_url": "https://www.yes24.com/product/goods/18967979",
     "credit": "샤니 · YES24 used-book catalogue",
-    "edition": "Samtoh, October 1986 copy",
+    "edition": "Samtoh, third edition (3판)",
     "date": "October 30, 1986",
     "alt": "Small cream-colored jacket with the Korean title above a yellow circular illustration.",
     "image_url": "https://image.yes24.com/usedshop/2015/0704/14dbb20e-28a7-46d9-9801-5db8b0125d64.jpg"
@@ -88,28 +88,31 @@
     "src": "images/books/history/ko-71-print.jpg",
     "source_url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0001352304",
     "credit": "Photograph by Yun Seung-won, OhmyNews",
-    "edition": "Samtoh print edition",
+    "edition": "Samtoh edition",
     "date": "1993",
     "alt": "Yellow vertical title on a blue strip, flanked by gray brushstrokes and colorful patterned circles.",
-    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179781_STD.JPG"
+    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179781_STD.JPG",
+    "note": "The photograph identifies the edition year. The printing is unspecified."
   },
   "72": {
     "src": "images/books/history/ko-72-print.jpg",
     "source_url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0001352304",
     "credit": "Photograph by Yun Seung-won, OhmyNews",
-    "edition": "Samtoh print edition",
+    "edition": "Samtoh edition",
     "date": "1996",
     "alt": "Two stylized blue and green flowers with long stems surround an orange Korean title in a blue box.",
-    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179785_STD.JPG"
+    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179785_STD.JPG",
+    "note": "The photograph identifies the edition year. The printing is unspecified."
   },
   "73": {
     "src": "images/books/history/ko-73-print.jpg",
     "source_url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0001352304",
     "credit": "Photograph by Yun Seung-won, OhmyNews",
-    "edition": "Samtoh print edition",
+    "edition": "Samtoh edition",
     "date": "2004",
     "alt": "White jacket with large black calligraphy beneath the small Korean title.",
-    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179783_STD.JPG"
+    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179783_STD.JPG",
+    "note": "The photograph identifies the edition year. The printing is unspecified."
   },
   "74": {
     "src": "images/books/history/ko-74-print.jpg",
@@ -117,34 +120,40 @@
     "credit": "Aladin · first-edition copy",
     "edition": "Buril, first edition",
     "date": "November 15, 1984",
-    "alt": "A pale blue title band and a herder with an ox beneath calligraphy on the front of 진리의 말씀.",
+    "alt": "A herder with an ox drawn in black beneath the calligraphy, above a pale blue title panel. A pen lies beside the copy.",
     "image_url": "https://image.aladin.co.kr/product/25460/35/cover500/scm494736285388.jpg"
   },
   "76": {
     "src": "images/books/history/ko-76-print.jpg",
     "source_url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=404325326",
     "credit": "Aladin · Jeongeum Mungo no. 49",
-    "edition": "Jeongeumsa, original Korean edition",
+    "edition": "Jeongeum Mungo, no. 49",
     "date": "November 1, 1974",
-    "alt": "Cream jacket with a gray spiral, the early spelling 숫타니파아타, and the series number 49.",
-    "image_url": "https://image.aladin.co.kr/product/40432/53/cover500/scm467702852467.jpg"
+    "alt": "Cream-colored Jeongeum Mungo paperback with the early title 숫타니파아타 above a gray spiral pattern.",
+    "image_url": "https://image.aladin.co.kr/product/40432/53/cover500/scm467702852467.jpg",
+    "note": "The catalogue dates this copy to 1974 and gives no printing number."
   },
   "77": {
     "src": "images/books/history/ko-77-print.jpg",
     "source_url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0001352304",
     "credit": "Photograph by Yun Seung-won, OhmyNews",
-    "edition": "Ire print edition",
-    "date": "1999",
+    "edition": "Ire print copy",
+    "date": "",
     "alt": "White jacket with the title 오두막 편지 and a small white bowl on a red square.",
-    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179786_STD.JPG"
+    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179786_STD.JPG",
+    "note": "Ire published the book in 1999. The date in the photograph’s caption is incomplete.",
+    "related_edition": {
+      "label": "1999 first-edition record",
+      "url": "https://www.aladin.co.kr/shop/wproduct.aspx?itemid=149527755"
+    }
   },
   "79": {
     "src": "images/books/history/ko-79-print.jpg",
     "source_url": "https://www.yes24.com/product/goods/2105300",
     "credit": "YES24 catalogue · Johwaroun Salm",
-    "edition": "Johwaroun Salm, Korean edition",
+    "edition": "Johwaroun Salm catalogue cover",
     "date": "May 29, 2006",
-    "alt": "Korean jacket of 맑고 향기롭게, the 2006 collected essays.",
+    "alt": "The title 맑고 향기롭게 above a row of leafless trees on an ivory jacket.",
     "image_url": "https://image.yes24.com/goods/2105300/XL"
   },
   "80": {
@@ -153,16 +162,16 @@
     "credit": "Singo Books · first-printing copy",
     "edition": "Munhak ui Sup, first edition, first printing",
     "date": "2009",
-    "alt": "The front of the 2009 first printing of 일기일회.",
+    "alt": "Large vertical brush lettering 一期一會 beside fine stems and dark red seed heads on a white jacket.",
     "image_url": "https://www.singoro.com/book_img/upfile1_1693377935_1.jpg"
   },
   "81": {
     "src": "images/books/history/ko-81-print.jpg",
     "source_url": "https://www.yes24.com/product/goods/3607628",
     "credit": "Kyobo Book Centre image · YES24 edition record",
-    "edition": "Munhak ui Sup print edition",
-    "date": "November 2009",
-    "alt": "Blue and white Korean jacket of 한 사람은 모두를 모두는 한 사람을.",
+    "edition": "Munhak ui Sup catalogue cover",
+    "date": "November 15, 2009",
+    "alt": "The Korean title above a blue, rounded line drawing and yellow curved stroke on white.",
     "image_url": "https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788993838022.jpg"
   },
   "82": {
@@ -172,15 +181,17 @@
     "edition": "Munhak ui Sup print edition",
     "date": "2008",
     "alt": "Two line-drawn flowers and a paper band on a pale jacket, photographed against a magenta background.",
-    "image_url": "https://image.aladin.co.kr/scm/editor/2025/1112/scm331600394878.jpg"
+    "image_url": "https://image.aladin.co.kr/scm/editor/2025/1112/scm331600394878.jpg",
+    "note": "The listing shows a used copy of the 2008 edition. Its printing is unspecified."
   },
   "83": {
     "src": "images/books/history/ko-83-print.jpg",
     "source_url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0001352304",
     "credit": "Photograph by Yun Seung-won, OhmyNews",
-    "edition": "Dongjjok Nara print edition",
+    "edition": "Dongjjok Nara edition",
     "date": "1998",
     "alt": "A single small red flower beneath black Korean lettering on a white cover.",
-    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179784_STD.JPG"
+    "image_url": "https://ojsfile.ohmynews.com/STD_IMG_FILE/2010/0326/IE001179784_STD.JPG",
+    "note": "The photograph identifies the edition year. The printing is unspecified."
   }
 }

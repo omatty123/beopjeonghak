@@ -1,7 +1,7 @@
 """Build the Korean book catalogue from the foundation's Korean witnesses.
 
 Run with --corpus /path/to/beopjeong-corpus. The HTML pages are standalone
-static site files. No private corpus text is copied into the published pages.
+static site files. Korean contents follow the foundation’s copies.
 """
 import argparse
 import json
@@ -31,6 +31,16 @@ PRINT_PAGES = (
     229, 232, 236, 241, 248, 252, 256, 261, 266,
     275, 277, 282, 286, 289, 293, 300, 304, 309,
 )
+# Page 313 of the published 2021 English bibliography gives these book-title translations.
+PUBLISHED_CATALOGUE_TITLES = {46, 63, 65, 66, 67, 68, 71, 72, 73, 77}
+# The table of contents of the 2006 Samtoh travel edition groups the forty
+# dispatches into these eight parts. Each number is the printed opening page.
+INDIA_PART_PAGES = (
+    (15, 22), (30, 35, 42, 49, 53), (62, 67, 74, 81, 88),
+    (96, 101, 108, 115, 122, 128, 135), (142, 149, 156, 161, 168),
+    (176, 181, 188, 195, 199), (208, 213, 220, 227, 234, 241),
+    (248, 253, 260, 267, 274),
+)
 GENRE = {
     51: "Biography", 64: "Buddhist teachings", 69: "Scripture and commentary",
     70: "Travel writing", 74: "Korean translation of the Dhammapada",
@@ -38,6 +48,14 @@ GENRE = {
     80: "Dharma talks", 81: "Dharma talks", 83: "Selected teachings",
 }
 CONTENTS_NOTES = {
+    64: 'The digital edition includes the December 2002 preface. The fourteen sections below follow its contents page.',
+    65: 'The contents include both the original preface and the preface to the 2001 revision.',
+    66: 'The contents follow the revised Korean edition and include its December 2001 preface.',
+    69: 'The Korean digital edition opens with the preface to the 2002 revision.',
+    70: 'Korean titles follow the foundation’s digital text. The eight parts and the page numbers are from the '
+        '<a href="https://www.yes24.com/product/goods/2117597">2006 Samtoh edition</a>.',
+    74: 'Titles and printed page numbers come from the Korean contents page, which includes the preface to the 1999 revision.',
+    76: 'The titles and page numbers below follow the Korean contents page of the Ire edition, with a preface dated July 1999.',
     67: 'The Korean contents page lists <span lang="ko">「그 지역을 떠나보라」</span>. '
         'The digital reader has no separate menu entry for this essay.',
     71: 'The section headings, essay titles and order follow the Korean digital reader’s menu.',
@@ -109,6 +127,8 @@ def contents(book):
             else:
                 groups[-1].rows.append((line, ""))
     elif number in (64, 76, 77, 79):
+        if number == 76:
+            pref.rows = [parse_page(lines[0])]
         for line in lines:
             if re.match(r"^\d+\.\s*", line):
                 groups.append(Group(line))
@@ -125,6 +145,17 @@ def contents(book):
         pref.rows = [parse_page(line) for line in lines[:count]]
         groups.append(Group("Chapters", False, [parse_page(line) for line in lines[count:-1]]))
         groups.append(Group("Notes", False, [parse_page(lines[-1])]))
+    elif number == 70:
+        dispatches = titles[count:]
+        if len(dispatches) != sum(map(len, INDIA_PART_PAGES)):
+            raise ValueError("The Korean travel text and the 2006 contents page disagree")
+        start = 0
+        for part, pages in enumerate(INDIA_PART_PAGES, start=1):
+            section_titles = dispatches[start:start + len(pages)]
+            groups.append(Group(f"Part {part}", False, [
+                (title, f"p. {page}") for title, page in zip(section_titles, pages)
+            ]))
+            start += len(pages)
     elif number == 71:
         for row in book["toc"]:
             sort = row["sort"]
@@ -144,8 +175,8 @@ def contents(book):
             date = clean_html(heading[1]) if heading and re.match(r"\s*\d{4}년", heading[1]) else ""
             groups[-1].rows.append((name, date))
     else:
-        label = {51: "Chapters", 69: "Chapters", 70: "Travel accounts",
-                 83: "Teachings"}.get(number, "Essays")
+        label = {51: "Chapters", 69: "Chapters",
+                 83: "Chapters"}.get(number, "Essays")
         groups.append(Group(label, False, [(name, "") for name in titles[count:]]))
     if not groups or any(not g.rows for g in groups):
         raise ValueError(f"Empty contents section in {number}")
@@ -213,15 +244,17 @@ def cover_gallery(number, korean, imprint, historical, source_record):
     image = f"images/books/ko-{number}.jpg"
     if not historical or not historical.get("src"):
         if source_record:
-            note = text_link(source_record, "See the original print cover in the catalogue record.")
+            note = text_link(source_record, "See the print cover in the catalogue record.")
         else:
             publisher, year = imprint.split(", ", 1)
             note = escape(f"An image of the {year} {publisher} edition awaits verification.")
         caption = f'{digital_caption}<span class="cover-note">{note}</span>'
         return cover_figure(image, f"Digital edition of {korean}", caption)
     source = text_link(historical["source_url"], historical["credit"])
-    label = escape(f'{historical["edition"]} · {historical["date"]}')
+    label = escape(" · ".join(filter(None, (historical["edition"], historical["date"]))))
     historical_caption = f'<strong>{label}</strong> {source}'
+    if historical.get("note"):
+        historical_caption += f'<span class="cover-note">{escape(historical["note"])}</span>'
     if historical.get("related_edition"):
         record = historical["related_edition"]
         historical_caption += f'<span class="cover-note">{text_link(record["url"], record["label"])}</span>'
@@ -258,8 +291,10 @@ def render(book, shelf_entry, editorial, historical, anthology, header):
     nav = ('<a href="#history">Publication history</a> <a href="#contents">Korean contents</a> '
            '<a href="#sources">Sources</a>')
     title_label = ""
-    if number not in (76, 79):
-        title_label = ' <small class="toc-cite">English catalogue title</small>'
+    if number in PUBLISHED_CATALOGUE_TITLES:
+        title_label = f' <small class="toc-cite">{text_link(PDF + "#page=335", "Title in the 2021 English bibliography")}</small>'
+    elif number not in (76, 79):
+        title_label = ' <small class="toc-cite">Working English title</small>'
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -42,7 +42,7 @@
       },
       {
         "label": "The 1972 newspaper essay · scan, Korean text and English translation",
-        "url": "https://beopjeonghak.vercel.app/geu-yeoreum-1972.html"
+        "url": "geu-yeoreum-1972.html#original"
       },
       {
         "label": "1976 first-edition cover · Yetnal Books",
@@ -156,10 +156,10 @@
         "url": "reading-notes.html#autumn"
       }
     },
-    "description": "Beopjeong’s first essay collection begins with the faces of tired passengers on a bus and ends with a letter to the Little Prince. He wrote these pieces while living at Daraeheon, his quarters at Bongeunsa in Seoul.",
+    "description": "The original preface dates from the first winter of Yusin. Beopjeong writes the last word of his title as 모음母音, “vowel.” He imagines that sound ringing out only when the sky clears.",
     "history": [
       {
-        "label": "At the printer in 1972",
+        "label": "The preface in 1972",
         "text": "The original preface is dated to the beginning of winter in 1972. The printing plates were ready, Beopjeong wrote, but he did not know when the book could appear. A note in the Korean text recalls the declaration of martial law and the restrictions on speech and assembly that October.",
         "url": "http://ebook.cafe24app.com/book/66",
         "source": "Beopjeong’s original preface · 맑은 하늘에서 울리는 영혼의 소리"
@@ -172,7 +172,7 @@
       },
       {
         "label": "The 1976 selection and 2001 revision",
-        "text": "In his December 2001 preface, Beopjeong identifies the essays as newspaper and magazine commissions from the late 1960s and early 1970s. He chose some of them again in 1976 for Musoyu.",
+        "text": "In his December 2001 preface, Beopjeong identifies the essays as newspaper and magazine commissions from the late 1960s and early 1970s. He chose some of them again in 1976 for Musoyu. The revised preface also thanks Baek Young-soo for the new illustrations.",
         "url": "http://ebook.cafe24app.com/book/66",
         "source": "Beopjeong’s preface to the revised edition · 개정판을 내며"
       }
@@ -261,7 +261,7 @@
     ]
   },
   "69": {
-    "description": "Beopjeong comments on the opening chapter of the Sutta Nipāta. The verse dialogues of the early Buddhist text lead him into questions about work, friendship, and what it means to live alone.",
+    "description": "Beopjeong reads the verse dialogues in the first chapter of the Sutta Nipāta. A farmer, a herder and a thief appear among the speakers and characters.",
     "history": [
       {
         "label": "A monthly series, 1987–1989",
@@ -298,7 +298,19 @@
         "source": "Beopjeong’s May 1991 preface · 영혼의 큰 울림을 준 인도 여행"
       },
       {
-        "label": "A traveling edition",
+        "label": "The first edition, June 1991",
+        "text": "Samtoh issued the book as 인도기행: 삶과 죽음의 언저리. The 1991 volume has 203 pages. A Korean catalogue identifies a June first edition. The copy pictured here is the second printing of the second edition, also from 1991.",
+        "url": "https://m.yes24.com/Goods/Detail/90074165",
+        "source": "YES24 · June 1991 first-edition record"
+      },
+      {
+        "label": "Photographs in the 2003 revision",
+        "text": "In July 2003, reviewer Jang Mi-suk described a revised edition of the travel essays with Indian photographs by Kim Hong-hee.",
+        "url": "https://www.ohmynews.com/NWS_Web/view/at_pg.aspx?CNTN_CD=A0000133054",
+        "source": "Jang Mi-suk · OhmyNews, July 11, 2003"
+      },
+      {
+        "label": "The 2006 travel edition",
         "text": "In May 2006, fifteen years after publication, Beopjeong introduced an edition designed to be carried on a journey. Preparing it brought back the sight of sunrise over the Himalayan peaks near Darjeeling.",
         "url": "http://ebook.cafe24app.com/book/70",
         "source": "Beopjeong’s May 2006 preface · 다시 책을 만들며"
@@ -312,6 +324,10 @@
       {
         "label": "Samtoh, 1991 · Statistics Library of Korea",
         "url": "https://lib1.mods.go.kr/search/detail/CATTOT000000018968?location=TOT"
+      },
+      {
+        "label": "Samtoh’s 2006 edition · dated contents and page numbers",
+        "url": "https://www.yes24.com/product/goods/2117597"
       }
     ]
   },
@@ -404,8 +420,8 @@
         "url": "https://www.imaeil.com/page/view/2004060508182753214"
       },
       {
-        "label": "Korean edition · Hanbat Library, Daejeon",
-        "url": "https://www.daejeon.go.kr/hanbatlibrary/searchDetail.do?ctrl=000000340427&lang=kor&loca=H0000001&marcType=m&siteCodeGubun=home&sysDiv=TOT"
+        "label": "2004 Korean edition · KAIST Library",
+        "url": "https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=238237&ty=B"
       }
     ]
   },
@@ -419,7 +435,7 @@
         "source": "Beopjeong’s prefaces · 1984 and 1999"
       },
       {
-        "label": "A revised edition",
+        "label": "The 1999 revision",
         "text": "Buril published the book in 1984. In his preface for the 1999 Namu Simneun Saram edition, Beopjeong describes revisiting difficult passages and thanks the poet Ryu Si-hwa for helping bring the volume to press.",
         "url": "http://ebook.cafe24app.com/book/74",
         "source": "Beopjeong’s prefaces · 1984 and 1999"
@@ -588,6 +604,12 @@
         "source": "Editors’ preface and dated talks"
       },
       {
+        "label": "November 15, 2009",
+        "text": "Munhak ui Sup published the 372-page collection. The volume carries ISBN 9788993838022.",
+        "url": "https://www.yes24.com/product/goods/3607628",
+        "source": "YES24 · Korean edition record"
+      },
+      {
         "label": "Beyond the temple",
         "text": "Two talks from November 2000 were delivered at Bulgwangsa in New York. Other audiences included a Won Buddhist group and readers at Kyobo Book Centre. The dates and occasions identify whom Beopjeong was addressing.",
         "url": "http://ebook.cafe24app.com/book/81",
@@ -637,7 +659,7 @@
     ]
   },
   "83": {
-    "description": "The poet Ryu Si-hwa gathered Beopjeong’s public talks and private conversations into eleven chapters. Each opens with Ryu’s account of what he learned from their meetings.",
+    "description": "The poet Ryu Si-hwa drew these eleven chapters from talks and conversations with Beopjeong. Ryu opens each chapter with a recollection before turning to Beopjeong’s words.",
     "history": [
       {
         "label": "How the talks became a book",

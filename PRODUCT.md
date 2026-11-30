@@ -8,21 +8,21 @@ web
 
 ## Users
 
-English-speaking readers, students, scholars, and curious visitors encountering the Korean Buddhist monk and essayist Beopjeong Seunim (법정 스님 · 法頂 · 1932–2010), his writings on *musoyu* (무소유, non-possession), his biography, and current Korean scholarship and news.
+Readers of Korean and English, students, translators, and scholars tracing an event in Beopjeong Seunim’s life or looking for a particular book, letter, periodical, photograph, or recording.
 
 ## Product Purpose
 
-Beopjeonghak (`https://beopjeonghak.vercel.app/`) is the public, non-commercial English-language hub for Beopjeong Seunim and Beopjeong-hak (법정학), maintained by Matty Wegehaupt (오상진, Professor of East Asian History at Lawrence University and translator of both English collections). It gathers his two English collections (including free official PDF distribution of *Pure and Fragrant*), a list of eleven key Korean books, a daily phrase with copy interaction and link to `@BeopjeongSeunim` on X, a concise biography and timeline linking to the fuller map/timeline site, Korean press news updates, and complete source citations.
+Beopjeonghak (법정학) documents the life and work of Beopjeong Seunim (법정 스님, 1932–2010). Start with a sourced biography, a chronology, the Korean catalogue and the surviving records. Include the people who knew Seunim and identify who is speaking in a letter, interview, recollection, Dharma talk, or documentary. Matty Wegehaupt (오상진) translated the two English books in the catalogue. His introduction “Entering Beopjeong’s World” belongs to the published record.
 
-Success means the page honors the stillness, clarity, and beauty of Beopjeong's world — giving the photography of Gilsangsa and Bulil-am real presence and visual rhythm — while remaining crisp, legible, deeply grounded in source citations, and clean to read and print.
+## Editorial remit
 
-## Positioning
+For a date, identify what happened and who recorded it. For a book, identify the first publication, the edition supplying the contents, and the copy shown in each cover image. Retain a source’s disagreement or an unknown printing. For a recording, name the speaker or filmmaker, the event date when known, and the recording’s custodian. Identify later editing, subtitles, and reconstructions where documented.
 
-Non-commercial *beopbosi* (법보시, Dharma giving) scholarship and literature hub maintained by Beopjeong's English translator. Every biographical and press claim is directly sourced; the official Jogye Order free PDF of *Pure and Fragrant* is given freely without commercial branding or filler copy.
+Reading notes and proposed papers have their own place under Research. The Hwaeom-master question and the argument about Beopjeong’s erasure in the Western reception of Byung-Chul Han are open to investigation. Keep the homepage broad enough to accommodate new witnesses and new media.
 
 ## Operating Context
 
-Single-page static website hosted on Vercel from `omatty123/beopjeonghak` (local clone at `/Users/wegehaum/workspaces/beopjeonghak`). Read on desktop and mobile browsers, and printed in black-and-white.
+Multi-page static site for Brave on desktop and mobile, with print styles. It lives in the omatty123/beopjeonghak repository. Local previews should work when index.html is opened as a file on the Mac.
 
 ## Capabilities and Constraints
 
@@ -45,7 +45,7 @@ Single-page static website hosted on Vercel from `omatty123/beopjeonghak` (local
 
 - `images/gilsangsa.jpg` — Gilsangsa temple hall, Seongbuk-dong, Seoul (Photo: 인문360, Ministry of Culture, Sports and Tourism).
 - `images/bulilam.webp` — Bulil-am hermitage at Songgwangsa (Photo: The Travel News).
-- All verified links: Jogye Order free PDF (`buddhism.or.kr`), `@BeopjeongSeunim` on X, Korea Policy Briefing, `omatty123.github.io/beopjeong-site/`, Korean press articles (BBS, 불교IN, 불교신문, Kyobo crowdfunding), and `banglangdang.vercel.app`.
+- Check internal navigation, fragments, asset paths, and Daily source links with `python3 tools/check_links.py`. For external sources, distinguish an incorrect destination from an access block. Check the title and edition on the destination as well as the HTTP response.
 - No unverified portrait images may be added (Jeon Jae-woo portraits in other local folders lack reuse clearance).
 
 ## Product Principles

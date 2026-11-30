@@ -57,6 +57,12 @@ nav.site-nav a[aria-current] { color: var(--archive-green); text-decoration: und
 .home-article-title { font-size: 1.18rem; }
 .home-actions.compact { margin: .9rem 0 0; }
 .home-further { display: flex; justify-content: space-between; gap: .5rem 2rem; flex-wrap: wrap; padding-top: 1.3rem; }
+.home-paths { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.home-paths a { font-size: 1rem; text-underline-offset: .2em; }
+.home-further { display: grid; grid-template-columns: 1.4fr 1fr 1fr; border-top: 1px solid var(--rule); margin-top: 2rem; }
+.home-further a { color: var(--archive-green); font-weight: 600; text-decoration: none; }
+.home-further a:hover, .home-further a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.home-further small { display: block; margin-top: .3rem; font-size: .93rem; font-weight: 400; line-height: 1.45; color: var(--ink-secondary); }
 .catalog { padding-top: clamp(1.8rem, 4vw, 3.8rem); }
 .catalog-intro { display: grid; grid-template-columns: 1.6fr minmax(14rem,1fr); gap: clamp(2rem, 6vw, 6.5rem); align-items: end; }
 .catalog h1 { font-size: clamp(2.7rem, 6vw, 4.5rem); letter-spacing: -.05em; }
@@ -86,6 +92,7 @@ nav.site-nav a[aria-current] { color: var(--archive-green); text-decoration: und
   .home-book { grid-template-columns: 1fr; align-content: start; gap: .5rem; }
 }
 @media (max-width: 650px) {
+  .home-further { grid-template-columns: 1fr; gap: 1.1rem; }
   .home-intro { grid-template-columns: minmax(0,1fr); gap: 1.1rem; padding-block: 1.2rem 1.7rem; }
   .home-portrait { max-width: 100%; }
   .home-portrait img { height: clamp(12rem,53vw,16rem); object-fit: contain; }
@@ -138,6 +145,8 @@ section[id], .parallel [id] { scroll-margin-top: 7rem; }
 .reading-prose h2 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 2.5vw, 2.15rem); line-height: 1.18; }
 .reading-prose p { font-size: 1.08rem; line-height: 1.65; margin: .76rem 0; }
 .reading-prose .reading-sources { font-size: .94rem; line-height: 1.65; }
+.media-poster { display: block; margin: 1rem 0; }
+.media-poster img { display: block; width: 100%; height: auto; }
 .reading-table { overflow-x: auto; margin: 1rem 0; }
 .reading-table table { border-collapse: collapse; width: 100%; }
 .reading-table caption { text-align: left; padding: .3rem 0 .7rem; font-weight: 600; }
