@@ -106,7 +106,7 @@ nav.site-nav a[aria-current] { color: var(--archive-green); text-decoration: und
   .home-book p, .home-book .catalogue-meta { font-size: .85rem; }
   .home-archive { grid-template-columns: 1fr; margin-top: 1.7rem; }
   .home-scan { height: 9.7rem; }
-  .catalog-intro { grid-template-columns: 1fr; gap: 1.1rem; }
+  .catalog-intro { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .catalog-index { margin-block: 1rem 1.3rem; }
   .catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.15rem .8rem; }
   .catalog-cover { height: 10.5rem; }
@@ -126,13 +126,13 @@ nav.site-nav a[aria-current] { color: var(--archive-green); text-decoration: und
 .calendar-books { margin: .45rem 0; }
 .calendar-books summary { color: var(--pine); cursor: pointer; }
 .calendar-books p { line-height: 1.8; }
-section[id], .parallel [id] { scroll-margin-top: 7rem; }
+main[id], main [id] { scroll-margin-top: 8rem; }
 @media (max-width: 760px) {
   .parallel .ko, .parallel .pr-head { display: block; }
   .parallel .pr-head { display: grid; }
   .parallel .en { padding-bottom: .5rem; }
 }
-@media (max-width: 680px) { section[id], .parallel [id] { scroll-margin-top: 1rem; } }
+@media (max-width: 680px) { main[id], main [id] { scroll-margin-top: 1rem; } }
 .reading-guide { max-width: 70rem; }
 .reading-crumb { padding-top: 1.4rem; font-size: .93rem; color: var(--ink-tertiary); }
 .reading-head { padding: 1.35rem 0 1.8rem; border-bottom: 1px solid var(--ink); }

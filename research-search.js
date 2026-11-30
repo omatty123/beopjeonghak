@@ -45,12 +45,12 @@
       meta.className = "match-meta";
       meta.textContent = record.date;
       line.append(record.title.cloneNode(true), " · ", meta, document.createElement("br"));
-      if (record.scan) line.append("Working English translation · ");
+      if (record.english.matches("a")) line.append("Working English translation · ");
       line.append(record.english.cloneNode(true));
       if (record.scan) line.append(" · ", record.scan.cloneNode(true));
       if (record.issue.href !== record.title.href) {
         const source = record.issue.cloneNode(false);
-        source.textContent = "Full-issue PDF";
+        source.textContent = "Foundation issue record";
         line.append(" · ", source);
       }
       resultList.append(line);
@@ -95,4 +95,5 @@
   });
   search.addEventListener("input", update);
   update();
+  search.closest(".filter-bar").hidden = false;
 })();

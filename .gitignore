@@ -1,4 +1,5 @@
 # Local-only unpushed prototype & Impeccable working mocks
 reader-prototype/
+tools/private-preview/
 .impeccable/
 .DS_Store

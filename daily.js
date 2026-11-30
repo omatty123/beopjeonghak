@@ -56,6 +56,14 @@
   if (/[가-힣]/.test(source)) book.lang = "ko";
   if (/[가-힣]/.test(title)) essay.lang = "ko";
   byId("phrase-cite").replaceChildren("Beopjeong, ", book, ", ", essay);
+  const foundationBook = /^https?:\/\/ebook\.cafe24app\.com\/book\/(\d+)\/?$/.exec(trace);
+  const bookRecord = byId("book-record");
+  bookRecord.hidden = !foundationBook;
+  if (foundationBook) {
+    const number = foundationBook[1];
+    const page = number === "63" ? "standing-people.html" : "book-" + number + ".html";
+    bookRecord.querySelector("a").href = page + "#contents";
+  }
   byId("permalink").href = permalink.href;
   todayLink.href = pageUrl().href;
 

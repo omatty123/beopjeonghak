@@ -13,6 +13,8 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[2]
 SITE_URL = "https://beopjeonghak.vercel.app"
 PDF = "https://www.buddhism.or.kr/board/file_down.php?baidx=290943"
+# Printed page 1 begins on physical page 25 of the 2023 ebook served at this URL.
+PDF_FRONT_MATTER_PAGES = 24
 
 # These are positions in the Korean anthology, in the order of its fifty texts.
 # The counterparts were checked by comparing the Korean essays in both volumes.
@@ -211,7 +213,7 @@ def render_contents(groups, translations, reading_notes):
             key = title_key(title)
             if key in translations:
                 english, page = translations[key]
-                href = f"{PDF}#page={page + 22}"
+                href = f"{PDF}#page={page + PDF_FRONT_MATTER_PAGES}"
                 qualifier += f' <small class="toc-cite">{text_link(href, f"{english} · p. {page}")}</small>'
             if key in reading_notes:
                 note = reading_notes[key]
@@ -292,7 +294,7 @@ def render(book, shelf_entry, editorial, historical, anthology, header):
            '<a href="#sources">Sources</a>')
     title_label = ""
     if number in PUBLISHED_CATALOGUE_TITLES:
-        title_label = f' <small class="toc-cite">{text_link(PDF + "#page=335", "Title in the 2021 English bibliography")}</small>'
+        title_label = f' <small class="toc-cite">{text_link(f"{PDF}#page={313 + PDF_FRONT_MATTER_PAGES}", "Title in the 2021 English bibliography")}</small>'
     elif number not in (76, 79):
         title_label = ' <small class="toc-cite">Working English title</small>'
     return f"""<!doctype html>
