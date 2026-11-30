@@ -1,12 +1,8 @@
-/* Daily quotes for daily.html, one per day, rotating by date.
-   - Translated from Beopjeong's Korean (88 quotes, November 29, 2026), each sourced to its book and essay in the Malgo Hyanggiropge foundation web-books (ebook.cafe24app.com).
-     Fields: text, Korean book, “essay,” web-book link.
-   - From the English translations on this site: 24 quotes, each verified word for word against its page.
-     Fields: text, publication, "title," date, page link.
-   The fifth field holds Beopjeong's Korean original: from the web-book for the first set,
-   from the Ssi'al-ui Sori scan transcription for the second (matched by LaBSE, reviewed by hand).
-   The sixth field is a permanent passage ID. Keep it when correcting text or citations.
-   The two sets alternate. */
+/* Daily Phrases rotates Korean passages and working English translations by date.
+   Each row gives the English, publication or book, essay title, source link, Korean, and permanent ID.
+   The 88 book passages cite the Foundation's Korean web-books. The 24 article passages cite
+   23 selections from Ssi’al-ui Sori and one from Dong-A Ilbo, checked against page images.
+   Retain each ID when correcting a passage or citation. */
 window.BJ_QUOTES = [
 ["Only when we own nothing do we come to own the whole world. That is another meaning of musoyu.", "무소유", "“무소유”", "http://ebook.cafe24app.com/book/46", "아무것도 갖지 않을 때 비로소 온 세상을 갖게 된다는 것은 무소유의 또다른 의미이다.", "c41aa8fe9e"],
 ["The body is like the mind’s shadow. However costly the tonics we take all year round, if the mind is unsettled, they turn to poison.", "물소리 바람소리", "“양생법”", "http://ebook.cafe24app.com/book/68", "몸이란 마음의 그림자와 같아서 아무리 값비싼 보약을 사시사철 먹는다 할지라도 마음이 안정되어 있지 않으면 그것은 오히려 독이 되고 만다.", "0e4b05b7db"],
@@ -24,7 +20,7 @@ window.BJ_QUOTES = [
 ["The winter mountain is silent not because of the cold, I think, but because there is no birdsong.", "새들이 떠나간 숲은 적막하다", "“새들이 떠나간 숲은 적막하다”", "http://ebook.cafe24app.com/book/72", "겨울 산이 적막한 것은 추위 때문이 아니라 거기 새소리가 없어서일 것이다.", "1bf51871dc"],
 ["When I look at the trees standing silently with bare branches after shedding their leaves, I find myself wondering whether I too have something to shed.", "버리고 떠나기", "“버리고 떠나기”", "http://ebook.cafe24app.com/book/71", "잎을 떨쳐 버리고 빈 가지로 묵묵히 서 있는 나무들을 바라보고 있으면, 내 자신도 떨쳐 버릴 것이 없는지 되돌아보게 된다.", "df9ca7a4d5"],
 ["These days, whenever anyone opens their mouth, it is the economy, the economy, all of them alike.", "새들이 떠나간 숲은 적막하다", "“새들이 떠나간 숲은 적막하다”", "http://ebook.cafe24app.com/book/72", "세상이 온통 입만 열면 하나같이 경제 경제 하는 세태다.", "3c93ff6678"],
-["A normal parent cannot help being sick along with a sick child. Suffering and groaning together is the foundation of all freedom and justice, that is, of pure love for humanity.", "Ssi’al-ui Sori", "“Compassion,” April–May 1974", "bi-1974.html", "정상적인 부모라면 자식이 아플 때 같이 앓지 않을 수 없는 겁니다. 함께 괴로와 신음하는 것은 모든 자유와 정의, 즉 순수한 人間愛의 바탕입니다.", "96274fd03e"],
+["A normal parent cannot help being sick along with a sick child. Suffering and groaning together is the foundation of all freedom and justice, that is, of pure love for humanity.", "Ssi’al-ui Sori", "“Compassion,” April–May 1974", "bi-1974.html", "정상적인 부모라면 자식이 아플 때 같이 앓지 않을 수 없는 겁니다 함께 괴로와 신음하는 것은 모든 자유와 정의, 즉 순수한 人間愛의 바탕입니다.", "96274fd03e"],
 ["The older trees grow, the more stately and dignified they become. Once people have lived a good long while, they creak and break down like old carts, and their foolish antics make them an unseemly sight.", "산방한담", "“날마다 새날을”", "http://ebook.cafe24app.com/book/65", "수목은 오래될수록 늠름하고 기품이 있지만, 사람은 살 만큼 살면 헌 수레와 같이 삐그덕삐그덕 고장이 많고 주책을 떨다가 추해지게 마련이다.", "b15fe08ca4"],
 ["We must understand that the unhappiness of modern people lies not in having too little but in having too much.", "홀로 사는 즐거움", "“당신은 행복한가”", "http://ebook.cafe24app.com/book/73", "현대인들의 불행은 모자람에서가 아니라 오히려 넘침에 있음을 알아야 한다.", "8357722db0"],
 ["Given the state of Korean Buddhists today, all this talk of saving sentient beings is quite out of place.", "서 있는 사람들", "“출가”", "http://ebook.cafe24app.com/book/63", "중생 구제 운운은 현재 한국 불교도의 처지로서는 당치 않은 표현이다.", "332b8c792d"],
@@ -36,7 +32,7 @@ window.BJ_QUOTES = [
 ["We humans alone fear death, and that is because we are not truly living.", "버리고 떠나기", "“낙엽은 뿌리로 돌아간다”", "http://ebook.cafe24app.com/book/71", "죽음을 두려워하는 것은 우리 인간들뿐인데, 그것은 우리가 진정으로 살고 있지 않기 때문이다.", "28a69d7246"],
 ["I can hear the voice within that the noise outside had drowned out.", "맑고 향기롭게", "“일상의 심화”", "http://ebook.cafe24app.com/book/79", "바깥 소음에 가려 들을 수 없던 내면의 소리가 들려온다.", "d0daee6be8"],
 ["Get into the habit of keeping your mouth shut and listening closely.", "텅 빈 충만", "“입 다물고 귀를 기울이라”", "http://ebook.cafe24app.com/book/67", "입 다물고 귀 기울이는 습관을 익히라.", "608b09af3b"],
-["Purifying society, along with purifying the individual, is the essential work of every religion.", "Ssi’al-ui Sori", "“Looking Back on 1974,” December 1974", "dorabonda-1974.html", "社會淨化는 개인의 정화와 함께 모든 종교의 본질적인 기능인 것이다.", "826beec523"],
+["Purifying society, along with purifying the individual, is the essential work of every religion.", "Ssi’al-ui Sori", "“Looking Back on 1974,” December 1974", "dorabonda-1974.html", "社회淨化는 개인의 정화와 함께 모든 종교의 본질적인 기능인 것이다.", "826beec523"],
 ["Some people find life worthwhile when they make hundreds of millions of dollars in profit. Others are happy to have laid in two or three hundred coal briquettes.", "산방한담", "“맑은 기쁨”", "http://ebook.cafe24app.com/book/65", "몇 억불의 수익으로 삶의 보람을 느끼는 사람이 있는가 하면, 한 이삼 백 장의 연탄을 들여놓고도 행복을 누리는 사람들이 있다.", "2e0460af22"],
 ["When I am with nature, my mind empty of thoughts, I feel only a sense of plenty and fullness. I am never bored.", "텅 빈 충만", "“입 다물고 귀를 기울이라”", "http://ebook.cafe24app.com/book/67", "아무 생각 없이 빈 마음으로 자연을 대하고 있으면, 그저 넉넉하고 충만할 뿐 결코 무료하지 않다.", "e3d16878b0"],
 ["The rivers, the mountains, the wind and the moon have no particular owner. Anyone who is clear-minded and at ease, free of worldly greed, can be their owner.", "오두막 편지", "“누구와 함께 자리를 같이하랴”", "http://ebook.cafe24app.com/book/77", "강과 산과 바람과 달은 따로 주인이 있는 것이 아니다. 세속적인 욕심을 떠난 맑고 한가로운 사람이면 누구나 그 주인이 될 수 있다.", "149fc1302f"],
@@ -48,7 +44,7 @@ window.BJ_QUOTES = [
 ["Even the old winter pattern of three cold days and four mild ones seems to have gone senile. We can no longer count on it.", "서 있는 사람들", "“나무에 움이 튼다”", "http://ebook.cafe24app.com/book/63", "삼한사온의 전통적인 겨울 날씨도 이제는 망령이 들었는지 믿을 수 없게 되었다.", "bdec60d1bb"],
 ["Flowers and birds do not compare themselves with others. Each gives full expression to its own nature, and together they make up the harmony of the universe.", "산에는 꽃이 피네", "“지혜로운 삶의 선택”", "http://ebook.cafe24app.com/book/83", "꽃이나 새는 자기 자신을 남과 비교하지 않는다. 저마다 자기 특성을 마음껏 드러내면서 우주적인 조화를 이루고 있다.", "27ed4e8d7a"],
 ["One government after another has cared only about gross national product and shown no interest in gross national happiness.", "새들이 떠나간 숲은 적막하다", "“새벽에 귀를 기울이라”", "http://ebook.cafe24app.com/book/72", "역대 정권에서는 국민 총생산량에만 관심을 기울였지 국민의 총 행복에 대해서는 무관심한 상태였다.", "f727beb1c8"],
-["A river that only pools where it is will sooner or later go foul. Only when it flows on and on into the sea does the river live forever.", "Ssi’al-ui Sori", "“The Religion of Mahatma Gandhi,” November–December 1976", "gandhi-1976.html", "강물이 강물로만 고여 있다면 언제가 썩게 마련. 흘러서 흘러서 바다로 들어갈 때 강물은 비로소 영원히 산다.", "432f85b328"],
+["A river that only pools where it is will sooner or later go foul. Only when it flows on and on into the sea does the river live forever.", "Ssi’al-ui Sori", "“The Religion of Mahatma Gandhi,” November–December 1976", "gandhi-1976.html", "강물이 강물로만 고여 있다면 언젠가 썩게 마련. 흘러서 흘러서 바다로 들어갈 때 강물은 비로소 영원히 산다.", "432f85b328"],
 ["We simply float along on the river that makes everything equally commonplace, drifting endlessly toward a sea of uniformity.", "서 있는 사람들", "“제비꽃은 제비꽃답게”", "http://ebook.cafe24app.com/book/63", "그저 범속한 동질화의 강물에 둥둥 떠서 획일의 바다로 끝없이 표류해 가고 있다.", "68ec50243a"],
 ["Speech should come from silence. Speech that does not have silence behind it is no different from noise.", "무소유", "“소음기행”", "http://ebook.cafe24app.com/book/46", "그것은 마땅히 침묵에서 나와야 한다. 침묵을 배경으로 하지 않는 말은 소음과 다를 게 없다.", "2b1fab40a5"],
 ["When we have too much and want for nothing, we get caught up in that abundance and grow as dull as a well-fed pig.", "물소리 바람소리", "“적은 것으로 만족하라”", "http://ebook.cafe24app.com/book/68", "아쉬운 것 없이 너무 풍족하면 거기에 휩싸여 배부른 돼지처럼 무디어지게 마련이다.", "00d0094714"],
