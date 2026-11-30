@@ -5,37 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <title>Daily Phrases — Beopjeonghak</title>
-  <meta name="description" content="English-language hub for Beopjeong Seunim (법정 스님, 1932–2010) and Beopjeong-hak: his books in English, a daily phrase, his life, and news." />
-  <meta property="og:title" content="Beopjeonghak — Beopjeong Seunim in English" />
-  <meta property="og:description" content="English-language hub for Beopjeong Seunim (법정 스님, 1932–2010): his books in English, a daily phrase, his life, and news from Korea." />
+  <meta name="description" content="A passage by Beopjeong in Korean, with a provisional English translation and a source citation." />
+  <meta property="og:title" content="Daily phrases | Beopjeonghak" />
+  <meta property="og:description" content="A passage by Beopjeong in Korean, with a provisional English translation and a source citation." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://beopjeonghak.vercel.app/" />
+  <meta property="og:url" content="https://beopjeonghak.vercel.app/daily.html" />
   <meta property="og:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Beopjeonghak — Beopjeong Seunim in English" />
-  <meta name="twitter:description" content="Beopjeong Seunim's writings in English, daily phrase, biography, and Korean news updates." />
+  <meta name="twitter:title" content="Daily phrases | Beopjeonghak" />
+  <meta name="twitter:description" content="A passage by Beopjeong in Korean, with a provisional English translation and a source citation." />
   <meta name="twitter:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="daily.css" />
+  <link rel="stylesheet" href="archive.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap masthead">
-      <h1 class="site-title">
-        <a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a>
-      </h1>
-      <nav class="site-nav" aria-label="Sections">
+      <p class="site-title"><a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a></p>
+      <nav class="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="collections.html"><span class="nav-num">01</span>Collections</a></li>
-          <li><a href="daily.html"><span class="nav-num">02</span>Daily Phrases</a></li>
-          <li><a href="biography.html"><span class="nav-num">03</span>Biography</a></li>
-          <li><a href="news.html"><span class="nav-num">04</span>News Updates</a></li>
-          <li><a href="research.html"><span class="nav-num">05</span>Research</a></li>
-          <li><a href="sources.html"><span class="nav-num">06</span>Sources</a></li>
+          <li><a href="collections.html">Books</a></li>
+          <li><a href="writings.html">Writings</a></li>
+          <li><a href="biography.html">Biography</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="daily.html" aria-current="page">Daily Phrases</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="sources.html">Sources</a></li>
         </ul>
       </nav>
     </div>
@@ -47,92 +49,51 @@
       <div class="chapter-head">
         <div class="chapter-title-group">
           <span class="chapter-num">02</span>
-          <h2 id="heading-daily">Daily Phrases</h2>
+          <h1 id="heading-daily">Daily Phrases</h1>
           <span class="chapter-ko" lang="ko">오늘의 말씀</span>
         </div>
       </div>
 
-      <figure class="daily-scene">
-        <img class="daily-photo" src="images/bulilam-gate.jpg" alt="Sunlit bamboo grove and stone steps opening through a weathered wooden and bamboo gate at Bulil-am hermitage" width="1024" height="767" />
-        <div class="daily-card">
-          <p class="phrase-quote" id="phrase-text">Because the paradoxical truth of musoyu is that it’s only when we don’t possess a thing that the entire world can be ours.</p>
-          <p class="phrase-cite" id="phrase-cite"><em>Pure and Fragrant</em>, p. 231</p>
-          <p class="daily-meta"><span id="today-line">Today</span> · <span lang="ko">법정 스님의 말씀</span> · <button class="phrase-copy" id="copy-btn" type="button">Copy</button><span class="copy-status" id="copy-status" aria-live="polite"></span> · <a href="https://x.com/BeopjeongSeunim">Daily passage on X →</a></p>
+      <div class="daily-spread">
+        <div class="daily-reading">
+          <p id="today-line" class="daily-date">From the collection</p>
+          <blockquote class="daily-passage">
+            <p id="phrase-ko" class="daily-original" lang="ko">아무것도 갖지 않을 때 비로소 온 세상을 갖게 된다는 것은 무소유의 또다른 의미이다.</p>
+            <p class="daily-label">Provisional English translation</p>
+            <p id="phrase-text" class="daily-english">Only when we own nothing do we come to own the whole world. That is another meaning of musoyu.</p>
+          </blockquote>
+          <p id="phrase-cite" class="daily-citation">Beopjeong, <cite lang="ko">무소유</cite>, <a href="http://ebook.cafe24app.com/book/46" lang="ko">“무소유”</a></p>
+          <p id="book-record" class="daily-citation"><a href="book-46.html#contents">Book edition and Korean contents</a></p>
+
+          <nav id="daily-nav" class="daily-controls" aria-label="Browse passages" hidden>
+            <a id="previous-day" href="daily.html">← Yesterday</a>
+            <a id="today-link" href="daily.html" hidden>Today</a>
+            <a id="next-day" href="daily.html" hidden>Next day →</a>
+          </nav>
+          <div id="share-tools" class="daily-share" hidden>
+            <a id="permalink" href="?p=c41aa8fe9e">Passage link</a>
+            <button class="phrase-copy" id="copy-btn" type="button">Copy passage and link</button>
+          </div>
+          <p id="copy-status" class="daily-status" role="status"></p>
+          <div id="manual-copy" class="daily-manual" hidden>
+            <label for="copy-field">Select and copy the passage and its link</label>
+            <textarea id="copy-field" rows="5" readonly></textarea>
+          </div>
+          <noscript><p>A selection from <span lang="ko">무소유</span> is shown here. Enable JavaScript to open a dated or shared passage.</p></noscript>
         </div>
-        <figcaption class="daily-caption">Bamboo gate and path to Bulil-am hermitage, Songgwangsa. Photo: Matty Wegehaupt.</figcaption>
-      </figure>
+
+        <figure class="daily-plate">
+          <img src="images/bulilam-gate.jpg" alt="Sunlit stone steps through a bamboo gate at Bulil-am hermitage" width="1024" height="767" />
+          <figcaption>On the path to Bulil-am hermitage, Songgwangsa. Photograph by Matty Wegehaupt.</figcaption>
+        </figure>
+      </div>
+      <p class="daily-social"><a href="https://x.com/BeopjeongSeunim">Daily passages on X →</a></p>
     </section>
   </main>
 
   <footer class="site-footer" aria-hidden="true"></footer>
 
   <script src="quotes.js"></script>
-  <script>
-    (function () {
-      var d = new Date();
-      var opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
-      var el = document.getElementById("today-line");
-      try {
-        el.textContent = d.toLocaleDateString("en-US", opts);
-      } catch (e) {
-        el.textContent = d.toDateString();
-      }
-
-      var Q = window.BJ_QUOTES || [];
-      var textEl = document.getElementById("phrase-text");
-      var citeEl = document.getElementById("phrase-cite");
-      if (Q.length) {
-        var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-        var q = Q[day % Q.length];
-        textEl.textContent = q[0];
-        citeEl.innerHTML = "";
-        var em = document.createElement("em");
-        em.textContent = q[1];
-        citeEl.appendChild(em);
-        if (q[3]) {
-          citeEl.appendChild(document.createTextNode(", "));
-          var a = document.createElement("a");
-          a.href = q[3];
-          a.textContent = q[2];
-          citeEl.appendChild(a);
-        } else if (/^p\. /.test(q[2])) {
-          citeEl.appendChild(document.createTextNode(", " + q[2]));
-        }
-      }
-
-      var btn = document.getElementById("copy-btn");
-      var status = document.getElementById("copy-status");
-      btn.addEventListener("click", function () {
-        var text =
-          "“" + textEl.textContent.trim() + "”\n— Beopjeong, " + citeEl.textContent.trim();
-        function done() {
-          status.textContent = "Copied.";
-          setTimeout(function () {
-            status.textContent = "";
-          }, 2500);
-        }
-        function fail() {
-          status.textContent = "Copy failed — select the text above instead.";
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, fail);
-        } else {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand("copy");
-            done();
-          } catch (e) {
-            fail();
-          }
-          document.body.removeChild(ta);
-        }
-      });
-    })();
-  </script>
+  <script src="daily.js"></script>
 </body>
 </html>
