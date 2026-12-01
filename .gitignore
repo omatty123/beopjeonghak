@@ -4,3 +4,7 @@ tools/private-preview/
 .impeccable/
 .DS_Store
 __pycache__/
+# Search index: plain text stays local; only the encrypted copy is committed
+api/_data/search.json
+.vercel
+.env*.local

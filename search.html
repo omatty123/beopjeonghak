@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Search the Writings — Beopjeonghak</title>
+  <meta name="description" content="Find a word or phrase in Beopjeong Seunim's Korean books and in the English translations: search in Korean, hanja, romanization or English." />
+  <meta property="og:title" content="Search the Writings — Beopjeonghak" />
+  <meta property="og:description" content="Find a word or phrase in Beopjeong Seunim's Korean books and in the English translations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beopjeonghak.vercel.app/search.html" />
+  <meta property="og:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Search the Writings — Beopjeonghak" />
+  <meta name="twitter:description" content="Find a word or phrase in Beopjeong Seunim's Korean books and in the English translations." />
+  <meta name="twitter:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .search-head { padding-block: 1.25rem 1rem; }
+    .search-head h1 { margin: 0; }
+    .search-head .research-scope { margin-top: .5rem; }
+    .search-form { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 .5rem; max-width: 46rem; }
+    .search-form input { flex: 1; min-width: min(18rem, 100%); font: inherit; font-size: 1.05rem; padding: .65rem .8rem; border: 1px solid var(--rule-strong, #9a9183); border-radius: 4px; background: #fff; color: var(--ink); }
+    .search-form button { font: inherit; padding: .65rem 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 4px; cursor: pointer; }
+    .search-examples { font-size: .9rem; color: var(--ink-secondary); margin: 0 0 1.25rem; }
+    .search-examples button { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .search-status { font-size: .95rem; color: var(--ink-secondary); margin: .5rem 0; }
+    .search-via { list-style: none; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; color: var(--ink-secondary); }
+    .result-book { border-top: 1px solid var(--rule); padding-block: 1rem .5rem; }
+    .result-book h2 { font-size: 1.15rem; margin: 0 0 .1rem; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+    .result-book h2 .count { font-size: .9rem; font-weight: 400; color: var(--ink-secondary); }
+    .result-links { font-size: .875rem; margin: 0 0 .5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .result-hits { list-style: none; padding: 0; margin: 0; }
+    .result-hits li { padding-block: .4rem; max-width: 72ch; line-height: 1.7; word-break: keep-all; }
+    .result-hits .essay { display: block; font-size: .85rem; color: var(--ink-secondary); }
+    .result-hits mark { background: #e8e3d6; color: inherit; padding: 0 .1em; font-weight: 600; }
+    .result-more { font-size: .875rem; color: var(--ink-tertiary); margin: .2rem 0 0; }
+    .search-note { font-size: .875rem; color: var(--ink-tertiary); max-width: 68ch; margin-top: 2rem; }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap masthead">
+      <p class="site-title"><a href="index.html">Beopjeonghak <span class="ko" lang="ko">법정학</span></a></p>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="collections.html">Books</a></li>
+          <li><a href="writings.html">Writings</a></li>
+          <li><a href="biography.html">Biography</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="daily.html">Daily Phrases</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="sources.html">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="writings.html">← Back to Writings</a></nav>
+    <section class="search-head" aria-labelledby="page-title">
+      <h1 id="page-title">Search the Writings <span class="ko" lang="ko">법정 스님 글 찾기</span></h1>
+      <p class="research-scope">Find a word or phrase in Beopjeong Seunim’s Korean books and in the English translations. Search in Korean, hanja, romanization or English.</p>
+      <form class="search-form" id="search-form" role="search">
+        <label class="visually-hidden" for="q">Word or phrase</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="평상심 · 平常心 · pyeongsangsim · ordinary mind" />
+        <button type="submit">Search</button>
+      </form>
+      <p class="search-examples">Try <button type="button" data-q="평상심">평상심</button> · <button type="button" data-q="無所有">無所有</button> · <button type="button" data-q="yeongi">yeongi</button> · <button type="button" data-q="ordinary mind">ordinary mind</button></p>
+    </section>
+
+    <p class="search-status" id="status" aria-live="polite"></p>
+    <ul class="search-via" id="via"></ul>
+    <div id="results"></div>
+
+    <p class="search-note">Each result shows one sentence, with a link to the full text. English words are matched through the glosses in the translations on this site.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-compact">
+      <p><strong>Beopjeonghak.</strong> Return to <a href="index.html">Beopjeonghak</a> or the <a href="writings.html">writings index</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("q");
+    const status = document.getElementById("status");
+    const via = document.getElementById("via");
+    const results = document.getElementById("results");
+
+    function el(tag, attrs, ...kids) {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+      for (const k of kids) if (k != null) n.append(k);
+      return n;
+    }
+    function highlight(text, terms) {
+      const p = document.createDocumentFragment();
+      const list = terms.filter(Boolean).sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      if (!list.length) { p.append(text); return p; }
+      const re = new RegExp("(" + list.join("|") + ")", "gi");
+      text.split(re).forEach((part, i) => p.append(i % 2 ? el("mark", {}, part) : part));
+      return p;
+    }
+
+    async function run(q, push) {
+      q = q.trim();
+      if (!q) return;
+      input.value = q;
+      if (push) history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+      status.textContent = "Searching…";
+      via.replaceChildren(); results.replaceChildren();
+      let data;
+      try {
+        const r = await fetch("/api/search?q=" + encodeURIComponent(q));
+        data = await r.json();
+      } catch (e) {
+        status.textContent = "The search did not answer. Please try again.";
+        return;
+      }
+      if (data.error) { status.textContent = data.error; return; }
+      const books = data.groups.length;
+      status.textContent = data.total
+        ? `${data.total} passage${data.total === 1 ? "" : "s"} in ${books} book${books === 1 ? "" : "s"} and texts.`
+        : "No passages found. Try the Korean word, its hanja, or another spelling.";
+      for (const v of data.via) via.append(el("li", {}, "Searched as " + v.text));
+      const terms = [...data.terms, ...(/^[A-Za-z\s'’-]+$/.test(q) ? [q] : [])];
+      for (const g of data.groups) {
+        const title = el("h2", {}, el("span", { lang: g.lang === "ko" ? "ko" : "en" }, g.title),
+          el("span", { class: "count" }, `${g.count} passage${g.count === 1 ? "" : "s"}`));
+        const links = el("p", { class: "result-links" });
+        const book = /^web\d+$/.test(g.id);
+        if (g.page) links.append(el("a", { href: g.page }, book ? "Book page on Beopjeonghak" : "Text and translation on Beopjeonghak"));
+        if (g.src && /cafe24app/.test(g.src)) links.append(el("a", { href: g.src }, "Full text · foundation web-book"));
+        const hits = el("ul", { class: "result-hits" });
+        for (const h of g.hits) {
+          hits.append(el("li", { lang: g.lang === "ko" ? "ko" : "en" },
+            h.section ? el("span", { class: "essay" }, h.section) : null, highlight(h.text, terms)));
+        }
+        const box = el("section", { class: "result-book" }, title, links, hits);
+        if (g.count > g.hits.length) box.append(el("p", { class: "result-more" }, `${g.count - g.hits.length} more in this book. Open the full text to read them.`));
+        results.append(box);
+      }
+    }
+
+    form.addEventListener("submit", e => { e.preventDefault(); run(input.value, true); });
+    document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => run(b.dataset.q, true)));
+    const start = new URLSearchParams(location.search).get("q");
+    if (start) run(start, false);
+  })();
+  </script>
+</body>
+</html>
