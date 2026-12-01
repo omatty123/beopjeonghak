@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <title>Research &amp; Primary Sources — Beopjeonghak</title>
+  <title>Bibliography — Beopjeonghak</title>
   <meta name="description" content="Verified open-access PDFs, digital archives of Ssi'al-ui Sori and Sasangge, Korean and English scholarship, and primary press sources on Beopjeong Seunim (법정 스님, 1932–2010)." />
-  <meta property="og:title" content="Research &amp; Primary Sources — Beopjeonghak" />
+  <meta property="og:title" content="Bibliography — Beopjeonghak" />
   <meta property="og:description" content="Open-access PDFs, digital archives (Ssi'al-ui Sori, Sasangge, Korea Democracy Foundation), peer-reviewed scholarship, and primary sources on Beopjeong Seunim." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://beopjeonghak.vercel.app/research.html" />
   <meta property="og:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Research &amp; Primary Sources — Beopjeonghak" />
+  <meta name="twitter:title" content="Bibliography — Beopjeonghak" />
   <meta name="twitter:description" content="Verified open-access PDFs, Ssi'al-ui Sori and Sasangge archives, and scholarship on Beopjeong Seunim." />
   <meta name="twitter:image" content="https://beopjeonghak.vercel.app/images/bulilam-gate.jpg" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -26,6 +26,20 @@
     #archive-matches ul { margin: 0; padding-inline-start: 1.25rem; }
     #archive-matches li { padding-block: 0.25rem; }
     #archive-matches .match-meta { color: var(--ink-secondary); font-size: 0.9rem; }
+    .page-research .work-citation { font-size: 1.04rem; line-height: 1.55; font-weight: 400; max-width: 74ch; padding-inline-start: 1.25rem; text-indent: -1.25rem; overflow-wrap: anywhere; }
+    .work-citation .author { font-weight: 650; }
+    .page-research .ledger-meta { align-items: baseline; }
+    .page-research .ledger-links a { text-underline-offset: .17em; }
+    .press-citations { list-style: none; margin: .6rem 0 0; padding: 0; }
+    .press-citations li { margin-block: .45rem; font-size: .95rem; line-height: 1.55; }
+    @media print {
+      .page-research .section-index, .page-research .ledger-meta { display: none; }
+      .page-research .research-head-grid, .page-research .ledger-list, .page-research .ledger-item { display: block; }
+      .page-research .chapter, .page-research .ledger-item:has(table) { break-inside: auto; }
+      .page-research .chapter-head, .page-research h3 { break-after: avoid; }
+      .page-research .ledger-item { padding-block: .55rem; }
+      .page-research .work-citation { font-size: 11pt; }
+    }
   </style>
   <link rel="stylesheet" href="archive.css">
 </head>
@@ -58,19 +72,19 @@
     <section class="research-head" aria-labelledby="page-title">
       <div class="research-head-grid">
         <div class="research-title-col">
-          <h1 id="page-title">Research &amp; Primary Sources <span class="ko" lang="ko">연구 자료와 원문 아카이브</span></h1>
+          <h1 id="page-title">Bibliography <span class="ko" lang="ko">법정 연구 문헌</span></h1>
           <p class="research-scope">Journal issues, press clippings, Korean scholarship, and English-language studies of Beopjeong Seunim. The <a href="writings.html">writings index</a> lists Korean texts alongside scans and working English translations.</p>
         </div>
 
         <nav class="section-index" aria-label="Research sections">
           <p class="section-index-label">Contents</p>
           <ol>
-            <li><a href="#primary-pdfs"><span class="nav-num">01</span>Open-Access PDFs &amp; Primary Texts</a></li>
-            <li><a href="#archives"><span class="nav-num">02</span>Ssi'al-ui Sori, Sasangge &amp; Democracy Archives</a></li>
-            <li><a href="#korean-scholarship"><span class="nav-num">03</span>Korean Scholarship &amp; Direct PDFs</a></li>
-            <li><a href="#english-comparative"><span class="nav-num">04</span>English &amp; Comparative Studies</a></li>
-            <li><a href="#press-interviews"><span class="nav-num">05</span>Primary Press Features &amp; Interviews</a></li>
-            <li><a href="#gaps"><span class="nav-num">06</span>Scope, Gaps &amp; Library Access Notes</a></li>
+            <li><a href="#primary-pdfs"><span class="nav-num">01</span>Primary writings and recordings</a></li>
+            <li><a href="#archives"><span class="nav-num">02</span>Periodicals and archives</a></li>
+            <li><a href="#korean-scholarship"><span class="nav-num">03</span>Korean scholarship</a></li>
+            <li><a href="#english-comparative"><span class="nav-num">04</span>English and comparative studies</a></li>
+            <li><a href="#press-interviews"><span class="nav-num">05</span>Press and interviews</a></li>
+            <li><a href="#gaps"><span class="nav-num">06</span>Editions and library access</a></li>
             <li><a href="#paper-projects">Proposed papers</a></li>
           </ol>
         </nav>
@@ -105,8 +119,8 @@
       <div class="chapter-head">
         <div class="chapter-title-group">
           <span class="chapter-num">01</span>
-          <h2 id="heading-primary-pdfs">Open-Access PDFs &amp; Primary Texts</h2>
-          <span class="chapter-ko" lang="ko">원문 PDF와 공식 아카이브</span>
+          <h2 id="heading-primary-pdfs">Primary writings and recordings</h2>
+          <span class="chapter-ko" lang="ko">저술과 영상 자료</span>
         </div>
         <span class="chapter-note">Primary writings, web-books, scans, and recordings</span>
       </div>
@@ -119,12 +133,21 @@
             <span class="lang-code">EN</span>
           </div>
           <div class="ledger-body">
-            <h3><em>Pure and Fragrant: The Prose Anthology of Korean Buddhist Master Beopjeong</em></h3>
-            <p class="ledger-citation">Beopjeong Seunim · Trans. &amp; intro. Matty Wegehaupt · Jogye Order of Korean Buddhism, 2021 · ISBN 978-89-7479-114-8</p>
-            <p class="ledger-desc">Fifty prose pieces chosen by Beopjeong himself across five thematic chapters, preceded by a 29-page translator's introduction. Distributed free of charge by the Jogye Order.</p>
+            <h3 class="work-citation"><span class="author">Beopjeong Seunim.</span> <cite>Pure and Fragrant: The Prose Anthology of Korean Buddhist Master Beopjeong</cite>. Translated and introduced by Matty Wegehaupt. Jogye Order of Korean Buddhism, 2021. ISBN 978-89-7479-114-8.</h3>
+            <p class="ledger-desc">Fifty prose pieces chosen by Beopjeong himself across five thematic chapters, preceded by Matty Wegehaupt’s introduction, “Entering Beopjeong’s World”. Distributed free of charge by the Jogye Order.</p>
             <p class="ledger-links">
-              <a href="https://www.buddhism.or.kr/board/file_down.php?baidx=290943">Download Official PDF (Jogye Order) →</a>
+              <a href="pure-and-fragrant.html#editions">Print and ebook editions</a>
+              <a href="https://www.buddhism.or.kr/board/file_down.php?baidx=290943">2023 ebook · Jogye Order (PDF)</a>
             </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="en-study">
+          <div class="ledger-meta"><span class="ledger-year">2006</span><span class="tag">Book</span><span class="lang-code">EN</span></div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Beop Jeong.</span> <cite>May All Beings Be Happy: The Selected Dharma Sayings of Beop Jeong</cite>. Edited by Shiva Ryu. Translated by Matty Wegehaupt. The Good Life, 2006. ISBN 978-89-957577-3-4.</h3>
+            <p class="ledger-desc">Shiva Ryu selected the passages from Beop Jeong’s writings and talks. The English edition includes photographs by Michael Kenna.</p>
+            <p class="ledger-links"><a href="may-all-beings-be-happy.html">English edition and contents</a></p>
           </div>
         </article>
 
@@ -156,14 +179,22 @@
             <span class="lang-code">KR</span>
           </div>
           <div class="ledger-body">
-            <h3><a href="geu-yeoreum-1972.html#original" lang="ko">그 여름에 읽은 책 ③</a></h3>
-            <p class="ledger-citation">Beopjeong · <em>Dong-a Ilbo</em> (<span lang="ko">동아일보</span>), August 2, 1972 · Naver News Library</p>
+            <h3 class="work-citation"><span class="author">Beopjeong <span lang="ko">법정</span>.</span> “<a href="geu-yeoreum-1972.html#original" lang="ko">그 여름에 읽은 책 ③</a>” [The Book I Read That Summer]. <cite>Dong-a Ilbo</cite> (<span lang="ko">동아일보</span>), August 2, 1972, 5.</h3>
             <p class="ledger-desc">Writing in 1972, Beopjeong recalled spending a summer at Soso Sanbang in Haeinsa some eight or nine years earlier. He read the “Ten Transferences Chapter” of the <em>Hwaeom-gyeong</em> from a woodblock edition, sometimes chanting aloud and sometimes following the characters silently.</p>
             <p class="ledger-links">
               <a href="geu-yeoreum-1972.html#translation">Working English translation · The Book I Read That Summer</a>
               <a href="geu-yeoreum-1972.html#scan">Newspaper clipping</a>
               <a href="https://newslibrary.naver.com/viewer/index.naver?publishDate=1972-08-02&amp;officeId=00020&amp;pageNo=5">Naver News Library Viewer →</a>
             </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="press">
+          <div class="ledger-meta"><span class="ledger-year">1966</span><span class="tag">Newspaper article</span><span class="lang-code">KR</span></div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Beopjeong <span lang="ko">法頂</span>.</span> “<span lang="ko">歷史여 되풀이 되지 말라</span>” [Don’t Let History Repeat Itself]. <cite lang="ko">大韓佛敎</cite> (Daehan Bulgyo), July 10, 1966.</h3>
+            <p class="ledger-desc">Yeo Taedong reproduces the Vietnam essay on pp. 178–179 of his dissertation and identifies the newspaper issue in note 390.</p>
+            <p class="ledger-links"><a href="https://www.riss.kr/link?id=T15787677">Yeo Taedong’s dissertation</a></p>
           </div>
         </article>
 
@@ -211,7 +242,7 @@
       <div class="chapter-head">
         <div class="chapter-title-group">
           <span class="chapter-num">02</span>
-          <h2 id="heading-archives">Ssi'al-ui Sori, Sasangge &amp; Democracy Archives</h2>
+          <h2 id="heading-archives">Periodicals and archives</h2>
           <span class="chapter-ko" lang="ko">씨알의 소리 · 사상계 · 민주화 아카이브</span>
         </div>
         <span class="chapter-note">1950s–1970s journals and civic resistance records</span>
@@ -397,117 +428,13 @@
       <div class="chapter-head">
         <div class="chapter-title-group">
           <span class="chapter-num">03</span>
-          <h2 id="heading-korean-scholarship">Korean Scholarship &amp; Direct PDFs</h2>
-          <span class="chapter-ko" lang="ko">국내 학술논문과 PDF</span>
+          <h2 id="heading-korean-scholarship">Korean scholarship</h2>
+          <span class="chapter-ko" lang="ko">국내 연구 문헌</span>
         </div>
-        <span class="chapter-note">Peer-reviewed journals, dissertations, and conference papers</span>
+        <span class="chapter-note">Journal articles, a dissertation, a biography, and conference records</span>
       </div>
 
       <div class="ledger-list">
-        <article class="ledger-item" data-tags="pdf kr-scholarship">
-          <div class="ledger-meta">
-            <span class="ledger-year">2025</span>
-            <span class="tag tag-pdf">Free PDF</span>
-            <span class="lang-code">KR</span>
-          </div>
-          <div class="ledger-body">
-            <h3>“Early Monastic Thought in Beopjeong's Letters: Focusing on <em>Maeum-haneun Au-ya</em>” <span class="ko-inline" lang="ko">서간문에 나타난 출가 초기 법정의 사상 고찰</span></h3>
-            <p class="ledger-citation">Yeo Taedong (<span lang="ko">여태동</span>) · <em>Journal of Buddhism and Society</em> (<span lang="ko">불교와 사회</span>) 17:1 (2025), pp. 164–198 · DOI 10.33521/jbs.2025.17.1.164</p>
-            <p class="ledger-desc">Examines fifty letters (1955–1970) from Beopjeong to his cousin Park Seongjik, documenting his Haeinsa years, reading of <em>Sasangge</em>, Camus, and Beethoven, and his December 1960 self-description as a “natural person” seeking truth.</p>
-            <p class="ledger-links">
-              <a href="https://www.e-jbs.org/download/download_pdf?pid=jbs-17-1-164">Download PDF →</a>
-              <a href="https://www.e-jbs.org/archive/view_article?pid=jbs-17-1-164">Journal Article Page →</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="ledger-item" data-tags="pdf kr-scholarship">
-          <div class="ledger-meta">
-            <span class="ledger-year">2021</span>
-            <span class="tag tag-pdf">Free PDF</span>
-            <span class="lang-code">KR</span>
-          </div>
-          <div class="ledger-body">
-            <h3>“Beopjeong's 1970s Social Democratization Movement: Manuscripts Submitted to <em>Ssi'al-ui Sori</em>” <span class="ko-inline" lang="ko">1970년대 法頂의 사회민주화 운동 고찰</span></h3>
-            <p class="ledger-citation">Yeo Taedong (<span lang="ko">여태동</span>) · <em>Journal of Buddhism and Society</em> (<span lang="ko">불교와 사회</span>) 13:1 (2021)</p>
-            <p class="ledger-desc">Primary documentary study of Beopjeong's contributions, poems, and editorial work for <em>Ssi'al-ui Sori</em> under the Yushin regime, including his departure for Bulil-am after the 1975 Inhyeokdang executions.</p>
-            <p class="ledger-links">
-              <a href="https://www.e-jbs.org/download/download_pdf?pid=jbs-13-1-41">Download PDF →</a>
-              <a href="https://www.e-jbs.org/archive/view_article?pid=jbs-13-1-41">Journal Article Page →</a>
-              <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002906392">KCI Record →</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="ledger-item" data-tags="pdf kr-scholarship">
-          <div class="ledger-meta">
-            <span class="ledger-year">2025</span>
-            <span class="tag tag-pdf">Seminar PDF</span>
-            <span class="lang-code">KR</span>
-          </div>
-          <div class="ledger-body">
-            <h3>“Beopjeong's Democratization Movement and Its Development” <span class="ko-inline" lang="ko">법정(法頂)의 민주화 운동과 전개과정</span></h3>
-            <p class="ledger-citation">Yeo Taedong (<span lang="ko">여태동</span>) · <em>Bulgyo Munye Yeon'gu</em> (<span lang="ko">불교문예연구</span>) 26 (Dec 2025) · 1st Beopjeong Academic Seminar, Gilsangsa</p>
-            <p class="ledger-desc">Traces Beopjeong's civic trajectory from the 1960 April 19 awakening through 1970s Yushin resistance. Accompanied by the Clean &amp; Fragrant Foundation's October 2025 seminar newsletter PDF.</p>
-            <p class="ledger-links">
-              <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003288813">KCI Record (Open Access Link) →</a>
-              <a href="https://clean94.or.kr/data/file/letter/3731872275_wfkA1VQ7_5da7996b459c1f8f35184c66578a9bf39140cfd6.pdf">Seminar Newsletter PDF (Clean94) →</a>
-              <a href="https://www.bulkyo21.com/news/articleView.html?idxno=62836">Seminar Report (Bulkyo21) →</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="ledger-item" data-tags="kr-scholarship">
-          <div class="ledger-meta">
-            <span class="ledger-year">2020</span>
-            <span class="tag">KCI / DOI</span>
-            <span class="lang-code">KR</span>
-          </div>
-          <div class="ledger-body">
-            <h3>“Existential and Social Consciousness in Beopjeong's Poetry” <span class="ko-inline" lang="ko">法頂의 詩 세계에 나타난 존재의식과 사회의식</span></h3>
-            <p class="ledger-citation">Yeo Taedong (<span lang="ko">여태동</span>) · <em>Taegak Sasang</em> (<span lang="ko">대각사상</span>) 34 (2020) · DOI 10.35768/taegak.2020..34.007</p>
-            <p class="ledger-desc">Catalogs twelve 1960s poems published in <em>Daehan Bulgyo</em> alongside published and unpublished 1970s resistance poems from <em>Ssi'al-ui Sori</em>, documenting how his verse turned toward social critique.</p>
-            <p class="ledger-links">
-              <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002671239">KCI Record →</a>
-              <a href="https://doi.org/10.35768/taegak.2020..34.007">DOI Link →</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="ledger-item" data-tags="kr-scholarship">
-          <div class="ledger-meta">
-            <span class="ledger-year">2020</span>
-            <span class="tag">DOI / KISS</span>
-            <span class="lang-code">KR</span>
-          </div>
-          <div class="ledger-body">
-            <h3>“Late 1960s–Mid 1970s Social Democratization Movement: Focusing on <em>Yeonghon-ui Moeum</em>” <span class="ko-inline" lang="ko">60년대 말 70년대 중기 法頂의 사회민주화 운동 연구</span></h3>
-            <p class="ledger-citation">Yeo Taedong (<span lang="ko">여태동</span>) · <em>Seon Munhwa Yeon'gu</em> (<span lang="ko">선문화연구</span>) 28 (June 2020), pp. 255–296</p>
-            <p class="ledger-desc">Reconstructs Beopjeong's early public engagement through the manuscripts collected in <em>Yeonghon-ui Moeum</em> (<span lang="ko">영혼의 모음</span>), contextualizing the publication and reception of <em>Musoyu</em>.</p>
-            <p class="ledger-links">
-              <a href="https://doi.org/10.24956/SSC.28.7">DOI →</a>
-              <a href="https://kiss.kstudy.com/Detail/Ar?key=3803769">KISS journal record →</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="ledger-item" data-tags="kr-scholarship">
-          <div class="ledger-meta">
-            <span class="ledger-year">2020 / 2025</span>
-            <span class="tag">Dissertation</span>
-            <span class="lang-code">KR</span>
-          </div>
-          <div class="ledger-body">
-            <h3>PhD Dissertation on Beopjeong's Spirit of the Times &amp; Biography <em>Bhikkhu Beopjeong</em> <span class="ko-inline" lang="ko">법정의 시대정신 형성과 전개과정 연구 · 비구 법정</span></h3>
-            <p class="ledger-citation">Yeo Taedong (<span lang="ko">여태동</span>) · Tongbang Culture University PhD (2020, UCI I804:11101-200000377301) · Chungang Chulpansa (2025)</p>
-            <p class="ledger-desc">The first doctoral dissertation devoted to Beopjeong, analyzing his columns in <em>Daehan Bulgyo</em> (forerunner of <em>Bulgyo Sinmun</em>), later expanded into the 2025 critical biography <em>Bhikkhu Beopjeong</em>.</p>
-            <p class="ledger-links">
-              <a href="https://www.hyunbulnews.com/news/articleView.html?idxno=400617">Dissertation Summary (Hyundae Bulgyo) →</a>
-              <a href="http://www.ibulgyo.com/news/articleView.html?idxno=423224">Biography Review (Bulgyo Sinmun) →</a>
-            </p>
-          </div>
-        </article>
-
         <article class="ledger-item" data-tags="kr-scholarship">
           <div class="ledger-meta">
             <span class="ledger-year">2010</span>
@@ -515,8 +442,7 @@
             <span class="lang-code">KR</span>
           </div>
           <div class="ledger-body">
-            <h3>“Philosophical Characteristics of 'Beopjeong Buddhism'” <span class="ko-inline" lang="ko">‘법정불교’의 사상적 특성</span></h3>
-            <p class="ledger-citation">Heo Woo-sung (<span lang="ko">허우성</span>) · <em>Bulgyo Pyeongnon</em> (<span lang="ko">불교평론</span>) Memorial Special Issue (<span lang="ko">법정스님 추모 특집</span>), no. 43 (summer 2010), pp. 110–140</p>
+            <h3 class="work-citation"><span class="author">Heo Woo-sung <span lang="ko">허우성</span>.</span> “<span lang="ko">‘법정불교’의 사상적 특성</span>” [Philosophical Characteristics of 'Beopjeong Buddhism']. <cite lang="ko">불교평론</cite> (Bulgyo Pyeongnon), no. 43 (summer 2010): 110–140. Memorial issue, <span lang="ko">법정스님 추모 특집</span>.</h3>
             <p class="ledger-desc">Philosophical evaluation of Beopjeong's place in modern Korean Buddhist thought by Kyung Hee University philosopher Heo Woo-sung, open-access in full.</p>
             <p class="ledger-links">
               <a href="https://www.budreview.com/news/articleView.html?idxno=955">Read Full Text (Budreview) →</a>
@@ -532,13 +458,115 @@
             <span class="lang-code">KR</span>
           </div>
           <div class="ledger-body">
-            <h3>“Ecological Imagination in Beopjeong's Essays” <span class="ko-inline" lang="ko">법정 수필에 나타난 생태적 상상력</span></h3>
-            <p class="ledger-citation">Im Heon-yeong (<span lang="ko">임헌영</span>) · <em>Bulgyo Pyeongnon</em> (<span lang="ko">불교평론</span>) Memorial Special Issue (<span lang="ko">법정스님 추모 특집</span>), no. 43 (summer 2010), pp. 141–157</p>
+            <h3 class="work-citation"><span class="author">Im Heon-yeong <span lang="ko">임헌영</span>.</span> “<span lang="ko">법정 수필에 나타난 생태적 상상력</span>” [Ecological Imagination in Beopjeong's Essays]. <cite lang="ko">불교평론</cite> (Bulgyo Pyeongnon), no. 43 (summer 2010): 141–157. Memorial issue, <span lang="ko">법정스님 추모 특집</span>.</h3>
             <p class="ledger-desc">Literary-critical analysis of ecological ethics, nature writing, and essay style across Beopjeong's collections, open-access in full.</p>
             <p class="ledger-links">
               <a href="https://www.budreview.com/news/articleView.html?idxno=956">Read Full Text (Budreview) →</a>
               <a href="https://dl.nanet.go.kr/detail/KINX2010098713">National Assembly Library record →</a>
             </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="kr-scholarship">
+          <div class="ledger-meta">
+            <span class="ledger-year">2020</span>
+            <span class="tag">DOI / KISS</span>
+            <span class="lang-code">KR</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Yeo Taedong <span lang="ko">여태동</span>.</span> “<span lang="ko">60년대 말 70년대 중기 法頂의 사회민주화 운동 硏究: 『영혼의 모음』에 나타난 원고를 중심으로</span>” [Late 1960s–Mid 1970s Social Democratization Movement: Focusing on <em>Yeonghon-ui Moeum</em>]. <cite lang="ko">선문화연구</cite> (Seon Munhwa Yeon’gu) 28 (June 2020): 255–296.</h3>
+            <p class="ledger-desc">Reconstructs Beopjeong's early public engagement through the manuscripts collected in <em>Yeonghon-ui Moeum</em> (<span lang="ko">영혼의 모음</span>), contextualizing the publication and reception of <em>Musoyu</em>.</p>
+            <p class="ledger-links">
+              <a href="https://doi.org/10.24956/SSC.28.7">DOI 10.24956/SSC.28.7</a>
+              <a href="https://kiss.kstudy.com/Detail/Ar?key=3803769">KISS journal record →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="kr-scholarship">
+          <div class="ledger-meta">
+            <span class="ledger-year">2020</span>
+            <span class="tag">KCI / DOI</span>
+            <span class="lang-code">KR</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Yeo Taedong <span lang="ko">여태동</span>.</span> “<span lang="ko">法頂의 詩 세계에 나타난 존재의식과 사회의식</span>” [Existential and Social Consciousness in Beopjeong's Poetry]. <cite lang="ko">대각사상</cite> (Taegak Sasang), no. 34 (2020): 179–217.</h3>
+            <p class="ledger-desc">Catalogs twelve 1960s poems published in <em>Daehan Bulgyo</em> alongside published and unpublished 1970s resistance poems from <em>Ssi'al-ui Sori</em>, documenting how his verse turned toward social critique.</p>
+            <p class="ledger-links">
+              <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002671239">KCI Record →</a>
+              <a href="https://doi.org/10.35768/taegak.2020..34.007">DOI 10.35768/taegak.2020..34.007</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="kr-scholarship">
+          <div class="ledger-meta"><span class="ledger-year">2020 / 2021</span><span class="tag">Dissertation</span><span class="lang-code">KR</span></div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Yeo Taedong <span lang="ko">여태동</span>.</span> “<span lang="ko">法頂의 시대정신 형성과 전개과정 연구: &lt;大韓佛敎&gt;(현 &lt;불교신문&gt;) 발표 원고를 중심으로</span>.” PhD dissertation, Dongbang Culture University (<span lang="ko">동방문화대학원대학교</span>), 2021. UCI I804:11101-200000377301.</h3>
+            <p class="ledger-desc">Yeo submitted the dissertation in December 2020. RISS dates the doctoral degree to February 2021. The study draws on Beopjeong’s columns in <cite>Daehan Bulgyo</cite>.</p>
+            <p class="ledger-links"><a href="https://www.riss.kr/link?id=T15787677">RISS dissertation record</a> <a href="https://www.hyunbulnews.com/news/articleView.html?idxno=400617">Dissertation report · Hyundae Bulgyo</a></p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="pdf kr-scholarship">
+          <div class="ledger-meta">
+            <span class="ledger-year">2021</span>
+            <span class="tag tag-pdf">Free PDF</span>
+            <span class="lang-code">KR</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Yeo Taedong <span lang="ko">여태동</span>.</span> “<span lang="ko">1970년대 法頂의 사회민주화 운동 考察: &lt;씨알의 소리&gt;에 投稿한 原稿를 中心으로</span>” [Beopjeong's 1970s Social Democratization Movement: Manuscripts Submitted to <em>Ssi'al-ui Sori</em>]. <cite lang="ko">불교와 사회</cite> (<cite>The Journal of Buddhism and Society</cite>) 13, no. 1 (2021): 41–81.</h3>
+            <p class="ledger-desc">Primary documentary study of Beopjeong's contributions, poems, and editorial work for <em>Ssi'al-ui Sori</em> under the Yushin regime, including his departure for Bulil-am after the 1975 Inhyeokdang executions.</p>
+            <p class="ledger-links">
+              <a href="https://doi.org/10.33521/jbs.2021.13.1.41">DOI 10.33521/jbs.2021.13.1.41</a>
+              <a href="https://www.e-jbs.org/download/download_pdf?pid=jbs-13-1-41">Download PDF →</a>
+              <a href="https://www.e-jbs.org/archive/view_article?pid=jbs-13-1-41">Journal Article Page →</a>
+              <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002906392">KCI Record →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="pdf kr-scholarship">
+          <div class="ledger-meta">
+            <span class="ledger-year">2025</span>
+            <span class="tag tag-pdf">Seminar PDF</span>
+            <span class="lang-code">KR</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Yeo Taedong <span lang="ko">여태동</span>.</span> “<span lang="ko">법정(法頂)의 민주화 운동과 전개과정</span>” [Beopjeong's Democratization Movement and Its Development]. <cite lang="ko">불교문예연구</cite> (Bulgyo Munye Yeon’gu) 26 (December 2025): 11–45.</h3>
+            <p class="ledger-desc">Traces Beopjeong's civic trajectory from the 1960 April 19 awakening through 1970s Yushin resistance. Accompanied by the Clean &amp; Fragrant Foundation's October 2025 seminar newsletter PDF.</p>
+            <p class="ledger-links">
+              <a href="https://doi.org/10.35388/buddhi.26..202512.001">DOI 10.35388/buddhi.26..202512.001</a>
+              <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003288813">KCI Record (Open Access Link) →</a>
+              <a href="https://clean94.or.kr/data/file/letter/3731872275_wfkA1VQ7_5da7996b459c1f8f35184c66578a9bf39140cfd6.pdf">Seminar Newsletter PDF (Clean94) →</a>
+              <a href="https://www.bulkyo21.com/news/articleView.html?idxno=62836">Seminar Report (Bulkyo21) →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="pdf kr-scholarship">
+          <div class="ledger-meta">
+            <span class="ledger-year">2025</span>
+            <span class="tag tag-pdf">Free PDF</span>
+            <span class="lang-code">KR</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Yeo Taedong <span lang="ko">여태동</span>.</span> “<span lang="ko">서간문에 나타난 출가 초기 법정의 사상 고찰: 『마음하는 아우야』를 중심으로</span>” [Early Monastic Thought in Beopjeong's Letters: Focusing on <em>Maeum-haneun Au-ya</em>]. <cite lang="ko">불교와 사회</cite> (<cite>The Journal of Buddhism and Society</cite>) 17, no. 1 (2025): 164–198.</h3>
+            <p class="ledger-desc">Examines fifty letters (1955–1970) from Beopjeong to his cousin Park Seongjik, documenting his Haeinsa years, reading of <em>Sasangge</em>, Camus, and Beethoven, and his December 1960 self-description as a “natural person” seeking truth.</p>
+            <p class="ledger-links">
+              <a href="https://doi.org/10.33521/jbs.2025.17.1.164">DOI 10.33521/jbs.2025.17.1.164</a>
+              <a href="https://www.e-jbs.org/download/download_pdf?pid=jbs-17-1-164">Download PDF →</a>
+              <a href="https://www.e-jbs.org/archive/view_article?pid=jbs-17-1-164">Journal Article Page →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="kr-scholarship">
+          <div class="ledger-meta"><span class="ledger-year">2025</span><span class="tag">Biography</span><span class="lang-code">KR</span></div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Yeo Taedong <span lang="ko">여태동</span>.</span> <cite><span lang="ko">비구 법정</span></cite> [<i>Bhikkhu Beopjeong</i>]. Chungang Chulpansa (<span lang="ko">중앙출판사</span>), 2025. ISBN 9791192925271.</h3>
+            <p class="ledger-desc">Yeo developed the biography from his dissertation and reporting. Deokjo Seunim reviewed the book.</p>
+            <p class="ledger-links"><a href="https://kobic.net/book/bookInfo/view.do?isbn=9791192925271">Korean Book Information Center</a> <a href="http://www.ibulgyo.com/news/articleView.html?idxno=423224">Book review · Bulgyo Sinmun</a></p>
           </div>
         </article>
 
@@ -583,13 +611,69 @@
       <div class="chapter-head">
         <div class="chapter-title-group">
           <span class="chapter-num">04</span>
-          <h2 id="heading-english-comparative">English &amp; Comparative Studies</h2>
+          <h2 id="heading-english-comparative">English and comparative studies</h2>
           <span class="chapter-ko" lang="ko">영문 연구와 비교 문헌</span>
         </div>
         <span class="chapter-note">English essays, Korean prose-tradition context, and comparative PDFs</span>
       </div>
 
       <div class="ledger-list">
+        <article class="ledger-item" data-tags="pdf en-study">
+          <div class="ledger-meta">
+            <span class="ledger-year">2023</span>
+            <span class="tag tag-pdf">Free PDF</span>
+            <span class="lang-code">EN</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Curran, Jesse.</span> “Thich Nhat Hanh’s Poetics of Care.” <cite>The Arrow: A Journal of Wakeful Society, Culture &amp; Politics</cite> 10, no. 1 (spring 2023): 16–22.</h3>
+            <p class="ledger-desc">Comparative analysis of Engaged Buddhist literary style and everyday attentiveness in Thich Nhat Hanh, a contemporary figure often read alongside Beopjeong.</p>
+            <p class="ledger-links">
+              <a href="https://arrow-journal.org/engaged-buddhism-honoring-thich-nhat-hanhs-life-and-teachings-1926-2022/">Journal issue</a>
+              <a href="https://arrow-journal.org/wp-content/uploads/2024/01/J.-Curran-Thich-Nhat-Hanhs-Poetics-of-Care.pdf">Download PDF (The Arrow) →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="pdf en-study">
+          <div class="ledger-meta">
+            <span class="ledger-year">2002</span>
+            <span class="tag tag-pdf">Free PDF</span>
+            <span class="lang-code">EN</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Fulton, Bruce.</span> “Korea’s Literary Tradition.” In <cite>Getting to Know Korea: Resource Book for K–12 Educators</cite>, 25–33. The Korea Society, 2002.</h3>
+            <p class="ledger-desc">A chapter on Korean literary prose genres, including classical <em>chapki</em> (miscellaneous prose) and <em>shihwa</em> (remarks on poetry) traditions.</p>
+            <p class="ledger-links">
+              <a href="https://asia.ubc.ca/profile/bruce-fulton/">Author’s bibliography</a>
+              <a href="https://www.koreasociety.org/images/pdf/KoreanStudies/Monographs_GeneralReading/GettingtoKnowKorea/GTKK%204%20Fulton%20Korea%20Literary%20Tradition.pdf">Download chapter (PDF, Korea Society) →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="en-study">
+          <div class="ledger-meta">
+            <span class="ledger-year">2020</span>
+            <span class="tag">Full Text</span>
+            <span class="lang-code">EN</span>
+          </div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Koh, Grace.</span> “In Praise of the Essay and Yi Gyubo’s Poetics.” <cite>Korean Literature Now</cite> 49 (autumn 2020). Literature Translation Institute of Korea, September 25, 2020.</h3>
+            <p class="ledger-desc">Historical overview of the Korean <em>supil</em> (essay) genre from premodern literary miscellanies to modern prose, providing essential literary context for Beopjeong's craft.</p>
+            <p class="ledger-links">
+              <a href="https://klwave.or.kr/klw/magazines/580/articleView.do">Read Essay (Korean Literature Now) →</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="ledger-item" data-tags="en-study pdf">
+          <div class="ledger-meta"><span class="ledger-year">2021</span><span class="tag">Book introduction</span><span class="lang-code">EN</span></div>
+          <div class="ledger-body">
+            <h3 class="work-citation"><span class="author">Wegehaupt, Matty.</span> “Entering Beopjeong’s World.” Introduction to <cite>Pure and Fragrant: The Prose Anthology of Korean Buddhist Master Beopjeong</cite>, 1–34. Jogye Order of Korean Buddhism, 2021.</h3>
+            <p class="ledger-desc">The introduction and its notes accompany the first English edition.</p>
+            <p class="ledger-links"><a href="pure-and-fragrant.html#introduction">Book contents</a> <a href="texts/entering-beopjeongs-world.pdf">Published introduction (PDF)</a></p>
+          </div>
+        </article>
+
         <article class="ledger-item" data-tags="en-study">
           <div class="ledger-meta">
             <span class="ledger-year">2026</span>
@@ -597,8 +681,7 @@
             <span class="lang-code">EN</span>
           </div>
           <div class="ledger-body">
-            <h3>“What Does a Hwaeom Practitioner Look Like?”</h3>
-            <p class="ledger-citation">Matty Wegehaupt · Beopjeong Life, Map &amp; Essay Companion Site</p>
+            <h3 class="work-citation"><span class="author">Wegehaupt, Matty.</span> “What Does a Hwaeom Practitioner Look Like? Finding <i>Seonjisik</i> Everywhere in Beopjeong’s Life and Essays.” <cite>Beopjeong Life, Map &amp; Essay</cite>, 2026.</h3>
             <p class="ledger-desc">Reads Beopjeong's essays through the <em>Gandavyuha</em> (<em>Entry into the Dharma Realm</em>) pilgrimage structure of seeker (<em>gudoja</em>) and spiritual friend (<em>seonjisik</em>), paired with an interactive life map and 61-event sourced timeline.</p>
             <p class="ledger-links">
               <a href="https://omatty123.github.io/beopjeong-site/#essay">Read Scholarly Essay →</a>
@@ -607,53 +690,6 @@
           </div>
         </article>
 
-        <article class="ledger-item" data-tags="en-study">
-          <div class="ledger-meta">
-            <span class="ledger-year">Context</span>
-            <span class="tag">Full Text</span>
-            <span class="lang-code">EN</span>
-          </div>
-          <div class="ledger-body">
-            <h3>“In Praise of the Essay”</h3>
-            <p class="ledger-citation">Grace Koh · <em>Korean Literature Now</em> (Literature Translation Institute of Korea)</p>
-            <p class="ledger-desc">Historical overview of the Korean <em>supil</em> (essay) genre from premodern literary miscellanies to modern prose, providing essential literary context for Beopjeong's craft.</p>
-            <p class="ledger-links">
-              <a href="https://klwave.or.kr/klw/magazines/580/articleView.do">Read Essay (Korean Literature Now) →</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="ledger-item" data-tags="pdf en-study">
-          <div class="ledger-meta">
-            <span class="ledger-year">Context</span>
-            <span class="tag tag-pdf">Free PDF</span>
-            <span class="lang-code">EN</span>
-          </div>
-          <div class="ledger-body">
-            <h3><em>Korea's Literary Tradition</em> (Getting to Know Korea, Monograph 4)</h3>
-            <p class="ledger-citation">Bruce Fulton · The Korea Society</p>
-            <p class="ledger-desc">Open-access monograph surveying Korean literary prose genres, including classical <em>chapki</em> (miscellaneous prose) and <em>shihwa</em> (remarks on poetry) traditions.</p>
-            <p class="ledger-links">
-              <a href="https://www.koreasociety.org/images/pdf/KoreanStudies/Monographs_GeneralReading/GettingtoKnowKorea/GTKK%204%20Fulton%20Korea%20Literary%20Tradition.pdf">Download PDF (Korea Society) →</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="ledger-item" data-tags="pdf en-study">
-          <div class="ledger-meta">
-            <span class="ledger-year">2024</span>
-            <span class="tag tag-pdf">Free PDF</span>
-            <span class="lang-code">EN</span>
-          </div>
-          <div class="ledger-body">
-            <h3>“Thich Nhat Hanh's Poetics of Care”</h3>
-            <p class="ledger-citation">Jesse Curran · <em>The Arrow: A Journal of Wakeful Society, Culture, and Politics</em> (Jan 2024)</p>
-            <p class="ledger-desc">Comparative analysis of Engaged Buddhist literary style and everyday attentiveness in Thich Nhat Hanh, a contemporary figure often read alongside Beopjeong.</p>
-            <p class="ledger-links">
-              <a href="https://arrow-journal.org/wp-content/uploads/2024/01/J.-Curran-Thich-Nhat-Hanhs-Poetics-of-Care.pdf">Download PDF (The Arrow) →</a>
-            </p>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -662,7 +698,7 @@
       <div class="chapter-head">
         <div class="chapter-title-group">
           <span class="chapter-num">05</span>
-          <h2 id="heading-press-interviews">Primary Press Features &amp; Interviews</h2>
+          <h2 id="heading-press-interviews">Press and interviews</h2>
           <span class="chapter-ko" lang="ko">증언 · 시 원문 인용 · 주요 보도</span>
         </div>
         <span class="chapter-note">Firsthand testimony, quoted poems, and documentary reporting</span>
@@ -679,10 +715,10 @@
             <h3>Disciple &amp; Monastic Interviews on Writing as Practice <span class="ko-inline" lang="ko">덕조 스님 · 도법 스님 인터뷰</span></h3>
             <p class="ledger-citation"><em>Shindonga</em> (<span lang="ko">신동아</span>) · Jeong Hyeonsang (Feb 2020) &amp; Jo Seongsik (Nov 2011)</p>
             <p class="ledger-desc">Senior disciple Deokjo Seunim describes Beopjeong's careful manuscript revisions, reading notebooks, and prepared talks; Dobeop Seunim recounts how monastic circles came to recognize Beopjeong's writing as exemplary practice.</p>
-            <p class="ledger-links">
-              <a href="https://shindonga.donga.com/people/article/all/13/1982179/1">Deokjo Seunim Interview (2020) →</a>
-              <a href="https://shindonga.donga.com/people/article/all/13/110723/1">Dobeop Seunim Interview (2011) →</a>
-            </p>
+            <ul class="press-citations">
+              <li>Jeong Hyeonsang. <a href="https://shindonga.donga.com/people/article/all/13/1982179/1" lang="ko">맏상좌 덕조스님 “큰스님 겸손 마음에 사무쳐”</a>. <cite>Shindonga</cite>, February 19, 2020. (Deokjo Seunim interview)</li>
+              <li>Jo Seongsik. <a lang="ko" href="https://shindonga.donga.com/people/article/all/13/110723/1">생명운동 기수 도법 스님의 쾌도난담</a>. <cite>Shindonga</cite>, November 22, 2011. <span class="press-subject">(Dobeop Seunim Interview)</span></li>
+            </ul>
           </div>
         </article>
 
@@ -696,13 +732,13 @@
             <h3>1970s Resistance Poems, Ham Seokheon &amp; Jang Junha <span class="ko-inline" lang="ko">저항시와 민주화 행적</span></h3>
             <p class="ledger-citation"><em>Hankyoreh</em> · <em>Bulgyo Sinmun</em> · <em>Beopbo Sinmun</em> · <em>Hyundae Bulgyo</em></p>
             <p class="ledger-desc">Features quoting Beopjeong's 1970s resistance poems (including “Kulluk Kulluk” from <em>Ssi'al-ui Sori</em>), documenting his partnership with Ham Seokheon, and recalling his donation of <em>Musoyu</em> royalties for Jang Junha's daughter's wedding.</p>
-            <p class="ledger-links">
-              <a href="https://www.hani.co.kr/arti/culture/book/1184691.html">Resistance Poems (Hankyoreh) →</a>
-              <a href="http://www.ibulgyo.com/news/articleView.html?idxno=207645">Poetry Feature (Bulgyo Sinmun) →</a>
-              <a href="http://www.ibulgyo.com/news/articleView.html?idxno=208242">Democratization Feature (Bulgyo Sinmun) →</a>
-              <a href="https://www.beopbo.com/news/articleView.html?idxno=102788">Beopjeong &amp; Ham Seokheon (Beopbo) →</a>
-              <a href="https://www.hyunbulnews.com/news/articleView.html?idxno=302637">Jang Junha Royalties (Hyundae Bulgyo) →</a>
-            </p>
+            <ul class="press-citations">
+              <li><a href="https://www.hani.co.kr/arti/culture/book/1184691.html">Resistance Poems (Hankyoreh)</a></li>
+              <li>여태동. <a lang="ko" href="http://www.ibulgyo.com/news/articleView.html?idxno=207645">[법정스님 열반 10주기 특별기획] ⑯ 시인 법정스님의 면모</a>. <cite>Bulgyo Sinmun</cite>, August 24, 2020. <span class="press-subject">(Poetry Feature)</span></li>
+              <li>여태동. <a lang="ko" href="http://www.ibulgyo.com/news/articleView.html?idxno=208242">[법정스님 열반 10주기 특별기획] ⑰ 사회민주화 운동가의 면모</a>. <cite>Bulgyo Sinmun</cite>, October 3, 2020. <span class="press-subject">(Democratization Feature)</span></li>
+              <li><a lang="ko" href="https://www.beopbo.com/news/articleView.html?idxno=102788">60. 법정 스님과 함석헌</a>. <cite>Beopbo Sinmun</cite>, April 3, 2018. <span class="press-subject">(Beopjeong &amp; Ham Seokheon)</span></li>
+              <li>변택주 작가. <a lang="ko" href="https://www.hyunbulnews.com/news/articleView.html?idxno=302637">청빈, 선택한 가난은 사랑이다</a>. <cite>Hyundae Bulgyo</cite>, February 21, 2020. <span class="press-subject">(Jang Junha Royalties)</span></li>
+            </ul>
           </div>
         </article>
 
@@ -716,11 +752,11 @@
             <h3>May 1980 Gwangju Lecture &amp; Kim Dongsu Testimony <span class="ko-inline" lang="ko">5·18 광주 강연과 김동수 열사</span></h3>
             <p class="ledger-citation"><em>Bulkwang Media</em> · <em>BBS</em> · <em>Hyundae Bulgyo</em></p>
             <p class="ledger-desc">Documentary reconstructions of Beopjeong's May 17, 1980 lecture in Gwangju, his bond with student organizer Kim Dongsu (killed May 27 at the Provincial Hall), and his later reflections in <em>Sanbang Handam</em> and <em>Mulsori Baramsori</em>.</p>
-            <p class="ledger-links">
-              <a href="https://www.bulkwang.co.kr/news/articleView.html?idxno=38527">Bulkwang Media Feature →</a>
-              <a href="https://news.bbsi.co.kr/news/articleView.html?idxno=3032774">BBS Report →</a>
-              <a href="https://www.hyunbulnews.com/news/articleView.html?idxno=419293">5.18 45th Anniversary (Hyundae Bulgyo) →</a>
-            </p>
+            <ul class="press-citations">
+              <li><a lang="ko" href="https://www.bulkwang.co.kr/news/articleView.html?idxno=38527">[무등등無等等, 광주 무등산] 5·18민주화운동과 김동수 열사</a>. <cite>Bulkwang Media</cite>, January 25, 2024. <span class="press-subject">(Bulkwang Media Feature)</span></li>
+              <li>진재훈. <a lang="ko" href="https://news.bbsi.co.kr/news/articleView.html?idxno=3032774">“형의 보살행 이어 가겠습니다”...지광 김동수 열사 동생 동채씨</a>. <cite>BBS</cite>, May 25, 2021. <span class="press-subject">(BBS Report)</span></li>
+              <li>신중일. <a lang="ko" href="https://www.hyunbulnews.com/news/articleView.html?idxno=419293">[5.18 45주년 특집] 군부독재 맞선 불교 사부대중</a>. <cite>Hyundae Bulgyo</cite>, May 21, 2025. <span class="press-subject">(5.18 45th Anniversary)</span></li>
+            </ul>
           </div>
         </article>
 
@@ -734,13 +770,13 @@
             <h3>Scriptural Translations &amp; Essay Classics <span class="ko-inline" lang="ko">신역 화엄경 · 우리말 불교성전 · 무소유</span></h3>
             <p class="ledger-citation"><em>Bulgyo Sinmun</em> · <em>Beopbo Sinmun</em> · <em>Hankyoreh</em></p>
             <p class="ledger-desc">Reporting on Beopjeong's 1988 eight-chapter abridgment <em>Sinyeok Hwaeom-gyeong</em>, his vernacular <em>Uri Mal Bulgyo Seongjeon</em>, his <em>Seonga Gwigam</em> translation, <em>Musoyu</em> in the 1970s, and seventeen years at Bulil-am.</p>
-            <p class="ledger-links">
-              <a href="http://www.ibulgyo.com/news/articleView.html?idxno=76487">Sinyeok Hwaeom-gyeong (Bulgyo Sinmun) →</a>
-              <a href="http://www.ibulgyo.com/news/articleView.html?idxno=67603">Uri Mal Bulgyo Seongjeon (Bulgyo Sinmun) →</a>
-              <a href="https://www.beopbo.com/news/articleView.html?idxno=29273">Seonga Gwigam (Beopbo Sinmun) →</a>
-              <a href="https://www.hani.co.kr/arti/society/obituary/409486.html">Musoyu Obituary Feature (Hankyoreh) →</a>
-              <a href="https://www.hani.co.kr/arti/well/news/938958.html">Bulil-am Feature (Hankyoreh) →</a>
-            </p>
+            <ul class="press-citations">
+              <li><a lang="ko" href="http://www.ibulgyo.com/news/articleView.html?idxno=76487">화엄사상 핵심 담은 발췌 번역본</a>. <cite>Bulgyo Sinmun</cite>, October 11, 2006. <span class="press-subject">(Sinyeok Hwaeom-gyeong)</span></li>
+              <li><a lang="ko" href="http://www.ibulgyo.com/news/articleView.html?idxno=67603">광복60 불교60 기획</a>. <cite>Bulgyo Sinmun</cite>, August 17, 2005. <span class="press-subject">(Uri Mal Bulgyo Seongjeon)</span></li>
+              <li><a lang="ko" href="https://www.beopbo.com/news/articleView.html?idxno=29273">법정 스님이 전하는 선가귀감</a>. <cite>Beopbo Sinmun</cite>, August 10, 2004. <span class="press-subject">(Seonga Gwigam)</span></li>
+              <li><a href="https://www.hani.co.kr/arti/society/obituary/409486.html">Musoyu Obituary Feature (Hankyoreh)</a></li>
+              <li><a href="https://www.hani.co.kr/arti/well/news/938958.html">Bulil-am Feature (Hankyoreh)</a></li>
+            </ul>
           </div>
         </article>
       </div>
@@ -751,7 +787,7 @@
       <div class="chapter-head">
         <div class="chapter-title-group">
           <span class="chapter-num">06</span>
-          <h2 id="heading-gaps">Scope, Gaps &amp; Library Access Notes</h2>
+          <h2 id="heading-gaps">Editions and library access</h2>
           <span class="chapter-ko" lang="ko">자료 범위와 한계</span>
         </div>
       </div>
@@ -769,7 +805,7 @@
 
         <div class="gap-item">
           <h3>Early <em>Daehan Bulgyo</em> (1960–1975)</h3>
-          <p>Beopjeong's earliest newspaper columns and poems in <em>Daehan Bulgyo</em> (forerunner of <em>Bulgyo Sinmun</em>) are not yet publicly digitized in full. Yeo Taedong's 2020 doctoral dissertation and his 2020 <em>Taegak Sasang</em> poetry study provide the fullest published inventory of those texts.</p>
+          <p>Beopjeong's earliest newspaper columns and poems in <em>Daehan Bulgyo</em> (forerunner of <em>Bulgyo Sinmun</em>) are not yet publicly digitized in full. <a href="https://www.riss.kr/link?id=T15787677">Yeo Taedong’s doctoral dissertation</a> and his 2020 <em>Taegak Sasang</em> poetry study provide the fullest published inventory of those texts.</p>
         </div>
 
         <div class="gap-item">
@@ -791,7 +827,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-compact">
-      <p><strong>Beopjeonghak Research Ledger.</strong> Compiled and maintained by Matty Wegehaupt (<span lang="ko">오상진</span>), Lawrence University. Return to <a href="index.html">Beopjeonghak</a> or open the <a href="https://omatty123.github.io/beopjeong-site/">Life, Map &amp; Essay site</a>.</p>
+      <p><strong>Beopjeonghak Bibliography.</strong> Compiled and maintained by Matty Wegehaupt (<span lang="ko">오상진</span>), Lawrence University. See also the <a href="https://banglangdang.vercel.app/bibliography">Buddhist Studies Bibliography</a>. Return to <a href="index.html">Beopjeonghak</a> or open the <a href="https://omatty123.github.io/beopjeong-site/">Life, Map &amp; Essay site</a>.</p>
     </div>
   </footer>
 
