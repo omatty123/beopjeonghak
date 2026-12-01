@@ -1,0 +1,20 @@
+#animations { scroll-margin-top: 6rem; }
+.jogyesan-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1rem clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+.jogyesan-views figure { margin: 0; min-width: 0; }
+.jogyesan-views .mountain-view { grid-row: span 2; }
+.jogyesan-views img, .jogyesan-views video { display: block; width: 100%; height: auto; }
+.jogyesan-views video { aspect-ratio: auto; }
+.jogyesan-views figcaption { margin-top: .4rem; font-size: .9rem; line-height: 1.45; color: var(--ink-secondary); }
+.jogyesan-views strong { color: var(--ink); }
+.film-story #animations { margin-block: clamp(1.5rem, 3vw, 2.5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.film-story #animations h2 { margin-bottom: 1rem; }
+@media (max-width: 42rem) {
+  #animations { scroll-margin-top: 1rem; }
+  .jogyesan-views { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .jogyesan-views .mountain-view { grid-row: auto; }
+}
