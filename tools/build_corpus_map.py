@@ -1,20 +1,13 @@
 #!/usr/bin/env python3
-"""Build corpus-map.html from the live Beopjeong corpus and verified Korean bibliography.
+"""Build corpus-map.html from the Beopjeong corpus data and verified Korean bibliography.
 
 Usage:
-  python3 tools/build_corpus_map.py
-
-Reads:
-  ~/workspaces/beopjeong-corpus/raw/korean/*.json      (21 foundation Korean web-books)
-  ~/workspaces/beopjeong-corpus/data/corpus.jsonl      (indexed & searchable works)
-  ~/workspaces/beopjeong-corpus/data/align-pf.jsonl    (50 Pure and Fragrant essays)
-  ~/workspaces/beopjeong-corpus/data/align-mabbh.jsonl (May All Beings Be Happy alignments)
-  standing-people.html, writings.html, quotes.js       (site pages & Daily Phrases)
-  tools/books/build_korean.py                          (canonical TOC parser + PF mapping)
+  python3 tools/build_corpus_map.py [--corpus /path/to/beopjeong-corpus]
 
 Writes:
   corpus-map.html
 """
+import argparse
 import collections
 import json
 import re
@@ -23,7 +16,6 @@ from html import escape
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-CORPUS = Path.home() / "workspaces/beopjeong-corpus"
 SITE_URL = "https://beopjeonghak.vercel.app"
 CLEAN94_BIB = "http://beopjeong.clean94.or.kr/content/page13"
 PF_PDF = "https://www.buddhism.or.kr/board/file_down.php?baidx=290943"
@@ -37,8 +29,7 @@ def norm_key(text: str) -> str:
     return re.sub(r"[\s'‘’\"“”·.,?!()\[\]「」『』\-—–]+", "", text or "")
 
 
-# Verified Korean books printed in Beopjeong's lifetime (plus 2011 early letters),
-# ordered by genre and first-edition year.
+# Verified Korean books printed in Beopjeong's lifetime plus the 2011 posthumous letters volume.
 # Sources: Malgo Hyanggiropge Foundation bibliography (beopjeong.clean94.or.kr/content/page13),
 # collections.html / korean-editions.json, Pure and Fragrant (2021) bibliography, Yeo Taedong (2021).
 BOOK_GROUPS = [
@@ -46,6 +37,7 @@ BOOK_GROUPS = [
         "essays",
         "Essay Collections",
         "산문집",
+        "",
         [
             {"seq": 66, "year": "1973", "ko": "영혼의 모음", "en": "The Sound of Souls", "pub": "Dongseo Munhwawon"},
             {"seq": 46, "year": "1976", "ko": "무소유", "en": "Without Possession", "pub": "Beomusa"},
@@ -65,6 +57,7 @@ BOOK_GROUPS = [
         "talks",
         "Dharma Talks",
         "법문집",
+        "",
         [
             {"seq": 80, "year": "2009", "ko": "일기일회", "en": "One Time, One Meeting", "pub": "Munhak ui Sup"},
             {"seq": 81, "year": "2009", "ko": "한 사람은 모두를 모두는 한 사람을", "en": "One for All, All for One", "pub": "Munhak ui Sup"},
@@ -72,9 +65,11 @@ BOOK_GROUPS = [
     ),
     (
         "selections",
-        "Aphorisms, Selections & Reading Records",
-        "잠언집 · 선집",
+        "Selections, Aphorisms & Lectures",
+        "선집 · 잠언 · 강론",
+        "Titles marked Print only are documented in the foundation bibliography and print catalog records without a foundation digital edition.",
         [
+            {"seq": 69, "year": "1990", "ko": "그물에 걸리지 않는 바람처럼", "en": "Like the Wind Not Caught in a Net (Sutta Nipāta lectures)", "pub": "Samtoh"},
             {"seq": 83, "year": "1998", "ko": "산에는 꽃이 피네", "en": "Flowers Bloom on the Mountain", "pub": "Dongjjok Nara"},
             {
                 "year": "2001",
@@ -83,12 +78,7 @@ BOOK_GROUPS = [
                 "pub": "Ire",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "manual_toc": [
-                    ("Print sections (YES24 / Foundation record)", [
-                        "봄", "여름", "가을", "겨울", "편지",
-                    ]),
-                ],
-                "note": "Seasonal anthology compiled by Shiva Ryu from twenty years of Beopjeong’s writings. Not in the foundation’s digital reading room.",
+                "note": "Seasonal anthology compiled by Shiva Ryu from Beopjeong’s writings.",
             },
             {
                 "year": "2006",
@@ -99,7 +89,7 @@ BOOK_GROUPS = [
                 "status_override": "enonly",
                 "source_url": "https://www.yes24.com/product/goods/1951050",
                 "source_label": "YES24 Korean edition record",
-                "note": "Korean anthology text is not yet in the digital corpus. Matty Wegehaupt’s 2006 English translation (122 passages) is indexed in Search, and 107 passages are aligned to their Korean source essays across the 21 digitized books.",
+                "note": "Matty Wegehaupt’s 2006 English translation (122 passages) is indexed in Search, with 107 passages aligned to Korean source essays across the 21 foundation digital volumes.",
             },
             {
                 "year": "2010",
@@ -107,8 +97,8 @@ BOOK_GROUPS = [
                 "en": "The Books I Have Loved",
                 "pub": "Munhak ui Sup",
                 "source_url": "https://www.yes24.com/Product/Goods/3724874",
-                "source_label": "YES24 record",
-                "note": "Fifty books Beopjeong recommended in essays and talks, compiled by the publisher shortly before his death. Full table of contents not yet digitized.",
+                "source_label": "YES24 record (ISBN 978-89-93838-10-7)",
+                "note": "Published March 3, 2010, compiling fifty books Beopjeong recommended in his essays and Dharma talks.",
             },
         ],
     ),
@@ -116,6 +106,7 @@ BOOK_GROUPS = [
         "travel",
         "Travel Writing",
         "여행서",
+        "",
         [
             {"seq": 70, "year": "1991", "ko": "인도기행", "en": "A Journey in India", "pub": "Samtoh"},
         ],
@@ -124,6 +115,7 @@ BOOK_GROUPS = [
         "translations",
         "Scripture Translations, Compilations & Biography",
         "역서 · 편저 · 전기",
+        "Five volumes are in the foundation digital reading room and search index; seven print volumes appear in the foundation bibliography only.",
         [
             {
                 "year": "1962",
@@ -132,7 +124,7 @@ BOOK_GROUPS = [
                 "pub": "Beoptongsa",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Beopjeong’s Korean translation of Seosan’s Seonga gwigam. Not yet digitized into the corpus.",
+                "note": "Beopjeong’s Korean translation of Seosan’s Seonga gwigam.",
             },
             {
                 "year": "1972",
@@ -141,16 +133,7 @@ BOOK_GROUPS = [
                 "pub": "Dongguk Translation Center",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "manual_toc": [
-                    ("Major divisions (Dongguk Translation Center edition)", [
-                        "제1편 부처님의 생애",
-                        "제2편 초기 경전",
-                        "제3편 대승경전",
-                        "제4편 교단의 규범",
-                        "제5편 조사어록",
-                    ]),
-                ],
-                "note": "Anthology of sutras and patriarch sayings compiled under Beopjeong’s lead editorship at Dongguk Translation Center. Not yet digitized into the corpus.",
+                "note": "Anthology of sutras and patriarch sayings compiled under Beopjeong’s lead editorship at Dongguk Translation Center.",
             },
             {"seq": 76, "year": "1974", "ko": "숫타니파타", "en": "The Sutta Nipāta", "pub": "Jeongeumsa · Samtoh 1991"},
             {
@@ -160,7 +143,7 @@ BOOK_GROUPS = [
                 "pub": "Jogyesan Samil-am",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Co-edited collection of Beopjeong’s teacher Hyobong. Table of contents not yet digitized.",
+                "note": "Co-edited collection of the teachings of Beopjeong’s teacher Hyobong.",
             },
             {"seq": 64, "year": "1982", "ko": "말과 침묵", "en": "Words and Silence", "pub": "Samtoh"},
             {
@@ -170,31 +153,18 @@ BOOK_GROUPS = [
                 "pub": "Buril Chulpansa",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Korean translation and exposition of the Bohyeon haengwonpum from the Avatamsaka Sutra. Not yet digitized.",
+                "note": "Korean translation and exposition of the Bohyeon haengwonpum from the Avatamsaka Sutra.",
             },
             {"seq": 74, "year": "1984", "ko": "진리의 말씀", "en": "Words of Truth: the Dhammapada", "pub": "Buril Chulpansa"},
             {"seq": 51, "year": "1984", "ko": "달이 일천강에 비치리", "en": "The Moon Shines on a Thousand Rivers: the life of Hyobong", "pub": "Buril Chulpansa"},
             {
                 "year": "1988",
                 "ko": "신역 화엄경",
-                "en": "New Translation of the Avatamsaka Sutra (8 core chapters)",
+                "en": "New Translation of the Avatamsaka Sutra",
                 "pub": "Dongguk Translation Center · Ire 2003",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "manual_toc": [
-                    ("Selected chapters (Dongguk / Ire edition)", [
-                        "해제",
-                        "一. 보살문명품 (菩薩問明品)",
-                        "二. 정행품 (淨行品)",
-                        "三. 십행품 (十行品)",
-                        "四. 십회향품 (十廻向品)",
-                        "五. 십지품 (十地品)",
-                        "六. 여래출현품 (如來出現品)",
-                        "七. 이세간품 (離世間品)",
-                        "八. 입법계품 (入法界品)",
-                    ]),
-                ],
-                "note": "Excerpted Korean translation of eight core chapters of the Hwaeomgyeong. Not yet digitized into the corpus.",
+                "note": "Excerpted Korean translation of core chapters of the Hwaeomgyeong.",
             },
             {
                 "year": "1989",
@@ -203,7 +173,7 @@ BOOK_GROUPS = [
                 "pub": "Buril Chulpansa",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Korean rendering of Jinul’s Gwon Sujeonghye Gyeolsamun and teachings. Not yet digitized.",
+                "note": "Korean rendering of Jinul’s Dharma teachings.",
             },
             {
                 "year": "1990",
@@ -212,9 +182,8 @@ BOOK_GROUPS = [
                 "pub": "Samtoh",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Beopjeong’s Korean translation of Watanabe Shōkō’s biography of the Buddha. Not yet digitized.",
+                "note": "Korean translation of Watanabe Shōkō’s biography of the Buddha.",
             },
-            {"seq": 69, "year": "1990", "ko": "그물에 걸리지 않는 바람처럼", "en": "Like the Wind Not Caught in a Net", "pub": "Samtoh"},
             {
                 "year": "1992",
                 "ko": "인연 이야기",
@@ -222,7 +191,7 @@ BOOK_GROUPS = [
                 "pub": "Buril Chulpansa",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Selected Jātaka and Dhammapada parables with Beopjeong’s commentary. Not yet digitized.",
+                "note": "Selected Buddhist parables with Beopjeong’s commentary.",
             },
         ],
     ),
@@ -230,6 +199,7 @@ BOOK_GROUPS = [
         "other-books",
         "Co-authored, Children’s & Posthumous Letters",
         "공저 · 어린이 편저 · 서간",
+        "Print editions documented in the foundation bibliography and Yeo Taedong’s study of Beopjeong’s early letters; none are in the digital corpus.",
         [
             {
                 "year": "1980",
@@ -238,7 +208,7 @@ BOOK_GROUPS = [
                 "pub": "Donggwang Chulpansa",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Memorial volume for democracy activist Jang Junha. Not yet digitized.",
+                "note": "Memorial volume for democracy activist Jang Junha.",
             },
             {
                 "year": "2002",
@@ -247,7 +217,7 @@ BOOK_GROUPS = [
                 "pub": "Dongjjok Nara",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Children’s book listed in the foundation bibliography. Not yet digitized.",
+                "note": "Children’s volume listed in the foundation bibliography.",
             },
             {
                 "year": "2002",
@@ -256,7 +226,7 @@ BOOK_GROUPS = [
                 "pub": "Dongjjok Nara",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Children’s book listed in the foundation bibliography. Not yet digitized.",
+                "note": "Children’s volume listed in the foundation bibliography.",
             },
             {
                 "year": "2003",
@@ -265,7 +235,7 @@ BOOK_GROUPS = [
                 "pub": "Dongjjok Nara",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Three-volume children’s compilation listed in the foundation bibliography. Not yet digitized.",
+                "note": "Three-volume children’s compilation listed in the foundation bibliography.",
             },
             {
                 "year": "2004",
@@ -274,7 +244,7 @@ BOOK_GROUPS = [
                 "pub": "Samtoh",
                 "source_url": CLEAN94_BIB,
                 "source_label": "Foundation bibliography",
-                "note": "Co-authored dialogue volume listed in the foundation bibliography. Not yet digitized.",
+                "note": "Co-authored dialogue volume listed in the foundation bibliography.",
             },
             {
                 "year": "2011",
@@ -283,7 +253,7 @@ BOOK_GROUPS = [
                 "pub": "Nokyawon (posthumous)",
                 "source_url": "https://www.e-jbs.org/archive/view_article?pid=jbs-17-1-164",
                 "source_label": "Yeo Taedong study of the letters",
-                "note": "Early letters to Beopjeong’s younger cousin from his initial monastic training, published posthumously in 2011 (reissued 2018). Not yet digitized.",
+                "note": "Early letters to Beopjeong’s younger cousin from his initial monastic training, published posthumously in 2011.",
             },
         ],
     ),
@@ -330,7 +300,7 @@ def parse_web63_groups():
 
 
 def parse_writings_periodicals(indexed_works):
-    """Parse all 13 Ssi'al-ui Sori and 1 Dong-A Ilbo pieces directly from writings.html."""
+    """Parse all Ssi'al-ui Sori and Dong-A Ilbo pieces directly from writings.html."""
     html_text = (SITE / "writings.html").read_text(encoding="utf-8")
     ssial_sec = re.search(r'<section id="list".*?</section>', html_text, re.S).group(0)
     donga_sec = re.search(r'<section id="newspaper".*?</section>', html_text, re.S).group(0)
@@ -370,18 +340,20 @@ def seg_bar_html(parts, cls="seg-bar"):
 
 
 def main():
-    # 1. Load live corpus.jsonl stats
-    corpus_rows = [json.loads(l) for l in (CORPUS / "data/corpus.jsonl").open(encoding="utf-8") if l.strip()]
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--corpus", type=Path, default=Path.home() / "workspaces/beopjeong-corpus")
+    args = cli.parse_args()
+    corpus_dir = args.corpus
+
+    # 1. Load indexed works from corpus.jsonl
+    corpus_rows = [json.loads(l) for l in (corpus_dir / "data/corpus.jsonl").open(encoding="utf-8") if l.strip()]
     indexed_works = {(r["work"], r["lang"]) for r in corpus_rows}
     ko_indexed_works = {w for w, l in indexed_works if l == "ko"}
     en_indexed_works = {w for w, l in indexed_works if l == "en"}
-    ko_chars = sum(len(r["text"]) for r in corpus_rows if r["lang"] == "ko")
-    en_words = sum(len(r["text"].split()) for r in corpus_rows if r["lang"] == "en")
-    paras_by_work = collections.Counter(r["work"] for r in corpus_rows if r["lang"] == "ko")
 
     # 2. Load Pure and Fragrant (50 aligned essays)
     pf_aligned = {}
-    for line in (CORPUS / "data/align-pf.jsonl").open(encoding="utf-8"):
+    for line in (corpus_dir / "data/align-pf.jsonl").open(encoding="utf-8"):
         x = json.loads(line)
         pf_aligned[x["essay"]] = (x["title_ko"], x["title_en"])
 
@@ -389,7 +361,7 @@ def main():
     mabbh_by_book = collections.defaultdict(list)
     mabbh_passages_all = set()
     mabbh_passages_confirmed = set()
-    for line in (CORPUS / "data/align-mabbh.jsonl").open(encoding="utf-8"):
+    for line in (corpus_dir / "data/align-mabbh.jsonl").open(encoding="utf-8"):
         x = json.loads(line)
         mabbh_passages_all.add(x["passage"])
         if x.get("confirmed"):
@@ -414,24 +386,33 @@ def main():
     # 5. Parse periodical writings from writings.html
     ssial_items, donga_items = parse_writings_periodicals(indexed_works)
 
-    # 6. Process all 38 Korean books and derive exact totals
+    # 6. Process all Korean books and derive exact totals
     total_books = 0
     books_ko_digitized = 0
     books_en_only = 0
     books_missing = 0
 
+    n_bk_full = 0
+    n_bk_some_full = 0
+    n_bk_excerpts = 0
+    n_bk_ko_only = 0
+
     toc_total_digitized = 0
-    toc_full_en = 0          # book-entry occurrences with full EN (excl. web79 anthology duplicate count tracked separately)
+    toc_full_en = 0
     toc_full_en_non_anth = 0
     toc_partial_en = 0
+    toc_partial_en_non_anth = 0
     toc_ko_only = 0
+    toc_ko_only_non_anth = 0
     toc_omitted = 0
 
     rendered_sections = []
+    jump_links = []
 
-    for sec_id, sec_en, sec_ko, books in BOOK_GROUPS:
+    for sec_id, sec_en, sec_ko, sec_note, books in BOOK_GROUPS:
         sec_books_html = []
         sec_in_corpus = 0
+        jump_links.append(f'<a href="#sec-{sec_id}">{escape(sec_en)} ({len(books)})</a>')
 
         for b in books:
             total_books += 1
@@ -439,7 +420,7 @@ def main():
             if seq is not None:
                 books_ko_digitized += 1
                 sec_in_corpus += 1
-                raw = json.loads((CORPUS / f"raw/korean/{seq}.json").read_text(encoding="utf-8"))
+                raw = json.loads((corpus_dir / f"raw/korean/{seq}.json").read_text(encoding="utf-8"))
                 if seq == 63:
                     groups = parse_web63_groups()
                     pf_positions = WEB63_PF_POSITIONS
@@ -468,7 +449,7 @@ def main():
                             b_missing += 1
                             toc_omitted += 1
                             st = "missing"
-                            extras = '<span class="toc-note">1978 edition only · not in corpus</span>'
+                            extras = '<span class="toc-note">1978 edition only · print only</span>'
                             filter_st = "missing"
                         else:
                             toc_total_digitized += 1
@@ -510,11 +491,15 @@ def main():
                                 filter_st = "en"
                                 b_partial += 1
                                 toc_partial_en += 1
+                                if seq != 79:
+                                    toc_partial_en_non_anth += 1
                             else:
                                 st = "ko"
                                 filter_st = "ko"
                                 b_ko += 1
                                 toc_ko_only += 1
+                                if seq != 79:
+                                    toc_ko_only_non_anth += 1
                             extras = "".join(parts_extra)
 
                         li_html.append(
@@ -527,37 +512,42 @@ def main():
                         f'<ol class="toc-entries">' + "\n".join(li_html) + "</ol></div>"
                     )
 
-                # Determine book-level status badge
+                # Determine book-level status badge accurately (distinguish full essays vs excerpts)
                 if seq == 79:
                     book_st = "full"
                     tag_cls = "tag-full"
                     tag_txt = "KO + Full EN · Indexed"
                     book_filter = "en"
-                elif b_full > 0 or b_partial > 0:
+                    n_bk_full += 1
+                elif b_full > 0:
                     book_st = "partial"
                     tag_cls = "tag-partial"
-                    tag_txt = f"KO · {b_full} full / {b_partial} excerpt EN" if b_full and b_partial else (
-                        f"KO · {b_full} full EN" if b_full else f"KO · {b_partial} excerpt EN"
-                    )
+                    tag_txt = f"KO · {b_full} full / {b_partial} excerpts" if b_partial else f"KO · {b_full} full EN"
                     book_filter = "en"
+                    n_bk_some_full += 1
+                elif b_partial > 0:
+                    book_st = "partial"
+                    tag_cls = "tag-partial"
+                    tag_txt = f"KO · {b_partial} excerpts"
+                    book_filter = "en"
+                    n_bk_excerpts += 1
                 else:
                     book_st = "ko"
                     tag_cls = "tag-ko"
-                    tag_txt = "KO Indexed · Needs EN"
+                    tag_txt = "KO Indexed · Korean only"
                     book_filter = "ko"
+                    n_bk_ko_only += 1
 
                 total_in_book = b_full + b_partial + b_ko + b_missing
                 mini = seg_bar_html([("full", b_full), ("partial", b_partial), ("ko", b_ko), ("missing", b_missing)], "mini-bar")
                 page_href = b.get("page") or f"book-{seq}.html"
                 reader_href = f"http://ebook.cafe24app.com/book/{seq}"
-                paras_n = paras_by_work.get(f"web{seq}", 0)
 
                 links_bar = (
                     f'<div class="book-links-bar">'
                     f'<a href="{page_href}">Book page →</a>'
                     f'<a href="{reader_href}">Foundation Korean text →</a>'
                     f'<a href="search.html">Search corpus →</a>'
-                    f'<span>{paras_n:,} indexed Korean paragraphs</span>'
                 )
                 if seq == 79:
                     links_bar += '<a href="pure-and-fragrant.html">Pure and Fragrant (2021) →</a>'
@@ -577,23 +567,25 @@ def main():
                     f'<div class="book-toc-body">{links_bar}' + "\n".join(groups_html) + "</div></details>"
                 )
             else:
-                # Book NOT in Korean digital corpus
                 if b.get("status_override") == "enonly":
                     books_en_only += 1
                     book_st = "enonly"
                     tag_cls = "tag-enonly"
-                    tag_txt = f"EN Indexed ({len(mabbh_passages_all)} passages) · KO book missing"
+                    tag_txt = f"EN Indexed ({len(mabbh_passages_all)} passages) · KO print only"
                     book_filter = "en"
-                    mini = seg_bar_html([("enonly", len(mabbh_passages_confirmed)), ("missing", len(mabbh_passages_all) - len(mabbh_passages_confirmed))], "mini-bar")
-                    count_txt = f"{len(mabbh_passages_confirmed)}/{len(mabbh_passages_all)} matched"
+                    mini = seg_bar_html(
+                        [("enonly", len(mabbh_passages_confirmed)), ("missing", len(mabbh_passages_all) - len(mabbh_passages_confirmed))],
+                        "mini-bar",
+                    )
+                    count_txt = f"{len(mabbh_passages_confirmed)}/{len(mabbh_passages_all)} aligned"
                 else:
                     books_missing += 1
                     book_st = "missing"
                     tag_cls = "tag-missing"
-                    tag_txt = "Not in corpus"
+                    tag_txt = "Print only"
                     book_filter = "missing"
-                    mini = seg_bar_html([("missing", 1)], "mini-bar")
-                    count_txt = "Not digitized"
+                    mini = ""
+                    count_txt = ""
 
                 links_parts = []
                 if b.get("page"):
@@ -601,24 +593,9 @@ def main():
                 if b.get("source_url"):
                     links_parts.append(f'<a href="{b["source_url"]}">{escape(b.get("source_label") or "Source")} →</a>')
                 links_bar = f'<div class="book-links-bar">{"".join(links_parts)}</div>' if links_parts else ""
+                note_html = f'<p class="toc-empty-note">{escape(b["note"])}</p>' if b.get("note") else ""
+                count_span = f'<span class="book-counts">{escape(count_txt)}</span>' if count_txt else ""
 
-                manual_html = ""
-                if b.get("manual_toc"):
-                    m_groups = []
-                    for g_label, items in b["manual_toc"]:
-                        lis = [
-                            f'<li class="toc-entry st-missing" data-item-st="missing">'
-                            f'<span class="toc-num">{i}.</span> '
-                            f'<span class="toc-ko" lang="ko">{escape(t)}</span></li>'
-                            for i, t in enumerate(items, 1)
-                        ]
-                        m_groups.append(
-                            f'<div class="toc-group"><p class="toc-group-label">{escape(g_label)}</p>'
-                            f'<ol class="toc-entries single-col">' + "\n".join(lis) + "</ol></div>"
-                        )
-                    manual_html = "\n".join(m_groups)
-
-                note_html = f'<p class="toc-empty-note">{escape(b.get("note", "Table of contents not yet digitized."))}</p>'
                 sec_books_html.append(
                     f'<details class="map-book st-{book_st}" data-book-st="{book_filter}" data-search="{escape((b["ko"] + " " + b["en"] + " " + b["year"] + " " + b["pub"]).lower(), quote=True)}">'
                     f'<summary>'
@@ -627,20 +604,21 @@ def main():
                     f'<span class="book-id-col"><span class="book-ko" lang="ko">{escape(b["ko"])}</span>'
                     f'<span class="book-en">{escape(b["en"])}</span>'
                     f'<span class="book-pub">{escape(b["pub"])}</span></span>'
-                    f'<span class="book-metrics">{mini}<span class="book-counts">{escape(count_txt)}</span>'
+                    f'<span class="book-metrics">{mini}{count_span}'
                     f'<span class="tag {tag_cls}">{escape(tag_txt)}</span></span>'
                     f'</summary>'
-                    f'<div class="book-toc-body">{links_bar}{note_html}{manual_html}</div></details>'
+                    f'<div class="book-toc-body">{links_bar}{note_html}</div></details>'
                 )
 
+        note_p = f'<p class="section-note">{escape(sec_note)}</p>' if sec_note else ""
         rendered_sections.append(
             f'<section class="map-section" id="sec-{sec_id}" aria-labelledby="h-{sec_id}">'
             f'<div class="map-section-head"><h2 id="h-{sec_id}">{escape(sec_en)} <span lang="ko">{escape(sec_ko)}</span></h2>'
-            f'<span class="section-tally">{sec_in_corpus} of {len(books)} in Korean corpus</span></div>'
-            f'<div class="map-list">' + "\n".join(sec_books_html) + "</div></section>"
+            f'<span class="section-tally">{sec_in_corpus} of {len(books)} in digital corpus</span></div>'
+            f'{note_p}<div class="map-list">' + "\n".join(sec_books_html) + "</div></section>"
         )
 
-    # 7. Periodicals & Newspapers section
+    # 7. Periodicals & Newspapers section (counts derived dynamically)
     ssial_indexed = sum(1 for x in ssial_items if x["indexed"])
     ssial_site_only = len(ssial_items) - ssial_indexed
     donga_indexed = sum(1 for x in donga_items if x["indexed"])
@@ -650,7 +628,7 @@ def main():
 
     def periodical_li(item, idx):
         st = "full" if item["indexed"] else "site"
-        badge = "Indexed" if item["indexed"] else "On site · awaiting index"
+        badge = "In search index" if item["indexed"] else "On site"
         return (
             f'<li class="toc-entry st-{st}" data-item-st="en">'
             f'<span class="toc-num">{idx}.</span> '
@@ -659,6 +637,7 @@ def main():
             f'<span class="toc-note">{escape(item["issue"])} · {badge}</span></li>'
         )
 
+    ssial_tag = f"{ssial_indexed} Indexed · {ssial_site_only} On site" if ssial_site_only else f"{ssial_indexed} Indexed"
     ssial_block = (
         f'<details class="map-book st-full" data-book-st="en" data-search="씨알의 소리 ssial 1972 1978 magazine">'
         f'<summary>'
@@ -666,10 +645,10 @@ def main():
         f'<span class="book-yr">1972–78</span>'
         f'<span class="book-id-col"><span class="book-ko" lang="ko">씨알의 소리</span>'
         f'<span class="book-en">Ssi’al-ui Sori (Voice of the People)</span>'
-        f'<span class="book-pub">13 documented contributions</span></span>'
+        f'<span class="book-pub">{len(ssial_items)} documented contributions</span></span>'
         f'<span class="book-metrics">{seg_bar_html([("full", ssial_indexed), ("site", ssial_site_only)], "mini-bar")}'
         f'<span class="book-counts">{len(ssial_items)} pieces</span>'
-        f'<span class="tag tag-full">{ssial_indexed} Indexed · {ssial_site_only} Site only</span></span>'
+        f'<span class="tag tag-full">{escape(ssial_tag)}</span></span>'
         f'</summary>'
         f'<div class="book-toc-body">'
         f'<div class="book-links-bar"><a href="writings.html#list">Writings index &amp; scans →</a><a href="search.html">Search corpus →</a></div>'
@@ -678,23 +657,32 @@ def main():
         + "</ol></div></details>"
     )
 
+    if donga_indexed and donga_site_only:
+        donga_tag = f"{donga_indexed} Indexed · {donga_site_only} On site"
+        donga_st = "full"
+    elif donga_indexed:
+        donga_tag = f"{donga_indexed} KO + EN · Indexed"
+        donga_st = "full"
+    else:
+        donga_tag = f"{donga_site_only} KO + EN · On site"
+        donga_st = "site"
+
     donga_block = (
-        f'<details class="map-book st-site" data-book-st="en" data-search="동아일보 dong-a ilbo 1972 newspaper">'
+        f'<details class="map-book st-{donga_st}" data-book-st="en" data-search="동아일보 dong-a ilbo 1972 newspaper">'
         f'<summary>'
         f'<span class="disclosure-caret" aria-hidden="true">▸</span>'
         f'<span class="book-yr">1972–</span>'
         f'<span class="book-id-col"><span class="book-ko" lang="ko">동아일보</span>'
         f'<span class="book-en">Dong-A Ilbo columns</span>'
-        f'<span class="book-pub">1 transcribed; full run uninventoried</span></span>'
-        f'<span class="book-metrics">{seg_bar_html([("site", len(donga_items)), ("missing", 4)], "mini-bar")}'
-        f'<span class="book-counts">1 on site</span>'
-        f'<span class="tag tag-site">1 KO+EN · Awaiting index</span></span>'
+        f'<span class="book-pub">{len(donga_items)} transcribed; full run uncataloged</span></span>'
+        f'<span class="book-metrics">'
+        f'<span class="book-counts">{len(donga_items)} on site</span>'
+        f'<span class="tag tag-{donga_st}">{escape(donga_tag)}</span></span>'
         f'</summary>'
         f'<div class="book-toc-body">'
         f'<div class="book-links-bar"><a href="writings.html#newspaper">Newspaper index →</a></div>'
         f'<ol class="toc-entries single-col">'
         + "\n".join(periodical_li(x, i) for i, x in enumerate(donga_items, 1))
-        + '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">…</span> Remaining <span lang="ko">동아일보</span> columns not yet inventoried or digitized.</li>'
         + "</ol></div></details>"
     )
 
@@ -705,19 +693,16 @@ def main():
         '<span class="book-yr">1960–75</span>'
         '<span class="book-id-col"><span class="book-ko" lang="ko">대한불교 (현 불교신문)</span>'
         '<span class="book-en">Daehan Bulgyo early columns &amp; editorials</span>'
-        '<span class="book-pub">Cataloged in Yeo Taedong (2021)</span></span>'
-        '<span class="book-metrics"><div class="mini-bar" aria-hidden="true"><span class="seg-missing" style="width:100%"></span></div>'
-        '<span class="book-counts">Early run</span>'
-        '<span class="tag tag-missing">Not in corpus</span></span>'
+        '<span class="book-pub">Documented in Yeo Taedong (2021)</span></span>'
+        '<span class="book-metrics"><span class="tag tag-missing">Print only</span></span>'
         '</summary>'
         '<div class="book-toc-body">'
         '<div class="book-links-bar"><a href="research.html">Bibliography &amp; Yeo Taedong (2021) →</a></div>'
-        '<p class="toc-empty-note">Early newspaper pieces cited in Matty Wegehaupt’s 2021 bibliography and Yeo Taedong’s dissertation. Full Korean transcription and English translation remain to be added.</p>'
+        '<p class="toc-empty-note">Early newspaper pieces cited in the 2021 <cite>Pure and Fragrant</cite> bibliography and Yeo Taedong’s dissertation.</p>'
         '<ol class="toc-entries single-col">'
-        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">1.</span> <span class="toc-ko" lang="ko">겁쟁이들</span> <span class="toc-note">July 1, 1963 · cited in PF bibliography</span></li>'
-        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">2.</span> <span class="toc-ko" lang="ko">부처님 전상서</span> <span class="toc-note">October 11, 1964 · cited in PF bibliography</span></li>'
-        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">3.</span> <span class="toc-ko" lang="ko">歷史여 되풀이 되지 말라</span> <span class="toc-note">July 10, 1966 · Vietnam antiwar essay; archival scan held, full EN translation pending</span></li>'
-        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">…</span> Remaining 1960–1975 <span lang="ko">대한불교</span> run (editorials, essays, poems) not yet digitized.</li>'
+        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">1.</span> <span class="toc-ko" lang="ko">겁쟁이들</span> <span class="toc-note">July 1, 1963 · <cite>Pure and Fragrant</cite> bibliography, p. 313</span></li>'
+        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">2.</span> <span class="toc-ko" lang="ko">부처님 전상서</span> <span class="toc-note">October 11, 1964 · <cite>Pure and Fragrant</cite> bibliography, pp. 313–314</span></li>'
+        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">3.</span> <span class="toc-ko" lang="ko">歷史여 되풀이 되지 말라</span> <span class="toc-note">July 10, 1966 · Vietnam antiwar essay; <cite>Pure and Fragrant</cite> bibliography, p. 314</span></li>'
         '</ol></div></details>'
     )
 
@@ -729,55 +714,54 @@ def main():
         '<span class="book-id-col"><span class="book-ko" lang="ko">샘터 · 사목 · 여성동아 · 서울신문 · 월간 맑고 향기롭게</span>'
         '<span class="book-en">Other magazines, newspapers &amp; foundation newsletters</span>'
         '<span class="book-pub">First-print &amp; uncollected runs</span></span>'
-        '<span class="book-metrics"><div class="mini-bar" aria-hidden="true"><span class="seg-missing" style="width:100%"></span></div>'
-        '<span class="book-counts">Uninventoried</span>'
-        '<span class="tag tag-missing">Not in corpus</span></span>'
+        '<span class="book-metrics"><span class="tag tag-missing">Print only</span></span>'
         '</summary>'
         '<div class="book-toc-body">'
-        '<p class="toc-empty-note">Many essays first ran in <span lang="ko">샘터</span>, <span lang="ko">서울신문</span>, <span lang="ko">여성동아</span> (e.g. <span lang="ko">「미리 쓰는 유서」</span>, March 1971), <span lang="ko">사목</span> (e.g. <span lang="ko">「침묵의 의미」</span>, Sept. 1974), and the foundation’s monthly newsletter before revision into books. Uncollected pieces and textual variants remain to be inventoried.</p>'
+        '<p class="toc-empty-note">Many essays first appeared in <span lang="ko">샘터</span>, <span lang="ko">서울신문</span>, <span lang="ko">여성동아</span> (including <span lang="ko">「미리 쓰는 유서」</span>, March 1971), <span lang="ko">사목</span> (including <span lang="ko">「침묵의 의미」</span>, Sept. 1974), and the foundation’s monthly newsletter before book publication.</p>'
         '</div></details>'
     )
 
+    periodical_blocks_count = 4
     periodicals_section = (
         '<section class="map-section" id="sec-periodicals" aria-labelledby="h-periodicals">'
         '<div class="map-section-head"><h2 id="h-periodicals">Periodicals &amp; Newspapers <span lang="ko">정기간행물 · 신문 기고</span></h2>'
-        f'<span class="section-tally">{periodical_full_en} full KO + EN pieces on site ({ssial_indexed} indexed)</span></div>'
+        f'<span class="section-tally">{periodical_full_en} full KO + EN pieces on site ({ssial_indexed + donga_indexed} indexed)</span></div>'
         f'<div class="map-list">{ssial_block}\n{donga_block}\n{daehan_block}\n{serials_block}</div></section>'
     )
 
-    # 8. English Editions Cross-Reference Section
+    # 8. English Editions Cross-Reference Section (with verified publisher & ISBN citations)
     english_section = f"""<section class="map-section" id="sec-english" aria-labelledby="h-english">
   <div class="map-section-head">
     <h2 id="h-english">English Editions <span lang="ko">영역본</span></h2>
-    <span class="section-tally">2 editions indexed in our corpus · 2 external editions noted</span>
+    <span class="section-tally">2 editions indexed in our corpus · 2 external editions cited</span>
   </div>
   <table class="en-editions-table">
     <thead>
-      <tr><th scope="col">English edition</th><th scope="col">Korean source</th><th scope="col">Corpus status</th></tr>
+      <tr><th scope="col">English edition</th><th scope="col">Korean source</th><th scope="col">Status</th></tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row"><a href="pure-and-fragrant.html"><cite>Pure and Fragrant</cite></a> (2021, Jogye Order; trans. Matty Wegehaupt)</th>
+        <th scope="row"><a href="pure-and-fragrant.html"><cite>Pure and Fragrant</cite></a> (Seoul: Jogye Order of Korean Buddhism, 2021; trans. Matty Wegehaupt; ISBN 978-89-7479-114-8)</th>
         <td><a href="book-79.html" lang="ko">맑고 향기롭게</a> (2006) — 50 essays drawn from 10 earlier Korean collections</td>
         <td><span class="tag tag-full">KO + EN · Indexed</span> <span class="toc-note">50/50 essays aligned</span></td>
       </tr>
       <tr>
-        <th scope="row"><a href="may-all-beings-be-happy.html"><cite>May All Beings Be Happy</cite></a> (2006, The Good Life; ed. Shiva Ryu, trans. Matty Wegehaupt)</th>
+        <th scope="row"><a href="may-all-beings-be-happy.html"><cite>May All Beings Be Happy</cite></a> (Seoul: The Good Life, 2006; ed. Shiva Ryu, trans. Matty Wegehaupt; ISBN 978-89-957577-3-4)</th>
         <td><span lang="ko">살아 있는 것은 다 행복하라</span> (2006) — 122 passages across Beopjeong’s books and talks</td>
-        <td><span class="tag tag-enonly">EN Indexed · KO book missing</span> <span class="toc-note">{len(mabbh_passages_confirmed)}/{len(mabbh_passages_all)} passages aligned to Korean books</span></td>
+        <td><span class="tag tag-enonly">EN Indexed · KO print only</span> <span class="toc-note">{len(mabbh_passages_confirmed)}/{len(mabbh_passages_all)} passages aligned to Korean books</span></td>
       </tr>
       <tr>
-        <th scope="row"><a href="writings.html">Beopjeonghak periodical translations</a> (2026, working translations)</th>
-        <td><span lang="ko">씨알의 소리</span> (13 pieces, 1972–78) · <span lang="ko">동아일보</span> (1 piece, 1972)</td>
-        <td><span class="tag tag-full">{ssial_indexed} Indexed</span> <span class="tag tag-site">{periodical_unindexed} Site only</span></td>
+        <th scope="row"><a href="writings.html">Beopjeonghak periodical translations</a> (working English translations)</th>
+        <td><span lang="ko">씨알의 소리</span> ({len(ssial_items)} pieces, 1972–78) · <span lang="ko">동아일보</span> ({len(donga_items)} piece, 1972)</td>
+        <td><span class="tag tag-full">{ssial_indexed + donga_indexed} Indexed</span> <span class="tag tag-site">{periodical_unindexed} On site</span></td>
       </tr>
       <tr>
-        <th scope="row"><cite>The Sound of Water, the Sound of Wind</cite> (2010, Jain; trans. Brian Barry)</th>
-        <td>Selected early essays</td>
+        <th scope="row"><cite>The Sound of Water, the Sound of Wind</cite> (Fremont, CA: Jain Publishing, 2010; trans. Brian Barry; ISBN 978-0-89581-825-6)</th>
+        <td>Selected early essays (<a href="{CLEAN94_BIB}">foundation bibliography</a>)</td>
         <td><span class="tag tag-missing">External · not in corpus</span></td>
       </tr>
       <tr>
-        <th scope="row"><cite>Meditations of a Zen Master</cite> &amp; <cite>Meditations of a Korean Monk</cite> (2012, Bilingual Library; trans. David Bannon)</th>
+        <th scope="row"><cite>Meditations of a Zen Master</cite> (ISBN 1300327405) &amp; <cite>Meditations of a Korean Monk</cite> (ISBN 1105519201) (Bilingual Library, 2012; trans. David Bannon)</th>
         <td>Selected sayings and essays</td>
         <td><span class="tag tag-missing">External · not in corpus</span></td>
       </tr>
@@ -785,65 +769,38 @@ def main():
   </table>
 </section>"""
 
-    # Dashboard numbers
-    non_anth_digitized = toc_total_digitized - 51  # web79 has 1 preface + 50 anthology essays
-    # Unique digitized book entries in the 20 non-anthology Korean books vs web79:
-    # Report clear, exact counts without double counting!
-    dash_books_bar = seg_bar_html([
-        ("full", 1),  # web79 full KO+EN
-        ("partial", sum(1 for _, _, _, bs in BOOK_GROUPS for b in bs if b.get("seq") and b["seq"] != 79)),
-        ("enonly", books_en_only),
-        ("missing", books_missing),
-    ])
-    # Better: accurate breakdown of the 38 printed books by actual status
-    n_bk_full = 1  # web79
-    n_bk_partial = 0
-    n_bk_ko_only = 0
-    for _, _, _, bs in BOOK_GROUPS:
-        for b in bs:
-            seq = b.get("seq")
-            if not seq or seq == 79:
-                continue
-            raw = json.loads((CORPUS / f"raw/korean/{seq}.json").read_text(encoding="utf-8"))
-            if seq == 63:
-                keys = [norm_key(t) for _, rows, miss in parse_web63_groups() if not miss for t, _ in rows]
-                pf_pos = WEB63_PF_POSITIONS
-            else:
-                keys = [norm_key(t) for g in bk.contents(raw) for t, _ in g.rows]
-                pf_pos = list(bk.ANTHOLOGY_MATCHES.get(seq, ()))
-            pf_k = {norm_key(pf_aligned[p - 1][0]) for p in pf_pos}
-            has_en = any(
-                k in pf_k or (seq, k) in SITE_ESSAY_TRANSLATIONS or (seq, k) in mabbh_by_book or (seq, k) in quotes_by_book
-                for k in keys
-            )
-            if has_en:
-                n_bk_partial += 1
-            else:
-                n_bk_ko_only += 1
-
+    # Single-unit segmented bars (every bar strictly compares one consistent unit!)
+    # 1. Printed Korean books (38 books)
     dash_books_bar = seg_bar_html([
         ("full", n_bk_full),
-        ("partial", n_bk_partial),
+        ("partial", n_bk_some_full + n_bk_excerpts),
         ("ko", n_bk_ko_only),
         ("enonly", books_en_only),
         ("missing", books_missing),
     ])
+    # 2. Digitized book contents (997 digitized + 5 omitted = 1,002 listed entries)
     dash_toc_bar = seg_bar_html([
         ("full", toc_full_en),
         ("partial", toc_partial_en),
         ("ko", toc_ko_only),
         ("missing", toc_omitted),
     ])
+    # 3. Search index coverage across digitized Korean works (32 indexed + 3 on-site only = 35 works)
+    total_site_ko_works = len(ko_indexed_works) + periodical_unindexed
     dash_index_bar = seg_bar_html([
         ("full", len(ko_indexed_works)),
         ("site", periodical_unindexed),
-        ("missing", books_missing + books_en_only),
     ])
+    # 4. English translation coverage across non-anthology digitized book entries + periodical pieces (no double-counting PF)
+    unique_full_en = 50 + periodical_full_en
     dash_en_bar = seg_bar_html([
-        ("full", 50 + periodical_full_en),
-        ("partial", toc_partial_en),
-        ("ko", toc_ko_only),
+        ("full", unique_full_en),
+        ("partial", toc_partial_en_non_anth),
+        ("ko", toc_ko_only_non_anth),
     ])
+
+    jump_links.append('<a href="#sec-periodicals">Periodicals &amp; newspapers</a>')
+    jump_links.append('<a href="#sec-english">English editions</a>')
 
     nav_page = (SITE / "collections.html").read_text(encoding="utf-8")
     header = re.search(r"<header\b.*?</header>", nav_page, re.S).group(0).replace(' aria-current="page"', "")
@@ -855,15 +812,15 @@ def main():
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <title>Corpus Map | Beopjeonghak</title>
-  <meta name="description" content="Text map and dashboard of Beopjeong Seunim’s printed Korean corpus, tables of contents, English translations, and search index coverage." />
+  <meta name="description" content="Text map of Beopjeong Seunim’s printed Korean books and periodical writings, with tables of contents, English translations, and search index status." />
   <meta property="og:title" content="Corpus Map | Beopjeonghak" />
-  <meta property="og:description" content="Text map and dashboard of Beopjeong Seunim’s printed Korean corpus, tables of contents, English translations, and search index coverage." />
+  <meta property="og:description" content="Text map of Beopjeong Seunim’s printed Korean books and periodical writings, with tables of contents, English translations, and search index status." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{SITE_URL}/corpus-map.html" />
   <meta property="og:image" content="{SITE_URL}/images/bulilam-gate.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Corpus Map | Beopjeonghak" />
-  <meta name="twitter:description" content="Text map and dashboard of Beopjeong Seunim’s printed Korean corpus, tables of contents, English translations, and search index coverage." />
+  <meta name="twitter:description" content="Text map of Beopjeong Seunim’s printed Korean books and periodical writings, with tables of contents, English translations, and search index status." />
   <meta name="twitter:image" content="{SITE_URL}/images/bulilam-gate.jpg" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -885,52 +842,52 @@ def main():
     </nav>
 
     <header class="corpus-head">
-      <h1>Corpus Map <span lang="ko">법정 전집 지도</span></h1>
-      <p class="corpus-scope">A text map of Beopjeong’s printed Korean books and periodical writings, with tables of contents, showing what is digitized in Korean, indexed in <a href="search.html">Search the Writings</a>, and translated into English. The book inventory follows the <a href="{CLEAN94_BIB}">Malgo Hyanggiropge Foundation bibliography</a>, verified first editions, and documented periodical runs.</p>
+      <h1>Corpus Map <span lang="ko">법정 저작 지도</span></h1>
+      <p class="corpus-scope">A text map of Beopjeong’s printed Korean books and periodical writings, with tables of contents, showing what is in the digital Korean corpus, indexed in <a href="search.html">Search the Writings</a>, and translated into English. The book inventory follows the <a href="{CLEAN94_BIB}">Malgo Hyanggiropge Foundation bibliography</a>, verified print records, and documented periodical runs.</p>
     </header>
 
     <section class="dash-grid" aria-label="Corpus progress summary">
       <div class="dash-stat">
         <p class="dash-label">Printed Korean books</p>
-        <p class="dash-num">{books_ko_digitized} <small>of {total_books} digitized</small></p>
+        <p class="dash-num">{books_ko_digitized} <small>of {total_books} in digital corpus</small></p>
         {dash_books_bar}
-        <p class="dash-detail">{n_bk_full} full EN · {n_bk_partial} partial EN · {n_bk_ko_only} KO only · {books_en_only} EN-only · {books_missing} not yet in corpus</p>
+        <p class="dash-detail">{n_bk_full} full EN · {n_bk_some_full} with full essays · {n_bk_excerpts} with excerpts · {n_bk_ko_only} KO only · {books_en_only} EN-only · {books_missing} print only</p>
       </div>
       <div class="dash-stat">
         <p class="dash-label">Digitized book contents</p>
         <p class="dash-num">{toc_total_digitized:,} <small>TOC entries</small></p>
         {dash_toc_bar}
-        <p class="dash-detail">{toc_full_en} full EN listings ({toc_full_en_non_anth} outside the 2006 anthology) · {toc_partial_en} with excerpts · {toc_ko_only:,} KO only · {toc_omitted} omitted 1978 essays</p>
+        <p class="dash-detail">{toc_full_en} full EN listing occurrences ({toc_full_en_non_anth} outside the 2006 anthology) · {toc_partial_en} with excerpts · {toc_ko_only:,} KO only · {toc_omitted} omitted 1978 essays</p>
       </div>
       <div class="dash-stat">
-        <p class="dash-label">Indexed &amp; searchable</p>
-        <p class="dash-num">{len(ko_indexed_works)} KO · {len(en_indexed_works)} EN <small>works</small></p>
+        <p class="dash-label">Indexed in Search</p>
+        <p class="dash-num">{len(ko_indexed_works)} <small>of {total_site_ko_works} digitized KO works</small></p>
         {dash_index_bar}
-        <p class="dash-detail">{len(corpus_rows):,} paragraphs · {ko_chars / 1_000_000:.2f}M Korean chars · {en_words / 1_000:.1f}K English words · {periodical_unindexed} site pieces await indexing</p>
+        <p class="dash-detail">{len(ko_indexed_works)} Korean works and {len(en_indexed_works)} English works indexed in <a href="search.html">Search</a> · {periodical_unindexed} periodical pieces on site only</p>
       </div>
       <div class="dash-stat">
-        <p class="dash-label">English translation horizon</p>
-        <p class="dash-num">{50 + periodical_full_en} <small>full essays</small></p>
+        <p class="dash-label">English translations</p>
+        <p class="dash-num">{unique_full_en} <small>unique full essays</small></p>
         {dash_en_bar}
-        <p class="dash-detail">50 essays in <cite>Pure and Fragrant</cite> + {periodical_full_en} periodical pieces · {len(mabbh_passages_confirmed)}/{len(mabbh_passages_all)} <cite>MABBH</cite> passages + {book_quote_count} Daily Phrases mapped</p>
+        <p class="dash-detail">50 essays in <cite>Pure and Fragrant</cite> + {periodical_full_en} periodical pieces · {len(mabbh_passages_confirmed)}/{len(mabbh_passages_all)} <cite>MABBH</cite> passages aligned · {book_quote_count} Daily Phrases linked to source books</p>
       </div>
     </section>
 
-    <div class="corpus-legend" aria-label="Color key">
+    <div class="corpus-legend" aria-label="Status key">
       <span class="legend-item"><span class="swatch swatch-full" aria-hidden="true"></span> KO + Full EN · Indexed</span>
-      <span class="legend-item"><span class="swatch swatch-site" aria-hidden="true"></span> KO + Full EN · Site only</span>
-      <span class="legend-item"><span class="swatch swatch-partial" aria-hidden="true"></span> KO Indexed · Partial EN</span>
-      <span class="legend-item"><span class="swatch swatch-ko" aria-hidden="true"></span> KO Indexed · Needs EN</span>
-      <span class="legend-item"><span class="swatch swatch-enonly" aria-hidden="true"></span> EN Indexed · KO book missing</span>
-      <span class="legend-item"><span class="swatch swatch-missing" aria-hidden="true"></span> Not in corpus</span>
+      <span class="legend-item"><span class="swatch swatch-site" aria-hidden="true"></span> KO + Full EN · On site</span>
+      <span class="legend-item"><span class="swatch swatch-partial" aria-hidden="true"></span> KO Indexed · Full essays or excerpts in EN</span>
+      <span class="legend-item"><span class="swatch swatch-ko" aria-hidden="true"></span> KO Indexed · Korean only</span>
+      <span class="legend-item"><span class="swatch swatch-enonly" aria-hidden="true"></span> EN Indexed · KO print only</span>
+      <span class="legend-item"><span class="swatch swatch-missing" aria-hidden="true"></span> Print only</span>
     </div>
 
     <div class="corpus-controls" role="region" aria-label="Filter and expand corpus map">
       <div class="filter-group" role="group" aria-label="Filter by status">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All ({total_books + 4})</button>
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All ({total_books + periodical_blocks_count})</button>
         <button type="button" class="filter-btn" data-filter="en" aria-pressed="false">Has English</button>
         <button type="button" class="filter-btn" data-filter="ko" aria-pressed="false">Korean only</button>
-        <button type="button" class="filter-btn" data-filter="missing" aria-pressed="false">Not in corpus</button>
+        <button type="button" class="filter-btn" data-filter="missing" aria-pressed="false">Print only</button>
       </div>
       <div class="control-right">
         <label class="visually-hidden" for="map-search">Filter books and essay titles</label>
@@ -941,14 +898,7 @@ def main():
     </div>
 
     <nav class="corpus-jump" aria-label="Corpus sections">
-      <a href="#sec-essays">Essay collections (12)</a>
-      <a href="#sec-talks">Dharma talks (2)</a>
-      <a href="#sec-selections">Aphorisms &amp; selections (4)</a>
-      <a href="#sec-travel">Travel (1)</a>
-      <a href="#sec-translations">Translations &amp; biography (13)</a>
-      <a href="#sec-other-books">Co-authored, children’s &amp; letters (6)</a>
-      <a href="#sec-periodicals">Periodicals &amp; newspapers</a>
-      <a href="#sec-english">English editions</a>
+      {" ".join(jump_links)}
     </nav>
 
     <p class="filter-status" id="filter-status" aria-live="polite" hidden></p>
@@ -958,7 +908,7 @@ def main():
     {english_section}
 
     <p class="corpus-sources-note">
-      <strong>Scope and method.</strong> Counts and tables of contents on this page are generated directly from the digitized Korean editions, aligned English translations, and site pages. Book listings follow the <a href="{CLEAN94_BIB}">Malgo Hyanggiropge Foundation bibliography</a>, first-edition catalog records, and Yeo Taedong’s 2021 dissertation. Posthumous Korean compilations of previously unpublished talks (such as 2024 lecture volumes) lie outside this lifetime print map.
+      <strong>Scope and sources.</strong> This map lists books published in Beopjeong’s lifetime, the 2011 posthumous volume of early letters, and documented periodical runs. Posthumous Korean compilations of previously unpublished talks lie outside this map. Counts and tables of contents are generated directly from the foundation’s digital Korean texts, the aligned English translations, and site records, alongside the <a href="{CLEAN94_BIB}">Malgo Hyanggiropge Foundation bibliography</a>, first-edition catalog entries, and Yeo Taedong’s 2021 dissertation.
     </p>
   </main>
 
@@ -1053,9 +1003,11 @@ def main():
     out_path = SITE / "corpus-map.html"
     out_path.write_text(html_out, encoding="utf-8")
     print(
-        f"Wrote {out_path.name}: {total_books} Korean books ({books_ko_digitized} digitized, "
-        f"{books_en_only} EN-only, {books_missing} missing), {toc_total_digitized} TOC entries "
-        f"({toc_full_en} full EN, {toc_partial_en} partial EN, {toc_ko_only} KO only, {toc_omitted} omitted)"
+        f"Wrote {out_path.name}: {total_books} Korean books ({books_ko_digitized} digitized: "
+        f"{n_bk_full} full EN, {n_bk_some_full} some full EN, {n_bk_excerpts} excerpts only, {n_bk_ko_only} KO only; "
+        f"{books_en_only} EN-only; {books_missing} print only), "
+        f"{toc_total_digitized} TOC entries ({toc_full_en} full EN occurrences, {toc_partial_en} excerpts, "
+        f"{toc_ko_only} KO only, {toc_omitted} omitted)"
     )
 
 

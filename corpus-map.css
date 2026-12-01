@@ -1,5 +1,5 @@
-/* Corpus Map — super simple text dashboard for Beopjeonghak.
- * Light ground only, sans-serif, restrained status color coding with text + pattern cues, B&W print safe.
+/* Corpus Map stylesheet for Beopjeonghak.
+ * Light ground, sans-serif, restrained status tones paired with text tags and border styles, B&W print safe.
  */
 
 :root {
@@ -56,7 +56,7 @@
 .corpus-head h1 span[lang="ko"] {
   font-size: 0.56em;
   font-weight: 500;
-  color: var(--archive-green, #25483d);
+  color: var(--ink-secondary);
   margin-left: 0.35em;
   letter-spacing: 0;
   white-space: nowrap;
@@ -136,7 +136,7 @@
 .seg-enonly { background: var(--st-enonly-bar); }
 .seg-missing { background: #dcdfd9; }
 
-/* Color key + controls */
+/* Key + controls */
 .corpus-legend {
   display: flex;
   flex-wrap: wrap;
@@ -223,7 +223,8 @@
   border-radius: 3px;
   background: #fff;
   color: var(--ink);
-  width: min(14.5rem, 100%);
+  width: 14.5rem;
+  max-width: 100%;
 }
 
 .text-btn {
@@ -269,7 +270,7 @@
   gap: 0.35rem 1rem;
   border-top: 1.5px solid var(--ink);
   padding-top: 0.85rem;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.35rem;
 }
 
 .map-section-head h2 {
@@ -289,6 +290,12 @@
   font-size: 0.84rem;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
+}
+
+.section-note {
+  margin: 0 0 0.55rem;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
 }
 
 .map-list {
@@ -613,26 +620,41 @@
 
 /* Black & white print */
 @media print {
-  .site-header, .corpus-controls, .corpus-jump, .corpus-crumb, .site-footer {
+  .site-header, .corpus-controls, .corpus-jump, .corpus-crumb, .site-footer,
+  .seg-bar, .mini-bar, .corpus-legend {
     display: none;
   }
   .corpus-page {
     padding: 0;
   }
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .map-book {
     border-color: #666;
+    background: #fff !important;
     break-inside: avoid;
   }
   .map-book.st-full { border-left: 4px solid #000; }
+  .map-book.st-site { border-left: 4px dashed #000; }
   .map-book.st-partial { border-left: 4px double #333; }
   .map-book.st-ko { border-left: 3px solid #666; }
-  .map-book.st-missing { border-left: 2px dotted #888; background: #fff; }
+  .map-book.st-enonly { border-left: 3px dashed #555; }
+  .map-book.st-missing { border-left: 2px dotted #888; }
   .tag {
     background: #fff !important;
     color: #000 !important;
     border: 1px solid #000 !important;
   }
+  .tag-site, .tag-enonly { border-style: dashed !important; }
+  .tag-missing { border-style: dotted !important; }
   .toc-entry {
     background: transparent !important;
   }
+  .toc-entry.st-full { border-left: 3px solid #000; }
+  .toc-entry.st-site { border-left: 3px dashed #000; }
+  .toc-entry.st-partial { border-left: 3px double #333; }
+  .toc-entry.st-ko { border-left: 2px solid #666; }
+  .toc-entry.st-enonly { border-left: 2px dashed #555; }
+  .toc-entry.st-missing { border-left: 2px dotted #888; }
 }
