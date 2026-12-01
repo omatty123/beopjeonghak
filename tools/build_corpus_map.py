@@ -49,7 +49,6 @@ BOOK_GROUPS = [
             {"seq": 72, "year": "1996", "ko": "새들이 떠나간 숲은 적막하다", "en": "The Forest the Birds Have All Left Is So Lonely", "pub": "Samtoh"},
             {"seq": 77, "year": "1999", "ko": "오두막 편지", "en": "Letters from the Cabin", "pub": "Ire"},
             {"seq": 73, "year": "2004", "ko": "홀로 사는 즐거움", "en": "The Pleasure of Living Alone", "pub": "Samtoh"},
-            {"seq": 79, "year": "2006", "ko": "맑고 향기롭게", "en": "Pure and Fragrant (50 selected essays)", "pub": "Johwaroun Salm"},
             {"seq": 82, "year": "2008", "ko": "아름다운 마무리", "en": "A Beautiful Ending", "pub": "Munhak ui Sup"},
         ],
     ),
@@ -67,8 +66,9 @@ BOOK_GROUPS = [
         "selections",
         "Selections, Aphorisms & Lectures",
         "선집 · 잠언 · 강론",
-        "Titles marked Print only are documented in the foundation bibliography and print catalog records without a foundation digital edition.",
+        "Grouped to match Books (collections.html). Titles marked Print only appear in the foundation bibliography and print catalog records without a foundation digital edition.",
         [
+            {"seq": 64, "year": "1982", "ko": "말과 침묵", "en": "Words and Silence", "pub": "Samtoh"},
             {"seq": 69, "year": "1990", "ko": "그물에 걸리지 않는 바람처럼", "en": "Like the Wind Not Caught in a Net (Sutta Nipāta lectures)", "pub": "Samtoh"},
             {"seq": 83, "year": "1998", "ko": "산에는 꽃이 피네", "en": "Flowers Bloom on the Mountain", "pub": "Dongjjok Nara"},
             {
@@ -80,6 +80,7 @@ BOOK_GROUPS = [
                 "source_label": "Foundation bibliography",
                 "note": "Seasonal anthology compiled by Shiva Ryu from Beopjeong’s writings.",
             },
+            {"seq": 79, "year": "2006", "ko": "맑고 향기롭게", "en": "Pure and Fragrant (50 selected essays)", "pub": "Johwaroun Salm"},
             {
                 "year": "2006",
                 "ko": "살아 있는 것은 다 행복하라",
@@ -115,7 +116,7 @@ BOOK_GROUPS = [
         "translations",
         "Scripture Translations, Compilations & Biography",
         "역서 · 편저 · 전기",
-        "Five volumes are in the foundation digital reading room and search index; seven print volumes appear in the foundation bibliography only.",
+        "Three volumes are in the foundation digital reading room and search index; eight print volumes appear in the foundation bibliography only.",
         [
             {
                 "year": "1962",
@@ -145,7 +146,6 @@ BOOK_GROUPS = [
                 "source_label": "Foundation bibliography",
                 "note": "Co-edited collection of the teachings of Beopjeong’s teacher Hyobong.",
             },
-            {"seq": 64, "year": "1982", "ko": "말과 침묵", "en": "Words and Silence", "pub": "Samtoh"},
             {
                 "year": "1984",
                 "ko": "나누는 기쁨 — 보현행원품",
@@ -300,14 +300,15 @@ def parse_web63_groups():
 
 
 def parse_writings_periodicals(indexed_works):
-    """Parse all Ssi'al-ui Sori and Dong-A Ilbo pieces directly from writings.html."""
+    """Parse Ssi'al-ui Sori, Dong-A Ilbo, and Daehan Bulgyo pieces directly from writings.html."""
     html_text = (SITE / "writings.html").read_text(encoding="utf-8")
-    ssial_sec = re.search(r'<section id="list".*?</section>', html_text, re.S).group(0)
-    donga_sec = re.search(r'<section id="newspaper".*?</section>', html_text, re.S).group(0)
 
-    def extract_rows(sec_html):
+    def extract_section(sec_id):
+        m = re.search(rf'<section id="{sec_id}".*?</section>', html_text, re.S)
+        if not m:
+            return []
         items = []
-        for tr in re.findall(r"<tr>(.*?)</tr>", sec_html, re.S):
+        for tr in re.findall(r"<tr>(.*?)</tr>", m.group(0), re.S):
             m_ko = re.search(r'href="([^"#]+)#original"[^>]*>(.*?)</a>', tr, re.S)
             m_en = re.search(r'href="([^"#]+)#translation"[^>]*>(.*?)</a>', tr, re.S)
             m_td = re.search(r"<td>(.*?)</td>", tr, re.S)
@@ -324,7 +325,7 @@ def parse_writings_periodicals(indexed_works):
             })
         return items
 
-    return extract_rows(ssial_sec), extract_rows(donga_sec)
+    return extract_section("list"), extract_section("newspaper"), extract_section("daehan-bulgyo")
 
 
 def seg_bar_html(parts, cls="seg-bar"):
@@ -384,7 +385,7 @@ def main():
             quotes_by_book[(int(bm.group(1)), norm_key(clean_e))].append(qid)
 
     # 5. Parse periodical writings from writings.html
-    ssial_items, donga_items = parse_writings_periodicals(indexed_works)
+    ssial_items, donga_items, daehan_items = parse_writings_periodicals(indexed_works)
 
     # 6. Process all Korean books and derive exact totals
     total_books = 0
@@ -623,8 +624,11 @@ def main():
     ssial_site_only = len(ssial_items) - ssial_indexed
     donga_indexed = sum(1 for x in donga_items if x["indexed"])
     donga_site_only = len(donga_items) - donga_indexed
-    periodical_full_en = len(ssial_items) + len(donga_items)
-    periodical_unindexed = ssial_site_only + donga_site_only
+    daehan_indexed = sum(1 for x in daehan_items if x["indexed"])
+    daehan_site_only = len(daehan_items) - daehan_indexed
+    periodical_full_en = len(ssial_items) + len(donga_items) + len(daehan_items)
+    periodical_indexed_total = ssial_indexed + donga_indexed + daehan_indexed
+    periodical_unindexed = ssial_site_only + donga_site_only + daehan_site_only
 
     def periodical_li(item, idx):
         st = "full" if item["indexed"] else "site"
@@ -686,24 +690,49 @@ def main():
         + "</ol></div></details>"
     )
 
+    if daehan_indexed and daehan_site_only:
+        daehan_tag = f"{daehan_indexed} Indexed · {daehan_site_only} On site"
+        daehan_st = "full"
+    elif daehan_indexed:
+        daehan_tag = f"{daehan_indexed} KO + EN · Indexed"
+        daehan_st = "full"
+    elif daehan_site_only:
+        daehan_tag = f"{daehan_site_only} KO + EN · On site"
+        daehan_st = "site"
+    else:
+        daehan_tag = "Print only"
+        daehan_st = "missing"
+    daehan_book_filter = "en" if daehan_items else "missing"
+    daehan_count_span = f'<span class="book-counts">{len(daehan_items)} on site</span>' if daehan_items else ""
+
+    daehan_print_refs = [
+        ("겁쟁이들", "July 1, 1963 · <cite>Pure and Fragrant</cite> bibliography, p. 313"),
+        ("부처님 전상서", "October 11, 1964 · <cite>Pure and Fragrant</cite> bibliography, pp. 313–314"),
+        ("歷史여 되풀이 되지 말라", "July 10, 1966 · Vietnam antiwar essay; <cite>Pure and Fragrant</cite> bibliography, p. 314"),
+    ]
+    daehan_lis = [periodical_li(x, i) for i, x in enumerate(daehan_items, 1)]
+    for offset, (t_ko, ref_html) in enumerate(daehan_print_refs, len(daehan_items) + 1):
+        daehan_lis.append(
+            f'<li class="toc-entry st-missing" data-item-st="missing">'
+            f'<span class="toc-num">{offset}.</span> '
+            f'<span class="toc-ko" lang="ko">{escape(t_ko)}</span> '
+            f'<span class="toc-note">{ref_html} · Print only</span></li>'
+        )
+
     daehan_block = (
-        '<details class="map-book st-missing" data-book-st="missing" data-search="대한불교 불교신문 daehan bulgyo 1960 1975 yeo taedong">'
-        '<summary>'
-        '<span class="disclosure-caret" aria-hidden="true">▸</span>'
-        '<span class="book-yr">1960–75</span>'
-        '<span class="book-id-col"><span class="book-ko" lang="ko">대한불교 (현 불교신문)</span>'
-        '<span class="book-en">Daehan Bulgyo early columns &amp; editorials</span>'
-        '<span class="book-pub">Documented in Yeo Taedong (2021)</span></span>'
-        '<span class="book-metrics"><span class="tag tag-missing">Print only</span></span>'
-        '</summary>'
-        '<div class="book-toc-body">'
-        '<div class="book-links-bar"><a href="research.html">Bibliography &amp; Yeo Taedong (2021) →</a></div>'
-        '<p class="toc-empty-note">Early newspaper pieces cited in the 2021 <cite>Pure and Fragrant</cite> bibliography and Yeo Taedong’s dissertation.</p>'
-        '<ol class="toc-entries single-col">'
-        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">1.</span> <span class="toc-ko" lang="ko">겁쟁이들</span> <span class="toc-note">July 1, 1963 · <cite>Pure and Fragrant</cite> bibliography, p. 313</span></li>'
-        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">2.</span> <span class="toc-ko" lang="ko">부처님 전상서</span> <span class="toc-note">October 11, 1964 · <cite>Pure and Fragrant</cite> bibliography, pp. 313–314</span></li>'
-        '<li class="toc-entry st-missing" data-item-st="missing"><span class="toc-num">3.</span> <span class="toc-ko" lang="ko">歷史여 되풀이 되지 말라</span> <span class="toc-note">July 10, 1966 · Vietnam antiwar essay; <cite>Pure and Fragrant</cite> bibliography, p. 314</span></li>'
-        '</ol></div></details>'
+        f'<details class="map-book st-{daehan_st}" data-book-st="{daehan_book_filter}" data-search="대한불교 불교신문 daehan bulgyo 1960 1975 yeo taedong bongeunsa">'
+        f'<summary>'
+        f'<span class="disclosure-caret" aria-hidden="true">▸</span>'
+        f'<span class="book-yr">1960–75</span>'
+        f'<span class="book-id-col"><span class="book-ko" lang="ko">대한불교 (현 불교신문)</span>'
+        f'<span class="book-en">Daehan Bulgyo early columns &amp; editorials</span>'
+        f'<span class="book-pub">Documented in Yeo Taedong (2021)</span></span>'
+        f'<span class="book-metrics">{daehan_count_span}<span class="tag tag-{daehan_st}">{escape(daehan_tag)}</span></span>'
+        f'</summary>'
+        f'<div class="book-toc-body">'
+        f'<div class="book-links-bar"><a href="writings.html#daehan-bulgyo">Daehan Bulgyo texts →</a><a href="research.html">Bibliography &amp; Yeo Taedong (2021) →</a></div>'
+        f'<p class="toc-empty-note">Early newspaper pieces from <cite>Daehan Bulgyo</cite>, including transcribed columns on this site and entries cited in the 2021 <cite>Pure and Fragrant</cite> bibliography.</p>'
+        f'<ol class="toc-entries single-col">' + "\n".join(daehan_lis) + '</ol></div></details>'
     )
 
     serials_block = (
@@ -725,7 +754,7 @@ def main():
     periodicals_section = (
         '<section class="map-section" id="sec-periodicals" aria-labelledby="h-periodicals">'
         '<div class="map-section-head"><h2 id="h-periodicals">Periodicals &amp; Newspapers <span lang="ko">정기간행물 · 신문 기고</span></h2>'
-        f'<span class="section-tally">{periodical_full_en} full KO + EN pieces on site ({ssial_indexed + donga_indexed} indexed)</span></div>'
+        f'<span class="section-tally">{periodical_full_en} full KO + EN pieces on site ({periodical_indexed_total} indexed)</span></div>'
         f'<div class="map-list">{ssial_block}\n{donga_block}\n{daehan_block}\n{serials_block}</div></section>'
     )
 
@@ -752,8 +781,8 @@ def main():
       </tr>
       <tr>
         <th scope="row"><a href="writings.html">Beopjeonghak periodical translations</a> (working English translations)</th>
-        <td><span lang="ko">씨알의 소리</span> ({len(ssial_items)} pieces, 1972–78) · <span lang="ko">동아일보</span> ({len(donga_items)} piece, 1972)</td>
-        <td><span class="tag tag-full">{ssial_indexed + donga_indexed} Indexed</span> <span class="tag tag-site">{periodical_unindexed} On site</span></td>
+        <td><span lang="ko">씨알의 소리</span> ({len(ssial_items)} pieces, 1972–78) · <span lang="ko">동아일보</span> ({len(donga_items)} piece, 1972) · <span lang="ko">대한불교</span> ({len(daehan_items)} piece, 1970)</td>
+        <td><span class="tag tag-full">{periodical_indexed_total} Indexed</span> <span class="tag tag-site">{periodical_unindexed} On site</span></td>
       </tr>
       <tr>
         <th scope="row"><cite>The Sound of Water, the Sound of Wind</cite> (Fremont, CA: Jain Publishing, 2010; trans. Brian Barry; ISBN 978-0-89581-825-6)</th>
@@ -839,6 +868,7 @@ def main():
       <a href="collections.html">← Back to Books</a>
       <a href="writings.html">Writings</a>
       <a href="search.html">Search the Writings</a>
+      <a href="site-map.html">Site map</a>
     </nav>
 
     <header class="corpus-head">
@@ -914,7 +944,7 @@ def main():
 
   <footer class="site-footer">
     <div class="wrap footer-compact">
-      <p><strong>Beopjeonghak.</strong> Return to <a href="index.html">Beopjeonghak</a>, <a href="collections.html">Books</a>, or <a href="search.html">Search the Writings</a>.</p>
+      <p><strong>Beopjeonghak.</strong> Return to <a href="index.html">Beopjeonghak</a>, <a href="collections.html">Books</a>, <a href="search.html">Search the Writings</a>, or the <a href="site-map.html">site map</a>.</p>
     </div>
   </footer>
 
