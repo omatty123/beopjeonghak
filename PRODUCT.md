@@ -14,6 +14,15 @@ Readers of Korean and English, students, translators, and scholars tracing an ev
 
 Beopjeonghak (법정학) documents the life and work of Beopjeong Seunim (법정 스님, 1932–2010). Start with a sourced biography, a chronology, the Korean catalogue and the surviving records. Include the people who knew Seunim and identify who is speaking in a letter, interview, recollection, Dharma talk, or documentary. Matty Wegehaupt (오상진) translated the two English books in the catalogue. His introduction “Entering Beopjeong’s World” belongs to the published record.
 
+## Beopjeong’s world
+
+The local editorial map is `world.html`. It carries forward the illustrated December 1 audit in `tools/site-audit-2026-12-01.html#world-audit`. Start from a work, a witness, or a place that visitors can encounter for themselves. Follow connections that a named source actually makes.
+
+- **Intellectual world.** Give Beopjeong Seon a page of its own. Let the subtitled KBS exchange establish what Beopjeong called his personal hwadu. Give Seon writing, Hwaeom, translation and reading their own sources. Attribute the interpretation of the orchid through the Gaṇḍavyūha to Matty Wegehaupt.
+- **Cultural world.** Follow texts into the hands of particular readers. Mun names the book his counselor gave him. His account and Lee Jeong-ok’s account each give a different view of the Beethoven room. Anchor the 1966 antiwar essay in its newspaper issue, the later portrait in its own 1972 caption, Jang Junha in the printed letter, and Kim Hee-suk in her filmed testimony.
+- **Physical world.** Map the places at the scale the evidence supports. At Bulil-am distinguish the account of the 1975 founding from the dated 1997 repair. Label the Odaesan region at the geographic scale supported by the film. Index Walden and Ground Zero under their own program times.
+- **Editorial test.** Every proposed transition should be expressible as a documented relationship: who read, translated, studied with, wrote to, visited or spoke at which place. Shared locations and appearances in the same documentary can support a cross-reference. Stronger historical claims need a source that establishes the connection.
+
 ## Editorial remit
 
 For a date, identify what happened and who recorded it. For a book, identify the first publication, the edition supplying the contents, and the copy shown in each cover image. Retain a source’s disagreement or an unknown printing. For a recording, name the speaker or filmmaker, the event date when known, and the recording’s custodian. Identify later editing, subtitles, and reconstructions where documented.
