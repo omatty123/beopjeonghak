@@ -112,7 +112,9 @@ function fromGlosses(q) {
   const out = [];
   for (const g of load().glosses) {
     const byRom = lq.length >= 3 && loose(g.rom) === lq;
-    const byEn = phrase.length >= 3 && g.en.some(e => e === phrase || e.endsWith(" " + phrase));
+    // A one-word query must equal the whole English term ("compassion"), so "mind" does not pull in "ordinary mind".
+    const norm = e => e.split(/\s+/).filter(w => !["the", "a", "an", "of"].includes(w)).join(" ");
+    const byEn = phrase.length >= 3 && g.en.map(norm).some(e => e === phrase || (words.length > 1 && e.endsWith(" " + phrase)));
     if (byRom || byEn) out.push(g);
   }
   return out.slice(0, 8);
@@ -160,11 +162,14 @@ function search(qRaw) {
   if (ascii) {
     englishNeedle = q;
     for (const g of fromGlosses(q)) {
-      if (g.ko) needles.add(g.ko);
+      // A one-syllable reading (악 for 惡) sits inside unrelated words, so search the hanja alone.
+      if (g.ko && ([...g.ko].length > 1 || !g.han)) needles.add(g.ko);
       if (g.han) needles.add(g.han);
       via.push({ kind: "gloss", text: `${q} → ${g.rom}${g.han ? ", " + g.han : ""}${g.ko ? ", " + g.ko : ""}` });
     }
-    for (const ko of fromRomanization(q)) {
+    // Romanized Korean only when the word is not plain English found in the translations.
+    const englishHit = d.lines.some(([w, , text]) => d.works[w].lang === "en" && new RegExp(`\\b${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text));
+    if (!englishHit) for (const ko of fromRomanization(q)) {
       if (!needles.has(ko)) { needles.add(ko); via.push({ kind: "romanization", text: `${q} → ${ko}` }); }
     }
   }
@@ -191,7 +196,7 @@ function search(qRaw) {
     }
   }
   const list = [...groups.values()].map(({ perSection, ...g }) => g)
-    .sort((a, b) => (a.lang === b.lang ? b.count - a.count : a.lang === "ko" ? -1 : 1));
+    .sort((a, b) => (a.lang === b.lang ? b.count - a.count : (a.lang === (ascii ? "en" : "ko") ? -1 : 1)));
   return { q, terms: [...needles], via, total: list.reduce((n, g) => n + g.count, 0), groups: list };
 }
 
