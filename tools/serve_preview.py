@@ -17,7 +17,9 @@ PRIVATE_ROUTES = (
 PUBLIC_ROUTE = re.compile(
     r"[\w.-]+\.(?:html|js|css|svg)|(?:images|texts)/(?:[\w.-]+/)*[\w.-]+\."
     r"(?:jpe?g|webp|png|svg|pdf|gif)|media/bulil-am-story/(?:hwadu|roof)\.(?:mp4|en\.vtt)"
-    r"|media/animations/(?:songgwang-sa|bulil-am)\.mp4|tools/site-audit-\d{4}-\d{2}-\d{2}\.html",
+    r"|media/animations/(?:songgwang-sa|bulil-am)\.mp4"
+    r"|media/funeral/(?:gilsangsa-departure|songgwangsa-cremation)\.(?:mp4|en\.vtt)"
+    r"|tools/site-audit-\d{4}-\d{2}-\d{2}\.html",
     re.I,
 )
 

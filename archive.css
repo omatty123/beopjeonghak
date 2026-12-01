@@ -155,6 +155,12 @@ main[id], main [id] { scroll-margin-top: 8rem; }
 .reading-prose h2 { margin: 0 0 .85rem; font-size: clamp(1.6rem, 2.5vw, 2.15rem); line-height: 1.18; }
 .reading-prose p { font-size: 1.08rem; line-height: 1.65; margin: .76rem 0; }
 .reading-prose .reading-sources { font-size: .94rem; line-height: 1.65; }
+.funeral-films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; margin: 1.25rem 0; }
+.funeral-films figure { margin: 0; min-width: 0; }
+.funeral-films h3 { margin: 0 0 .5rem; font-size: 1.07rem; }
+.funeral-films video { display: block; width: 100%; height: auto; }
+.funeral-films figcaption { margin: .5rem 0 0; font-size: .94rem; line-height: 1.5; color: var(--ink-secondary); }
+#funeral { scroll-margin-top: 6rem; }
 .media-poster { display: block; margin: 1rem 0; }
 .media-poster img { display: block; width: 100%; height: auto; }
 .reading-table { overflow-x: auto; margin: 1rem 0; }
