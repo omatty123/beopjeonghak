@@ -1734,3 +1734,11 @@ section.chapter { padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw
 /* Daily Phrases: photo a little taller */
 .daily-photo { height: clamp(24rem, 48vw, 36rem); }
 @media (max-width: 640px) { .daily-photo { height: 17rem; } }
+
+/* Bibliography: per-entry links, update line, cite line (Dec 1, 2026) */
+.research-updated { margin: .75rem 0 0; font-size: .875rem; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+a.ledger-year { display: block; text-decoration: none; }
+a.ledger-year:hover, a.ledger-year:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.ledger-item { scroll-margin-top: 1.5rem; }
+.ledger-item:target { box-shadow: inset 3px 0 0 var(--ink); }
+.footer-compact .cite-as { font-size: .875rem; overflow-wrap: anywhere; }
