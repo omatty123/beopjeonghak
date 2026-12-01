@@ -111,7 +111,7 @@ function fromGlosses(q) {
   const lq = loose(q);
   const out = [];
   for (const g of load().glosses) {
-    const byRom = lq.length >= 3 && loose(g.rom) === lq;
+    const byRom = lq.length >= 3 && g.rom && loose(g.rom) === lq;
     // A one-word query must equal the whole English term ("compassion"), so "mind" does not pull in "ordinary mind".
     const norm = e => e.split(/\s+/).filter(w => !["the", "a", "an", "of"].includes(w)).join(" ");
     const byEn = phrase.length >= 3 && g.en.map(norm).some(e => e === phrase || (words.length > 1 && e.endsWith(" " + phrase)));
@@ -165,6 +165,7 @@ function search(qRaw) {
       // A one-syllable reading (악 for 惡) sits inside unrelated words, so search the hanja alone.
       if (g.ko && ([...g.ko].length > 1 || !g.han)) needles.add(g.ko);
       if (g.han) needles.add(g.han);
+      if (g.forms) { const fresh = g.forms.filter(f => !needles.has(f)); g.forms.forEach(f => needles.add(f)); if (fresh.length) via.push({ kind: "term", text: `${q} → ${fresh.join(", ")}` }); continue; }
       via.push({ kind: "gloss", text: `${q} → ${g.rom}${g.han ? ", " + g.han : ""}${g.ko ? ", " + g.ko : ""}` });
     }
     // Romanized Korean only when the word is not plain English found in the translations.
