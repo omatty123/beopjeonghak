@@ -41,6 +41,16 @@ nav.site-nav a[aria-current] { color: var(--archive-green); text-decoration: und
 .home-section-heading { display: flex; gap: .65rem 1.5rem; justify-content: space-between; align-items: baseline; margin-bottom: 1.35rem; }
 .home h2, .catalog h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.035em; }
 .home-section-heading h2 span, .catalog h1 span, .catalog h2 span { font-size: .58em; color: var(--ink-tertiary); font-weight: 400; white-space: nowrap; margin-left: .3em; letter-spacing: 0; }
+.home-story { border-top: 1px solid var(--ink); padding-block: clamp(1.3rem, 3vw, 2.25rem); scroll-margin-top: 6rem; }
+.home-story-link { display: grid; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.35fr); align-items: center; gap: clamp(1.25rem, 4vw, 3.75rem); text-decoration: none; color: var(--ink); }
+.home-story-link img { width: 100%; height: auto; }
+.home-story-link p { max-width: 41ch; margin: .65rem 0; line-height: 1.5; }
+.home-story-link .text-action { color: var(--pine); text-decoration: underline; }
+.home-story-link:hover h2, .home-story-link:focus-visible h2 { text-decoration: underline; text-underline-offset: .12em; }
+@media (max-width: 42rem) {
+  .home-story { scroll-margin-top: 1rem; }
+  .home-story-link { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+}
 .home-book-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.1rem; }
 .home-book { display: grid; grid-template-columns: minmax(4.5rem,.8fr) minmax(0,1.3fr); gap: 1rem; align-items: center; text-decoration: none; color: var(--ink); }
 .home-jacket { height: 9rem; padding: .65rem; background: var(--archive-wash); display: grid; place-items: center; }
