@@ -28,6 +28,10 @@
     .search-form button { font: inherit; padding: .65rem 1.1rem; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 4px; cursor: pointer; }
     .search-examples { font-size: .9rem; color: var(--ink-secondary); margin: 0 0 1.25rem; }
     .search-examples button { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .lang-filter { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; margin: .5rem 0 .25rem; font-size: .9rem; color: var(--ink-secondary); }
+    .lang-filter[hidden] { display: none; }
+    .lang-filter button { font: inherit; padding: .3rem .8rem; border: 1px solid var(--rule-strong, #9a9183); background: #fff; color: var(--ink); border-radius: 999px; cursor: pointer; }
+    .lang-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
     .search-status { font-size: .95rem; color: var(--ink-secondary); margin: .5rem 0; }
     .search-via { list-style: none; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; color: var(--ink-secondary); }
     .result-book { border-top: 1px solid var(--rule); padding-block: 1rem .5rem; }
@@ -37,7 +41,7 @@
     .result-hits { list-style: none; padding: 0; margin: 0; }
     .result-hits li { padding-block: .4rem; max-width: 72ch; line-height: 1.7; word-break: keep-all; }
     .result-hits .essay { display: block; font-size: .85rem; color: var(--ink-secondary); }
-    .result-hits mark { background: #e8e3d6; color: inherit; padding: 0 .1em; font-weight: 600; }
+    .result-hits mark { background: #e8e3d6; color: inherit; padding: 0; font-weight: 600; }
     .result-more { font-size: .875rem; color: var(--ink-tertiary); margin: .2rem 0 0; }
     .search-note { font-size: .875rem; color: var(--ink-tertiary); max-width: 68ch; margin-top: 2rem; }
   </style>
@@ -76,6 +80,12 @@
       <p class="search-examples">Try <button type="button" data-q="평상심">평상심</button> · <button type="button" data-q="無所有">無所有</button> · <button type="button" data-q="yeongi">yeongi</button> · <button type="button" data-q="ordinary mind">ordinary mind</button></p>
     </section>
 
+    <div class="lang-filter" id="lang-filter" role="group" aria-label="Show results in" hidden>
+      <span>Show</span>
+      <button type="button" data-lang="all" aria-pressed="true">All</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false">Korean</button>
+    </div>
     <p class="search-status" id="status" aria-live="polite"></p>
     <ul class="search-via" id="via"></ul>
     <div id="results"></div>
@@ -112,11 +122,28 @@
       return p;
     }
 
+    const filter = document.getElementById("lang-filter");
+    let lang = ["en", "ko"].includes(new URLSearchParams(location.search).get("lang")) ? new URLSearchParams(location.search).get("lang") : "all";
+    let last = null, lastQ = "";
+    let searchId = 0;
+    function address() {
+      history.replaceState(null, "", "?q=" + encodeURIComponent(lastQ) + (lang === "all" ? "" : "&lang=" + lang));
+    }
+    filter.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      if (!last) return;
+      lang = b.dataset.lang;
+      address(); render(last, lastQ);
+    }));
+
     async function run(q, push) {
       q = q.trim();
       if (!q) return;
+      const id = ++searchId;
+      last = null;
+      filter.hidden = true;
       input.value = q;
-      if (push) history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+      lastQ = q;
+      if (push) address();
       status.textContent = "Searching…";
       via.replaceChildren(); results.replaceChildren();
       let data;
@@ -124,17 +151,30 @@
         const r = await fetch("/api/search?q=" + encodeURIComponent(q));
         data = await r.json();
       } catch (e) {
+        if (id !== searchId) return;
         status.textContent = "The search did not answer. Please try again.";
         return;
       }
+      if (id !== searchId) return;
       if (data.error) { status.textContent = data.error; return; }
-      const books = data.groups.length;
-      status.textContent = data.total
-        ? `${data.total} passage${data.total === 1 ? "" : "s"} in ${books} book${books === 1 ? "" : "s"} and texts.`
-        : "No passages found. Try the Korean word, its hanja, or another spelling.";
-      for (const v of data.via) via.append(el("li", {}, "Searched as " + v.text));
+      last = data;
+      render(data, q);
+    }
+
+    function render(data, q) {
+      via.replaceChildren(); results.replaceChildren();
+      filter.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+      filter.hidden = !data.total;
+      const shown = data.groups.filter(g => lang === "all" || g.lang === lang);
+      const total = shown.reduce((n, g) => n + g.count, 0);
+      const books = shown.length;
+      const which = lang === "en" ? " in English" : lang === "ko" ? " in Korean" : "";
+      status.textContent = total
+        ? `${total} passage${total === 1 ? "" : "s"}${which} in ${books} book${books === 1 ? "" : "s"} and texts.`
+        : data.total ? `No passages${which} for this search.` : "No passages found. Try the Korean word, its hanja, or another spelling.";
+      if (lang !== "en") for (const v of data.via) via.append(el("li", {}, "Searched as " + v.text));
       const terms = [...data.terms, ...(/^[A-Za-z\s'’-]+$/.test(q) ? [q] : [])];
-      for (const g of data.groups) {
+      for (const g of shown) {
         const title = el("h2", {}, el("span", { lang: g.lang === "ko" ? "ko" : "en" }, g.title),
           el("span", { class: "count" }, `${g.count} passage${g.count === 1 ? "" : "s"}`));
         const links = el("p", { class: "result-links" });

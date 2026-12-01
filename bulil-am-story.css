@@ -1,0 +1,33 @@
+.film-story { padding-bottom: clamp(2rem, 5vw, 4rem); }
+.film-story article { margin-inline: auto; max-width: 65rem; }
+.film-story h1, .film-story h2 { line-height: 1.12; text-wrap: balance; }
+.film-story h1 { margin: .65rem 0 1.4rem; font-size: clamp(2rem, 4.3vw, 3.25rem); letter-spacing: -.045em; }
+.film-story h2 { margin: 0; font-size: clamp(1.55rem, 2.7vw, 2.1rem); letter-spacing: -.035em; }
+.film-story p { font-size: clamp(1.05rem, 1.4vw, 1.16rem); line-height: 1.6; margin: 0 0 .8rem; }
+.film-story p:last-child { margin-bottom: 0; }
+.film-story a { text-underline-offset: .17em; }
+.film-story figure { margin: 0; min-width: 0; }
+.film-story figure img, .film-story video { width: 100%; height: auto; display: block; }
+.film-story video { aspect-ratio: 16 / 9; background: #161916; }
+.film-story video::cue { font-size: clamp(.88rem, 1.3vw, 1.1rem); background-color: rgba(0, 0, 0, .88); color: #fff; }
+.film-story figcaption { margin-top: .45rem; font-size: .88rem; line-height: 1.45; color: var(--ink-secondary); }
+.film-story figcaption a { color: inherit; }
+.opening-scene, .hwadu-scene { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: clamp(1.1rem, 3.7vw, 3.1rem); align-items: start; }
+.student-scene, .hwadu-scene { margin-top: clamp(1.8rem, 4vw, 3rem); border-top: 1px solid var(--rule); padding-top: clamp(1.4rem, 3vw, 2.3rem); scroll-margin-top: 6rem; }
+.student-scene > p { max-width: 61ch; margin-block: .75rem 0; }
+.witness-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 2.5vw, 2rem); margin-block: 1.25rem; }
+.hwadu-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hwadu-scene p { margin-top: .9rem; }
+.hwadu-scene blockquote { margin: 1rem 0 0; font-size: clamp(1.4rem, 2.5vw, 1.85rem); line-height: 1.25; font-weight: 500; }
+@media (max-width: 48rem) {
+  .opening-scene, .hwadu-scene { grid-template-columns: minmax(0, 1fr); }
+  .student-scene, .hwadu-scene { scroll-margin-top: 1rem; }
+}
+@media (max-width: 34rem) {
+  .witness-frames { grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
+}
+@media print {
+  .film-story h1, .film-story h2 { break-after: avoid; }
+  .film-story figure { break-inside: avoid; }
+  .film-story video { max-width: 80mm; }
+}

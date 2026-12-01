@@ -106,6 +106,9 @@ def main():
             if en:
                 g["en"].add(en)
     gloss_list = [dict(g, en=sorted(g["en"])) for g in glosses.values() if g["ko"] or g["han"]]
+    # The approved term list (tools/terms.json): English words that the translations do not gloss.
+    for t in json.loads((SITE / "tools/terms.json").read_text(encoding="utf-8")):
+        gloss_list.append({"rom": "", "han": "", "ko": "", "en": [e.lower() for e in t["en"]], "forms": t["ko"], "list": True})
 
     # 3. The searchable lines.
     works, wi = [], {}
