@@ -84,7 +84,23 @@ def main():
                 han, ko = term, reading(term)
             else:
                 han, ko = "", term
-            en = " ".join(w for w in before.lower().split() if w not in {"the", "a", "an", "of", "or", "and"})
+            # The English term is the short phrase right before the gloss, cut at the first function word:
+            # "illness came from great compassion (daebi, 大悲)" gives "great compassion".
+            stop = {"the", "a", "an", "of", "or", "and", "is", "it", "was", "were", "be", "to", "from", "in", "on",
+                    "for", "by", "as", "with", "his", "her", "their", "our", "my", "this", "that", "came", "called",
+                    "what", "which", "who", "we", "i", "you", "he", "she", "they", "its", "not", "no", "so", "but"}
+            kept = []
+            for w in reversed(before.lower().split()):
+                w = w.strip(".,;:!?\"“”‘’()[]")
+                if w in {"of", "the"} and kept and len(kept) < 4:   # "field of the mind" stays whole
+                    kept.insert(0, w)
+                    continue
+                if not w or w in stop or len(kept) == 4:
+                    break
+                kept.insert(0, w)
+            while kept and kept[0] in {"of", "the"}:
+                kept.pop(0)
+            en = " ".join(kept)
             key = (rom, han, ko)
             g = glosses.setdefault(key, {"rom": rom, "han": han, "ko": ko, "en": set()})
             if en:
@@ -96,10 +112,11 @@ def main():
     lines = []
     for d in rows:
         w = d["work"]
-        if w not in wi:
-            wi[w] = len(works)
+        key = (w, d["lang"])          # a translated article has Korean and English lines under one work id
+        if key not in wi:
+            wi[key] = len(works)
             works.append({"id": w, "title": d["work_title"], "lang": d["lang"], "page": site_page(w), "src": d.get("src") or ""})
-        lines.append([wi[w], d.get("section_title") or (f"p. {d['page']}" if d.get("page") else ""), d["text"]])
+        lines.append([wi[key], d.get("section_title") or (f"p. {d['page']}" if d.get("page") else ""), d["text"]])
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps({"works": works, "lines": lines, "glosses": gloss_list,
