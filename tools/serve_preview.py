@@ -19,7 +19,8 @@ PUBLIC_ROUTE = re.compile(
     r"(?:jpe?g|webp|png|svg|pdf|gif)|media/bulil-am-story/(?:hwadu|roof)\.(?:mp4|en\.vtt)"
     r"|media/animations/(?:songgwang-sa|bulil-am)\.mp4"
     r"|media/funeral/(?:gilsangsa-departure|songgwangsa-cremation)\.(?:mp4|en\.vtt)"
-    r"|tools/site-audit-\d{4}-\d{2}-\d{2}\.html",
+    r"|tools/site-audit-\d{4}-\d{2}-\d{2}\.html"
+    r"|data/beopjeong-english-references\.(?:ris|bib|json)",
     re.I,
 )
 

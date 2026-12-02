@@ -13,3 +13,5 @@
 .pass-english { margin: .6rem 0 0; font-weight: 500; color: var(--ink); }
 .pass-cite { margin: .4rem 0 0; font-size: .85rem; color: var(--ink-tertiary); }
 @media print { .pass-toc, .breadcrumb { display: none; } .pass { break-inside: avoid; } }
+
+.pass-cite-as{font-size:.78rem;color:#6a6a6a;margin-top:4px;overflow-wrap:anywhere}
