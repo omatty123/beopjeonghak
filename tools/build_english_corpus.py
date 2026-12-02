@@ -244,6 +244,5 @@ def check():
 
 if __name__ == "__main__":
     if "--check" not in sys.argv:
-        exports()
-        PAGE.write_text(inject(PAGE.read_text()))
+        exports()  # page entries are rendered by tools/build_bibliography.py
     sys.exit(0 if check() else 1)
