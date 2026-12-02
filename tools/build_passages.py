@@ -69,6 +69,14 @@ def book_page(src):
     return "standing-people.html" if n == "63" else f"book-{n}.html"
 
 
+def cite_as(e, source, ko):
+    """Plain citation line for one passage (no links)."""
+    if ko:
+        return (f'Beopjeong (법정), <span lang="ko">「{html.escape(e["plain"])}」</span>, in '
+                f'<span lang="ko">『{html.escape(source)}』</span>, translated by Matty Wegehaupt.')
+    return f'Beopjeong (법정), “{html.escape(e["title"])},” in <i>{html.escape(source)}</i>.'
+
+
 def main():
     quotes = load_quotes()
     sections, counts = load_corpus()
@@ -116,6 +124,7 @@ def main():
 {ctx}
 <p class="pass-english">{html.escape(e["english"])}</p>
 <p class="pass-cite">{cite} · <a href="daily.html?p={e["id"]}">Daily page</a></p>
+<p class="pass-cite-as">Cite: {cite_as(e, source, ko)} <cite>Beopjeonghak</cite>, https://beopjeonghak.vercel.app/passages.html#{e["id"]}.</p>
 </article>''')
         body.append("</section>")
 
