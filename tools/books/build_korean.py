@@ -13,6 +13,11 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[2]
 SITE_URL = "https://beopjeonghak.vercel.app"
 PDF = "https://www.buddhism.or.kr/board/file_down.php?baidx=290943"
+PDF_MAP_PATH = Path(__file__).resolve().parent.parent / "pf_pdf_map.json"
+PF_PDF_MAP = json.loads(PDF_MAP_PATH.read_text(encoding="utf-8")) if PDF_MAP_PATH.exists() else {}
+
+def pf_href(pdf_page):
+    return PF_PDF_MAP.get(str(pdf_page), f"{PDF}#page={pdf_page}")
 # Printed page 1 begins on physical page 25 of the 2023 ebook served at this URL.
 PDF_FRONT_MATTER_PAGES = 24
 
@@ -213,7 +218,7 @@ def render_contents(groups, translations, reading_notes):
             key = title_key(title)
             if key in translations:
                 english, page = translations[key]
-                href = f"{PDF}#page={page + PDF_FRONT_MATTER_PAGES}"
+                href = pf_href(page + PDF_FRONT_MATTER_PAGES)
                 qualifier += f' <small class="toc-cite">{text_link(href, f"{english} · p. {page}")}</small>'
             if key in reading_notes:
                 note = reading_notes[key]
@@ -294,7 +299,7 @@ def render(book, shelf_entry, editorial, historical, anthology, header):
            '<a href="#sources">Sources</a>')
     title_label = ""
     if number in PUBLISHED_CATALOGUE_TITLES:
-        title_label = f' <small class="toc-cite">{text_link(f"{PDF}#page={313 + PDF_FRONT_MATTER_PAGES}", "Title in the 2021 English bibliography")}</small>'
+        title_label = f' <small class="toc-cite">{text_link(pf_href(313 + PDF_FRONT_MATTER_PAGES), "Title in the 2021 English bibliography")}</small>'
     elif number not in (76, 79):
         title_label = ' <small class="toc-cite">Working English title</small>'
     return f"""<!doctype html>

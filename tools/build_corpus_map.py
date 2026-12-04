@@ -20,6 +20,7 @@ SITE_URL = "https://beopjeonghak.vercel.app"
 CLEAN94_BIB = "http://beopjeong.clean94.or.kr/content/page13"
 PF_PDF = "https://www.buddhism.or.kr/board/file_down.php?baidx=290943"
 PF_FRONT_MATTER = 24
+PF_PDF_MAP = json.loads((SITE / "tools/pf_pdf_map.json").read_text(encoding="utf-8")) if (SITE / "tools/pf_pdf_map.json").exists() else {}
 
 sys.path.insert(0, str(SITE / "tools/books"))
 import build_korean as bk  # noqa: E402
@@ -464,7 +465,8 @@ def main():
                                 parts_extra.append(f'<span class="toc-note">{escape(loc)}</span>')
                             if pf_hit:
                                 en_title, pnum = pf_hit
-                                pdf_href = f"{PF_PDF}#page={pnum + PF_FRONT_MATTER}"
+                                pdf_page = pnum + PF_FRONT_MATTER
+                                pdf_href = PF_PDF_MAP.get(str(pdf_page), f"{PF_PDF}#page={pdf_page}")
                                 parts_extra.append(
                                     f'<a class="toc-en-link" href="{pdf_href}">PF p. {pnum} ({escape(en_title)})</a>'
                                 )
