@@ -1742,3 +1742,24 @@ a.ledger-year:hover, a.ledger-year:focus-visible { text-decoration: underline; t
 .ledger-item { scroll-margin-top: 1.5rem; }
 .ledger-item:target { box-shadow: inset 3px 0 0 var(--ink); }
 .footer-compact .cite-as { font-size: .875rem; overflow-wrap: anywhere; }
+
+/* ---------- Bulil-am banner header (Matty, Dec 4, 2026: "let that be the header for all of Beopjeonghak"; the picture follows the season by month) ---------- */
+header.site-header { position: static; backdrop-filter: none; background: var(--paper); }
+.site-header::before { display: none; }
+.site-banner-wrap { padding-block-start: 1rem; }
+.site-banner { position: relative; display: flex; align-items: flex-end; min-height: 170px; border-radius: 10px; overflow: hidden;
+  background: url("images/seasons/bulil-am-summer.webp") center 4% / cover; }
+html[data-season="spring"] .site-banner { background-image: url("images/seasons/bulil-am-spring.webp"); }
+html[data-season="autumn"] .site-banner { background-image: url("images/seasons/bulil-am-autumn.webp"); }
+html[data-season="winter"] .site-banner { background-image: url("images/seasons/bulil-am-winter.webp"); }
+.site-banner::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,.92) 0, rgba(255,255,255,.75) 34%, rgba(255,255,255,0) 62%); }
+.site-banner .site-title { position: relative; z-index: 1; margin: 0 0 18px 22px; font-size: 1.55rem; }
+.site-banner .site-title a { display: flex; flex-direction: column; gap: 0; }
+.site-banner .site-title .ko { display: block; font-size: 1rem; font-weight: 500; }
+.site-header .masthead { min-block-size: 3rem; padding-block: 0.6rem; justify-content: flex-start; }
+@media (max-width: 600px) {
+  .site-banner { min-height: 130px; }
+  .site-banner::after { background: linear-gradient(90deg, rgba(255,255,255,.92) 0, rgba(255,255,255,.6) 60%, rgba(255,255,255,.1) 100%); }
+}
+@media print { .site-banner-wrap { display: none; } }
