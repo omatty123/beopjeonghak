@@ -1,0 +1,283 @@
+{
+  "10": {
+    "slug": "pf-10-fallen-leaves.html",
+    "pdf": "texts/pf/10-fallen-leaves-return-to-their-roots.pdf",
+    "title_en": "Fallen Leaves Return to Their Roots",
+    "title_ko": "낙엽은 뿌리로 돌아간다",
+    "chapter_num": 1,
+    "chapter_title": "Where Are You in Your World?",
+    "pages": "90–93",
+    "source_book_en": "Throwing Away and Leaving Behind",
+    "source_book_ko": "버리고 떠나기",
+    "source_book_page": "book-71.html",
+    "source_year": "1993",
+    "prev": {
+      "label": "Chulga (PDF)",
+      "href": "texts/pf/09-chulga.pdf"
+    },
+    "next": {
+      "label": "Close Your Mouth and Listen Carefully (PDF)",
+      "href": "texts/pf/11-close-your-mouth-and-listen-carefully.pdf"
+    },
+    "keep_hyphens": [
+      "flower-like",
+      "give-and-take",
+      "yellow-dappled",
+      "moment-to-moment",
+      "already-gone-past",
+      "yet-to-come"
+    ],
+    "embeds": [
+      {
+        "id": "listen-vivaldi",
+        "after_contains": "Violin Concerto no. 3",
+        "kind": "youtube",
+        "tag": "Listen",
+        "title": "Vivaldi, L’Estro Armonico, Op. 3, Concerto No. 3 in G major (RV 310)",
+        "youtube_id": "ImcPz0HUiAs",
+        "url": "https://www.youtube.com/watch?v=ImcPz0HUiAs",
+        "caption": "Antonio Vivaldi, Violin Concerto in G major, Op. 3, No. 3, RV 310 (from L’Estro Armonico / The Harmonic Inspiration)."
+      }
+    ],
+    "notes": {
+      "15": "Beopjeong chose the noun “beauty” here instead of the adjective “beautiful.” A life of constant discovery doesn’t possess the characteristic “beauty,” it is beauty itself. Here we see Beopjeong’s ascetic and aesthetic theories becoming one."
+    },
+    "inline_links": []
+  },
+  "06": {
+    "slug": "pf-06-forest-birds.html",
+    "pdf": "texts/pf/06-the-forest-the-birds-have-all-left-is-so-lonely.pdf",
+    "title_en": "The Forest the Birds Have All Left Is So Lonely",
+    "title_ko": "새들이 떠나간 숲은 적막하다",
+    "chapter_num": 1,
+    "chapter_title": "Where Are You in Your World?",
+    "pages": "66–71",
+    "source_book_en": "The Forest the Birds Have All Left Is So Lonely",
+    "source_book_ko": "새들이 떠나간 숲은 적막하다",
+    "source_book_page": "book-72.html",
+    "source_year": "1996",
+    "prev": {
+      "label": "Throwing Away and Leaving Behind (PDF)",
+      "href": "texts/pf/05-throwing-away-and-leaving-behind.pdf"
+    },
+    "next": {
+      "label": "Where Are You in Your World? (PDF)",
+      "href": "texts/pf/07-where-are-you-in-your-world.pdf"
+    },
+    "keep_hyphens": [
+      "honey-coated"
+    ],
+    "embeds": [],
+    "notes": {
+      "9": "Literally, “bodhisattva,” but in practice, this word refers to those lay people, primarily women, who attend to the daily tasks around a temple.",
+      "10": "Pronounced like the English word “up,” eop 業 is technically a Buddhist term for the well-known concept of karma. But eop is also a more widely held Korean notion that one comes into the world inherently carrying a burden produced by one’s past actions that one must pay back in the present. Eop can be seen as the unseen reason for the struggles one faces in life, even when you otherwise feel innocent.",
+      "11": "Located on Jogyesan Mountain in southwestern Korea’s Honam region, this is the hermitage that Beopjeong revived from the ruins of another, on the mountain behind Songgwangsa Temple. Beopjeong lived here from 1975 to 1992, by himself for the first ten years, and then with young disciples for the last seven. This space is referenced continuously in this work. Songgwangsa, the larger temple of which Buriram is but one part, is known as the sangha temple of the “three jewel temples” in Korean Buddhism, and is one of the oldest and most prominent temples not only in Korean, but all of Buddhism. Founded in the ninth century and then re-established in the twelfth by the great Master Jinul, Songgwangsa played a critical role in Beopjeong’s life and it was here that he was cremated in a simple ceremony in March, 2010.",
+      "12": "Yi Kwangsu was a prominent colonial era writer and activist who was later implicated as having collaborated with the Japanese. His work Mujeong [The Heartless] is considered one of Korea’s first novels. Beopjeong’s inclusion of this mention seems a small but generous gesture of reputational rehabilitation."
+    },
+    "inline_links": [
+      {
+        "text": "Indian cuckoo",
+        "url": "https://en.wikipedia.org/wiki/Indian_cuckoo"
+      },
+      {
+        "text": "Himalayan cuckoo",
+        "url": "https://en.wikipedia.org/wiki/Himalayan_cuckoo"
+      },
+      {
+        "text": "Geomundo Island",
+        "url": "https://en.wikipedia.org/wiki/Geomundo"
+      },
+      {
+        "text": "Seonamsa Temple",
+        "url": "https://en.wikipedia.org/wiki/Seonamsa"
+      },
+      {
+        "text": "Yi Kwangsu",
+        "url": "https://en.wikipedia.org/wiki/Yi_Kwang-su"
+      }
+    ]
+  },
+  "19": {
+    "slug": "pf-19-buds-sprouting.html",
+    "pdf": "texts/pf/19-buds-sprouting-in-the-trees.pdf",
+    "title_en": "Buds Sprouting in the Trees",
+    "title_ko": "나무에 움이 튼다",
+    "chapter_num": 2,
+    "chapter_title": "Are You Happy?",
+    "pages": "140–145",
+    "source_book_en": "Standing People",
+    "source_book_ko": "서 있는 사람들",
+    "source_book_page": "standing-people.html",
+    "source_year": "1978",
+    "prev": {
+      "label": "Are You Happy? (PDF)",
+      "href": "texts/pf/18-are-you-happy.pdf"
+    },
+    "next": {
+      "label": "A Mountain Monk’s Letter (PDF)",
+      "href": "texts/pf/20-a-mountain-monks-letter.pdf"
+    },
+    "keep_hyphens": [],
+    "embeds": [],
+    "notes": {
+      "9": "Meaning, “the people” or “the masses,” at the time of the writing during the worst period of the 1970s dictatorship, this is a charged word choice with radical implications and deserves to remain untranslated here."
+    },
+    "inline_links": [
+      {
+        "text": "Saint Francesco in Assisi",
+        "url": "https://en.wikipedia.org/wiki/Francis_of_Assisi"
+      },
+      {
+        "text": "Charles de Foucauld",
+        "url": "https://en.wikipedia.org/wiki/Charles_de_Foucauld"
+      },
+      {
+        "text": "Pancho Villa",
+        "url": "https://en.wikipedia.org/wiki/Pancho_Villa"
+      },
+      {
+        "text": "The Life of Beethoven",
+        "url": "https://www.gutenberg.org/ebooks/55941"
+      }
+    ]
+  },
+  "23": {
+    "slug": "pf-23-violet-like-violets.html",
+    "pdf": "texts/pf/23-violet-like-violets.pdf",
+    "title_en": "Violet-like Violets",
+    "title_ko": "제비꽃은 제비꽃답게",
+    "chapter_num": 3,
+    "chapter_title": "Simple Humble Living",
+    "pages": "165–173",
+    "source_book_en": "Standing People",
+    "source_book_ko": "서 있는 사람들",
+    "source_book_page": "standing-people.html",
+    "source_year": "1978",
+    "prev": {
+      "label": "Living Outside Time (PDF)",
+      "href": "texts/pf/22-living-outside-time.pdf"
+    },
+    "next": {
+      "label": "The Winter Woods (PDF)",
+      "href": "texts/pf/24-the-winter-woods.pdf"
+    },
+    "keep_hyphens": [
+      "seven-foot",
+      "wide-open",
+      "world-dominating",
+      "first-class",
+      "third-class"
+    ],
+    "embeds": [],
+    "notes": {
+      "1": "Tang dynasty Chan monk who, along with Xiangyan 香嚴 and others mentioned here in this text, comprise the cast of figures from the early period of Chan, from which Beopjeong and Korean Buddhism, find much influence. Both Guishan 潙山 and Xiangyan were students of the earlier Chan Master Baizhang Huaihai 百丈懷海, mentioned in connection with Guishan Lingyou 潙山靈祐 later in “The Poor Next Door.”",
+      "2": "Jin’gong myoyu 眞空妙有.",
+      "3": "Hoesim 回心."
+    },
+    "inline_links": [
+      {
+        "text": "Faust",
+        "url": "https://www.gutenberg.org/ebooks/14591"
+      },
+      {
+        "text": "Guishan",
+        "url": "https://en.wikipedia.org/wiki/Guishan_Lingyou"
+      },
+      {
+        "text": "Xiangyan",
+        "url": "https://en.wikipedia.org/wiki/Xiangyan_Zhixian"
+      }
+    ]
+  },
+  "43": {
+    "slug": "pf-43-living-my-way.html",
+    "pdf": "texts/pf/43-living-my-way-for-a-whole-day.pdf",
+    "title_en": "Living My Way for a Whole Day",
+    "title_ko": "오늘 하루 내 살림살이",
+    "chapter_num": 5,
+    "chapter_title": "Do What You Really Want to Do",
+    "pages": "277–281",
+    "source_book_en": "The Pleasure of Living Alone",
+    "source_book_ko": "홀로 사는 즐거움",
+    "source_book_page": "book-73.html",
+    "source_year": "2004",
+    "prev": {
+      "label": "The Eye of Silence (PDF)",
+      "href": "texts/pf/42-the-eye-of-silence.pdf"
+    },
+    "next": {
+      "label": "Opening the Notebook (PDF)",
+      "href": "texts/pf/44-opening-the-notebook.pdf"
+    },
+    "keep_hyphens": [
+      "built-up",
+      "pre-made",
+      "radio-like"
+    ],
+    "embeds": [
+      {
+        "id": "listen-bach",
+        "after_contains": "Yanni",
+        "kind": "youtube",
+        "tag": "Listen",
+        "title": "Bach, Fantasia and Fugue in G minor, BWV 542 (Leo van Doeselaar, Netherlands Bach Society)",
+        "youtube_id": "tgDE3klkmtQ",
+        "url": "https://www.youtube.com/watch?v=tgDE3klkmtQ",
+        "caption": "The essay says only “Fantasy and Fugue” and gives no catalogue number. BWV 542 is one well-known Fantasia and Fugue by Bach, offered here as a way to hear the kind of piece he means."
+      }
+    ],
+    "notes": {
+      "2": "Hanjeongnok 閑情錄, written in 1618 by Heo Gyun, a scholar and man of culture whose outspoken views got him exiled and eventually executed. This work was a compilation put together near the end of his life, with anecdotes and observations about the hermetic life."
+    },
+    "inline_links": [
+      {
+        "text": "Heo Gyun",
+        "url": "https://en.wikipedia.org/wiki/Heo_Gyun"
+      },
+      {
+        "text": "Fraumünster",
+        "url": "https://en.wikipedia.org/wiki/Fraum%C3%BCnster"
+      },
+      {
+        "text": "Yanni",
+        "url": "https://en.wikipedia.org/wiki/Yanni"
+      }
+    ]
+  },
+  "45": {
+    "slug": "pf-45-walking-upright.html",
+    "pdf": "texts/pf/45-walking-upright.pdf",
+    "title_en": "Walking Upright",
+    "title_ko": "직립 보행",
+    "chapter_num": 5,
+    "chapter_title": "Do What You Really Want to Do",
+    "pages": "286–288",
+    "source_book_en": "Standing People",
+    "source_book_ko": "서 있는 사람들",
+    "source_book_page": "standing-people.html",
+    "source_year": "1978",
+    "prev": {
+      "label": "Opening the Notebook (PDF)",
+      "href": "texts/pf/44-opening-the-notebook.pdf"
+    },
+    "next": {
+      "label": "Even When You Are by My Side (PDF)",
+      "href": "texts/pf/46-even-when-you-are-by-my-side.pdf"
+    },
+    "keep_hyphens": [
+      "mid-route"
+    ],
+    "embeds": [],
+    "notes": {},
+    "inline_links": [
+      {
+        "text": "Kant",
+        "url": "https://en.wikipedia.org/wiki/Immanuel_Kant"
+      },
+      {
+        "text": "Beethoven",
+        "url": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"
+      }
+    ]
+  }
+}
